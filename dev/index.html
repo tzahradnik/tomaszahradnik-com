@@ -1,0 +1,933 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tomáš Zahradník, Interim CMO & marketingový stratég</title>
+  <meta name="description" content="Pomáhám majitelům e-shopů a B2C firem řídit marketing. Interim CMO na zavolanou. 30 minut konzultace zdarma.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 17px; overflow-x: hidden; scroll-behavior: smooth; }
+
+    :root {
+      --primary: #6A4C93;
+      --primary-light: #8B6DB5;
+      --primary-dark: #4E3570;
+      --accent: #C4A8E8;
+      --surface: #FAFAF8;
+      --surface-alt: #F3EFF9;
+      --text-primary: #1A1523;
+      --text-secondary: #5C5470;
+      --text-muted: #9B93A8;
+      --border: #E8E0F0;
+      --radius: 16px;
+      --radius-sm: 10px;
+      --shadow: 0 4px 24px rgba(106,76,147,.10);
+      --shadow-lg: 0 12px 48px rgba(106,76,147,.18);
+    }
+
+    body {
+      font-family: 'Inter Tight', sans-serif;
+      color: var(--text-primary);
+      background: var(--surface);
+      line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3 { font-family: 'Playfair Display', serif; line-height: 1.1; }
+    h1 { font-size: clamp(3.2rem, 8vw, 5.6rem); font-weight: 600; }
+    h1 em { font-style: italic; color: var(--primary); }
+    h2 { font-size: clamp(2rem, 4.5vw, 3rem); font-weight: 600; }
+    h2 em { font-style: italic; color: var(--primary); }
+    h3 { font-size: 1.1rem; font-weight: 600; font-family: 'Inter Tight', sans-serif; }
+    p { color: var(--text-secondary); }
+    a { color: var(--primary); text-decoration: none; }
+
+    .tz-container { max-width: 1160px; margin: 0 auto; padding: 0 2rem; }
+
+    /* ── BUTTONS ── */
+    .tz-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      padding: .85rem 1.75rem; border-radius: 100px;
+      font-family: 'Inter Tight', sans-serif; font-size: .93rem; font-weight: 600;
+      cursor: pointer; border: none; text-decoration: none;
+      transition: all .22s ease;
+    }
+    .tz-btn-primary { background: var(--primary); color: #fff; }
+    .tz-btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); color: #fff; }
+    .tz-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+    .tz-btn-outline { background: transparent; color: var(--primary); border: 2px solid var(--border); }
+    .tz-btn-outline:hover { border-color: var(--primary); background: var(--surface-alt); }
+
+    /* ── LABEL ── */
+    .tz-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .79rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .13em; color: var(--primary); margin-bottom: 1.1rem;
+    }
+    .tz-label::before { content: ''; width: 20px; height: 1.5px; background: var(--primary); }
+
+    /* ── AVAILABILITY ── */
+    .tz-avail {
+      display: inline-flex; align-items: center; gap: .65rem;
+      font-size: .88rem; font-weight: 600; color: var(--text-secondary);
+      margin-bottom: 2rem;
+    }
+    .tz-avail-dot {
+      width: 9px; height: 9px; border-radius: 50%; background: #F97316; flex-shrink: 0;
+      box-shadow: 0 0 0 3px rgba(249,115,22,.2);
+      animation: tzpulse 2.6s ease-in-out infinite;
+    }
+    @keyframes tzpulse {
+      0%, 100% { box-shadow: 0 0 0 3px rgba(249,115,22,.2); }
+      50% { box-shadow: 0 0 0 7px rgba(249,115,22,.07); }
+    }
+
+    /* ── REVEAL ── */
+    .tz-reveal { opacity: 0; transform: translateY(26px); transition: opacity .7s ease, transform .7s ease; }
+    .tz-reveal.tz-in { opacity: 1; transform: none; }
+    @media (prefers-reduced-motion: reduce) {
+      .tz-reveal { opacity: 1; transform: none; transition: none; }
+      * { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+    }
+
+    /* ── NAV ── */
+    .tz-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 100;
+      padding: .9rem 0; background: rgba(250,250,248,.92);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid transparent; transition: border-color .3s;
+    }
+    .tz-nav.scrolled { border-color: var(--border); }
+    .tz-nav-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+    }
+    .tz-nav-logo { font-family: 'Playfair Display', serif; font-size: 1.08rem; font-weight: 600; color: var(--text-primary); transition: color .2s; }
+    .tz-nav-logo:hover { color: var(--primary); }
+    .tz-nav-logo em { color: var(--primary); font-style: italic; }
+    .tz-nav-links { display: flex; align-items: center; gap: 1.75rem; list-style: none; }
+    .tz-nav-links a { font-size: .86rem; font-weight: 500; color: var(--text-secondary); transition: color .2s; }
+    .tz-nav-links a:hover { color: var(--primary); }
+    .tz-nav-cta { font-size: .82rem !important; padding: .5rem 1.1rem !important; color: #fff !important; }
+
+    /* ── HERO ── */
+    .tz-hero { min-height: 100vh; display: flex; align-items: center; position: relative; overflow: hidden; }
+    .tz-hero::before {
+      content: ''; position: absolute; top: -15%; right: -5%; width: 65%; height: 130%;
+      background: radial-gradient(ellipse at 65% 40%, rgba(196,168,232,.4) 0%, rgba(106,76,147,.07) 50%, transparent 72%);
+      pointer-events: none;
+    }
+    .tz-hero-inner {
+      position: relative; z-index: 1;
+      max-width: 1160px; margin: 0 auto; padding: 7rem 2rem 5rem;
+      display: grid; grid-template-columns: 1fr 400px; gap: 4rem; align-items: center;
+    }
+    .tz-hero-label {
+      display: inline-flex; align-items: center; gap: .5rem;
+      font-size: .79rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .13em; color: var(--primary); margin-bottom: 1.4rem;
+    }
+    .tz-hero-label::before { content: ''; width: 24px; height: 1.5px; background: var(--primary); }
+    .tz-hero h1 { margin-bottom: 1.4rem; }
+    .tz-hero-bio {
+      font-size: 1.08rem; line-height: 1.72; color: var(--text-secondary);
+      max-width: 48ch; margin-bottom: 1.75rem;
+    }
+    .tz-hero-bio strong { color: var(--text-primary); font-weight: 600; }
+    .tz-hero-actions { display: flex; align-items: center; gap: 1rem; flex-wrap: wrap; }
+
+    .tz-hero-photo { position: relative; }
+    .tz-hero-photo-frame {
+      border-radius: 24px; overflow: hidden; aspect-ratio: 2/3;
+      box-shadow: var(--shadow-lg);
+    }
+    .tz-hero-photo-frame img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 12%; display: block;
+    }
+    .tz-hero-photo-frame::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(145deg, rgba(106,76,147,.12) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    .tz-hero-photo::before {
+      content: ''; position: absolute; top: -32px; right: -32px;
+      width: 260px; height: 260px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,168,232,.55) 0%, transparent 70%);
+      z-index: -1;
+    }
+    .tz-hero-photo::after {
+      content: ''; position: absolute; bottom: -20px; left: -20px;
+      width: 140px; height: 140px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(106,76,147,.22) 0%, transparent 70%);
+      z-index: -1;
+    }
+
+    /* ── LOGO MARQUEE ── */
+    .tz-logo-marquee-outer {
+      position: relative; overflow: hidden;
+      border-top: 1px solid var(--border); border-bottom: 1px solid var(--border);
+      background: #fff; padding: 1.1rem 0;
+    }
+    .tz-logo-marquee-row { display: flex; overflow: hidden; }
+    .tz-logo-marquee-track {
+      display: flex; gap: .75rem; flex-shrink: 0; align-items: center;
+      animation: tz-marquee-l 50s linear infinite;
+    }
+    .tz-logo-marquee-outer:hover .tz-logo-marquee-track { animation-play-state: paused; }
+    @keyframes tz-marquee-l {
+      0%   { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+    .tz-mq-logo {
+      flex-shrink: 0; height: 52px; min-width: 100px;
+      display: flex; align-items: center; justify-content: center;
+      padding: .5rem 1.1rem; background: #fff;
+      border: 1px solid var(--border); border-radius: 12px;
+      box-shadow: 0 1px 4px rgba(106,76,147,.06);
+      transition: border-color .3s, box-shadow .3s;
+    }
+    .tz-mq-logo:hover { border-color: var(--accent); box-shadow: 0 4px 14px rgba(106,76,147,.14); }
+    .tz-mq-logo img {
+      max-height: 28px; max-width: 100px; width: auto; height: auto;
+      object-fit: contain; filter: grayscale(100%) opacity(.55);
+      transition: filter .35s; display: block; flex-shrink: 0;
+    }
+    .tz-mq-logo:hover img { filter: grayscale(0%) opacity(1); }
+
+    /* ── TESTI CO-LOGO ── */
+    .tz-testi-co-logo { max-height: 36px; max-width: 160px; width: auto; height: auto; object-fit: contain; display: block;
+      filter: grayscale(100%) opacity(.55); margin-bottom: .4rem; }
+
+    /* ── PHOTO HOVER SWAP (hero) ── */
+    .tz-hero-photo-frame .tz-photo-swap {
+      position: relative; width: 100%; height: 100%;
+    }
+    .tz-hero-photo-frame .tz-photo-swap img {
+      position: absolute; inset: 0; width: 100%; height: 100%;
+      object-fit: cover; object-position: center 12%;
+      border-radius: 0; box-shadow: none; aspect-ratio: unset;
+      transition: opacity .45s ease;
+    }
+    .tz-hero-photo-frame .tz-photo-swap .tz-photo-hover { opacity: 0; }
+    .tz-hero-photo-frame .tz-photo-swap:hover .tz-photo-hover { opacity: 1; }
+    .tz-hero-photo-frame .tz-photo-swap:hover .tz-photo-primary { opacity: 0; }
+
+    /* ── TESTI LOGO ── */
+    .tz-testi-logo { margin-bottom: .5rem; }
+    .tz-testi-logo img { max-height: 24px; max-width: 100px; width: auto; filter: grayscale(100%) opacity(.55); display: block; }
+
+    /* ── ABOUT ── */
+    .tz-about { padding: 7rem 0; background: #fff; }
+    .tz-about-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 380px 1fr; gap: 5rem; align-items: center;
+    }
+    .tz-about-photo { position: relative; }
+    .tz-about-photo img {
+      width: 100%; aspect-ratio: 3/4; object-fit: cover; object-position: center 20%;
+      border-radius: 20px; display: block; box-shadow: var(--shadow-lg);
+    }
+    .tz-about-photo::after {
+      content: ''; position: absolute; bottom: -18px; right: -18px;
+      width: 60%; height: 60%; border: 2px solid var(--accent);
+      border-radius: 20px; z-index: -1;
+    }
+    .tz-about h2 { margin-bottom: 1.75rem; }
+    .tz-about p { font-size: 1.02rem; line-height: 1.75; margin-bottom: 1.25rem; }
+    .tz-about-text strong { color: var(--text-primary); font-weight: 600; }
+    .tz-values { margin-top: 1.75rem; display: flex; flex-direction: column; gap: .7rem; }
+    .tz-value { display: flex; align-items: flex-start; gap: .75rem; font-size: .94rem; }
+    .tz-value-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--primary); flex-shrink: 0; margin-top: .44rem; }
+    .tz-value span { color: var(--text-secondary); line-height: 1.5; }
+    .tz-value strong { color: var(--text-primary); }
+
+    /* ── SERVICES ── */
+    .tz-services { padding: 7rem 0; background: var(--surface); }
+    .tz-services-head { text-align: center; max-width: 580px; margin: 0 auto 3.5rem; }
+    .tz-services-head h2 { margin-bottom: .6rem; }
+    .tz-services-grid {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.1rem;
+    }
+    .tz-svc {
+      display: block; text-decoration: none;
+      background: #fff; border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 1.6rem 1.4rem; transition: all .28s ease; cursor: pointer;
+    }
+    .tz-svc:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .tz-svc-flagship {
+      grid-column: span 2; border-color: var(--primary);
+      background: var(--surface-alt);
+    }
+    .tz-svc-flagship:hover { border-color: var(--primary-dark); }
+    .tz-svc-badge {
+      display: inline-block; font-size: .79rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--primary); background: rgba(106,76,147,.1);
+      border-radius: 100px; padding: .18rem .6rem; margin-bottom: .65rem;
+    }
+    .tz-svc-icon {
+      width: 40px; height: 40px; background: var(--surface-alt); border-radius: 10px;
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); margin-bottom: .9rem;
+    }
+    .tz-svc h3 { font-size: 1rem; margin-bottom: .4rem; color: var(--text-primary); }
+    .tz-svc p { font-size: .84rem; line-height: 1.6; }
+    .tz-svc-flagship .tz-svc-inner { display: flex; gap: 1.25rem; align-items: flex-start; }
+    .tz-svc-flagship .tz-svc-icon { flex-shrink: 0; }
+    .tz-services-note { text-align: center; margin-top: 2.25rem; }
+    .tz-services-note p { font-size: .88rem; color: var(--text-muted); }
+    .tz-services-note strong { color: var(--text-primary); }
+
+    /* ── CASES ── */
+    .tz-cases { padding: 7rem 0; background: #fff; }
+    .tz-cases-head { margin-bottom: 3.5rem; }
+    .tz-cases-head h2 { margin-bottom: .5rem; }
+    .tz-cases-head p { font-size: 1.03rem; }
+    .tz-cases-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; }
+    .tz-case {
+      border: 1.5px solid var(--border); border-radius: var(--radius);
+      padding: 1.9rem 1.7rem; display: flex; flex-direction: column; gap: .9rem;
+      transition: all .28s ease;
+    }
+    .tz-case:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-2px); }
+    .tz-case-role { font-size: .77rem; font-weight: 700; text-transform: uppercase; letter-spacing: .08em; color: var(--primary); }
+    .tz-case-company { font-size: 1.15rem; font-weight: 700; color: var(--text-primary); }
+    .tz-case-period { font-size: .8rem; color: var(--text-muted); }
+    .tz-case-results { display: flex; flex-direction: column; gap: .45rem; }
+    .tz-case-result {
+      display: flex; align-items: flex-start; gap: .5rem;
+      font-size: .86rem; color: var(--text-secondary); line-height: 1.5;
+    }
+    .tz-case-result::before { content: '→'; color: var(--primary); font-weight: 700; flex-shrink: 0; }
+    .tz-case-quote {
+      font-style: italic; font-size: .86rem; color: var(--text-muted);
+      border-left: 2px solid var(--accent); padding-left: .75rem;
+      margin-top: auto; line-height: 1.55;
+    }
+
+    /* ── TRUTHS ── */
+    .tz-truths { position: relative; padding: 7rem 0; overflow: hidden; }
+    .tz-truths-bg {
+      position: absolute; inset: 0; z-index: 0;
+    }
+    .tz-truths-bg img {
+      width: 100%; height: 100%; object-fit: cover; object-position: center 25%;
+      opacity: .22; filter: grayscale(80%);
+    }
+    .tz-truths-bg::after {
+      content: ''; position: absolute; inset: 0;
+      background: linear-gradient(140deg, rgba(26,21,35,.97) 50%, rgba(78,53,112,.88) 100%);
+    }
+    .tz-truths-inner { position: relative; z-index: 1; max-width: 820px; margin: 0 auto; padding: 0 2rem; }
+    .tz-truths-inner .tz-label { color: var(--accent); }
+    .tz-truths-inner .tz-label::before { background: var(--accent); }
+    .tz-truths-inner h2 { color: #fff; margin-bottom: 3rem; }
+    .tz-truths-inner h2 em { color: var(--accent); }
+    .tz-truths-list { display: flex; flex-direction: column; gap: 2.4rem; }
+    .tz-truth { display: grid; grid-template-columns: 2.2rem 1fr; gap: 1.1rem; align-items: start; }
+    .tz-truth-num { font-family: 'Playfair Display', serif; font-size: 1.9rem; font-weight: 600; color: var(--accent); opacity: .55; line-height: 1; }
+    .tz-truth h3 { font-size: 1.05rem; color: #fff; margin-bottom: .35rem; }
+    .tz-truth p { font-size: .91rem; color: rgba(255,255,255,.58); line-height: 1.65; }
+
+    /* ── BOOKING ── */
+    .tz-booking { padding: 7rem 0; background: var(--surface-alt); }
+    .tz-booking-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: grid; grid-template-columns: 360px 1fr; gap: 5rem; align-items: start;
+    }
+    .tz-booking-photo { position: relative; }
+    .tz-booking-photo img {
+      width: 100%; aspect-ratio: 2/3; object-fit: cover; object-position: center 12%;
+      border-radius: 20px; display: block; box-shadow: var(--shadow-lg);
+    }
+    .tz-booking-photo::after {
+      content: ''; position: absolute; top: 18px; left: 18px; right: -18px; bottom: -18px;
+      border: 2px solid var(--accent); border-radius: 20px; z-index: -1;
+    }
+    .tz-booking-content h2 { margin-bottom: .7rem; }
+    .tz-booking-content > p { font-size: 1.02rem; line-height: 1.72; margin-bottom: 1.75rem; }
+    .tz-perks { display: flex; flex-wrap: wrap; gap: .55rem; margin-bottom: 2.25rem; }
+    .tz-perk {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 100px;
+      padding: .3rem .85rem; font-size: .8rem; font-weight: 600; color: var(--text-secondary);
+    }
+    .tz-form { display: flex; flex-direction: column; gap: .95rem; }
+    .tz-form-row { display: grid; grid-template-columns: 1fr 1fr; gap: .95rem; }
+    .tz-field { display: flex; flex-direction: column; gap: .35rem; }
+    .tz-field label { font-size: .8rem; font-weight: 600; color: var(--text-secondary); }
+    .tz-field input, .tz-field textarea {
+      width: 100%; padding: .72rem 1rem;
+      border: 1.5px solid var(--border); border-radius: var(--radius-sm);
+      font-family: 'Inter Tight', sans-serif; font-size: .93rem;
+      color: var(--text-primary); background: #fff;
+      transition: border-color .2s; outline: none;
+    }
+    .tz-field input:focus, .tz-field textarea:focus { border-color: var(--primary); }
+    .tz-field textarea { resize: vertical; min-height: 96px; }
+    .tz-form-submit {
+      width: 100%; padding: .95rem; background: var(--primary); color: #fff;
+      border: none; border-radius: 100px; font-family: 'Inter Tight', sans-serif;
+      font-size: .97rem; font-weight: 600; cursor: pointer; transition: all .22s;
+      margin-top: .3rem;
+    }
+    .tz-form-submit:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(106,76,147,.28); }
+    .tz-form-note { font-size: .75rem; color: var(--text-muted); text-align: center; }
+    .tz-form-error { font-size: .78rem; color: #C0392B; margin-top: .15rem; display: none; }
+    .tz-form-error.visible { display: block; }
+
+    .tz-booking-success {
+      background: #fff; border: 1.5px solid var(--accent); border-radius: var(--radius);
+      padding: 2.5rem 2rem; text-align: center; display: none;
+    }
+    .tz-booking-success.visible { display: block; }
+    .tz-booking-success h3 { font-family: 'Playfair Display', serif; font-size: 1.5rem; margin-bottom: .65rem; color: var(--text-primary); }
+    .tz-booking-success p { font-size: .95rem; margin-bottom: 1.4rem; }
+    .tz-cal-btn {
+      display: inline-flex; align-items: center; gap: .5rem;
+      background: var(--primary); color: #fff; padding: .9rem 1.6rem;
+      border-radius: 100px; font-weight: 600; font-size: .93rem;
+      text-decoration: none; transition: all .22s; margin-bottom: .75rem;
+    }
+    .tz-cal-btn:hover { background: var(--primary-dark); transform: translateY(-1px); box-shadow: 0 8px 24px rgba(106,76,147,.28); color: #fff; }
+    .tz-booking-success .tz-alt { font-size: .8rem; color: var(--text-muted); }
+    .tz-booking-success .tz-alt a { color: var(--primary); }
+
+    /* ── FOOTER ── */
+    .tz-footer { background: var(--text-primary); padding: 3.5rem 0 2rem; }
+    .tz-footer-inner {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem 2rem;
+      display: grid; grid-template-columns: 1fr auto; gap: 2rem;
+      border-bottom: 1px solid rgba(255,255,255,.1); margin-bottom: 1.5rem;
+    }
+    .tz-footer-brand { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: #fff; margin-bottom: .4rem; }
+    .tz-footer-brand em { color: var(--accent); font-style: italic; }
+    .tz-footer-desc { font-size: .86rem; color: rgba(255,255,255,.45); line-height: 1.6; max-width: 34ch; }
+    .tz-footer-links { display: flex; flex-direction: column; align-items: flex-end; gap: .4rem; }
+    .tz-footer-links a { color: rgba(255,255,255,.55); font-size: .88rem; transition: color .2s; }
+    .tz-footer-links a:hover { color: var(--accent); }
+    .tz-footer-bottom {
+      max-width: 1160px; margin: 0 auto; padding: 0 2rem;
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: .79rem; color: rgba(255,255,255,.4); flex-wrap: wrap; gap: .5rem;
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 960px) {
+      .tz-hero-inner { grid-template-columns: 1fr; gap: 3rem; padding: 6rem 1.5rem 4rem; }
+      .tz-hero-photo { max-width: 320px; margin: 0 auto; }
+      .tz-about-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; }
+      .tz-about-photo { max-width: 300px; }
+      .tz-services-grid { grid-template-columns: repeat(2, 1fr); }
+      .tz-svc-flagship { grid-column: span 2; }
+      .tz-cases-grid { grid-template-columns: 1fr; }
+      .tz-booking-inner { grid-template-columns: 1fr; gap: 3rem; padding: 0 1.5rem; }
+      .tz-booking-photo { max-width: 280px; }
+      .tz-footer-inner { grid-template-columns: 1fr; }
+      .tz-footer-links { align-items: flex-start; }
+    }
+    @media (max-width: 600px) {
+      h1 { font-size: 2.9rem; }
+      h2 { font-size: 1.9rem; }
+      .tz-nav-links li:not(:last-child) { display: none; }
+      .tz-services-grid { grid-template-columns: 1fr; padding: 0 1.25rem; }
+      .tz-svc-flagship { grid-column: span 1; }
+      .tz-svc-flagship .tz-svc-inner { flex-direction: column; gap: .75rem; }
+      .tz-form-row { grid-template-columns: 1fr; }
+      .tz-about, .tz-services, .tz-cases, .tz-booking { padding: 5rem 0; }
+    }
+
+    /* ═══ FEATURED TESTIMONIALS ═══════════════════════════════════════════ */
+    .tz-testi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin: 2.5rem 0 1.5rem; }
+    .tz-testi {
+      background: var(--surface-alt); border: 1.5px solid var(--accent);
+      border-radius: var(--radius); padding: 2.25rem 2rem;
+      display: flex; flex-direction: column; gap: 1.25rem;
+    }
+    .tz-testi-company { display: flex; flex-direction: column; gap: .2rem; }
+    .tz-testi-co-name { font-size: 1rem; font-weight: 700; color: var(--primary); }
+    .tz-testi-co-role { font-size: .8rem; color: var(--text-muted); font-weight: 500; letter-spacing: .02em; }
+    .tz-testi-quote {
+      font-family: 'Playfair Display', serif; font-size: 1.05rem; font-style: italic;
+      color: var(--text-primary); line-height: 1.7; flex: 1;
+      position: relative; padding-left: 1.4rem;
+      border: none; margin: 0; quotes: none;
+    }
+    .tz-testi-quote::before {
+      content: '"'; position: absolute; left: 0; top: -.5rem;
+      font-size: 3rem; color: var(--accent); line-height: 1; font-style: normal;
+    }
+    .tz-testi-author {
+      border-top: 1px solid var(--border); padding-top: 1rem;
+      display: flex; flex-direction: column; gap: .15rem;
+    }
+    .tz-testi-author strong { font-size: .95rem; color: var(--text-primary); }
+    .tz-testi-author span { font-size: .82rem; color: var(--text-secondary); }
+    @media (max-width: 700px) { .tz-testi-grid { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="tz-nav" id="tz-nav">
+  <div class="tz-nav-inner">
+    <div class="tz-nav-logo">Tomáš <em>Zahradník</em></div>
+    <ul class="tz-nav-links">
+      <li><a href="o-mne/index.html">O mně</a></li>
+      <li><a href="sluzby/index.html">Služby</a></li>
+      <li><a href="#reference">Reference</a></li>
+      <li>
+        <a href="#konzultace" class="tz-btn tz-btn-primary tz-nav-cta">
+          Konzultace zdarma
+        </a>
+      </li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="tz-hero">
+  <div class="tz-hero-inner">
+    <div class="tz-reveal">
+      <div class="tz-hero-label">Interim CMO · marketingový stratég</div>
+      <h1>Tomáš<br><em>Zahradník</em></h1>
+      <p class="tz-hero-bio">
+        <strong>Pomáhám majitelům firem řídit marketing</strong> bez nutnosti hledat CMO na full-time.
+        Nastoupím, rychle se zorientuji a zapojím se do týmu.
+        Za každým číslem jsou lidi.
+      </p>
+      <div class="tz-avail">
+        <span class="tz-avail-dot"></span>
+        Zbývá mi kapacita pro 1 až 2 klienty
+      </div>
+      <div class="tz-hero-actions">
+        <a href="#konzultace" class="tz-btn tz-btn-primary">
+          30 min konzultace zdarma
+          <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        </a>
+        <a href="o-mne/index.html" class="tz-btn tz-btn-outline">Více o mně</a>
+      </div>
+    </div>
+    <div class="tz-hero-photo tz-reveal" style="transition-delay:.18s;">
+      <div class="tz-hero-photo-frame">
+        <div class="tz-photo-swap">
+          <img src="foto/SK-104.jpg" alt="Tomáš Zahradník" class="tz-photo-primary" loading="eager">
+          <img src="foto/SK-102.jpg" alt="Tomáš Zahradník" class="tz-photo-hover" loading="lazy">
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- LOGO MARQUEE -->
+<div class="tz-logo-marquee-outer">
+  <div class="tz-logo-marquee-row">
+    <div class="tz-logo-marquee-track">
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.lyopotraviny.cz/user/logos/na__vrh_bez_na__zvu_(1).svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://tomaszahradnik.com/logos/labona.webp" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.pokojicky-tepe.cz/user/logos/1200______1200__blank_edit2-2.png" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://viruzin.czechvirus.cz/wp-content/uploads/2021/02/logo-czech-virus.png" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://skinnersfootwear.eu/cdn/shop/files/logo-Skinners-_RGB_-Black.jpg?height=200&pad_color=fff&v=1716363105&width=400" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://mubite.com/site-images/global/logo.webp" alt="" style="filter:grayscale(100%) brightness(0) opacity(.4);"></div>
+      <div class="tz-mq-logo"><img src="https://www.lifechi.cz/storage/app/uploads/public/6a1/d79/2f9/6a1d792f993b7633732426.jpg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://www.vitalvibe.eu/themes/vitalvibe/code/svg/logo2.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://static.nofluffjobs.com/companies/logos/original/frontman_logo_ctverec_cerne_na_bilem_pozadi_20220420_081928.jpg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://www.semix.cz/files/front/logo.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.movle.clothing/user/logos/movle125x50.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://omelixir.com/cdn/shop/files/logo_omelixir-zlate.png?v=1744819763&width=120" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://colectio.cz/images/logo-full-color.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://hezkey.cz/img/static/brand/hezkey-logo.svg" alt=""></div>
+      <!-- duplicate for seamless loop -->
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.lyopotraviny.cz/user/logos/na__vrh_bez_na__zvu_(1).svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://tomaszahradnik.com/logos/labona.webp" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.pokojicky-tepe.cz/user/logos/1200______1200__blank_edit2-2.png" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://viruzin.czechvirus.cz/wp-content/uploads/2021/02/logo-czech-virus.png" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://skinnersfootwear.eu/cdn/shop/files/logo-Skinners-_RGB_-Black.jpg?height=200&pad_color=fff&v=1716363105&width=400" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://mubite.com/site-images/global/logo.webp" alt="" style="filter:grayscale(100%) brightness(0) opacity(.4);"></div>
+      <div class="tz-mq-logo"><img src="https://www.lifechi.cz/storage/app/uploads/public/6a1/d79/2f9/6a1d792f993b7633732426.jpg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://www.vitalvibe.eu/themes/vitalvibe/code/svg/logo2.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://static.nofluffjobs.com/companies/logos/original/frontman_logo_ctverec_cerne_na_bilem_pozadi_20220420_081928.jpg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://www.semix.cz/files/front/logo.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://cdn.myshoptet.com/usr/www.movle.clothing/user/logos/movle125x50.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://omelixir.com/cdn/shop/files/logo_omelixir-zlate.png?v=1744819763&width=120" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://colectio.cz/images/logo-full-color.svg" alt=""></div>
+      <div class="tz-mq-logo"><img src="https://hezkey.cz/img/static/brand/hezkey-logo.svg" alt=""></div>
+    </div>
+  </div>
+</div>
+
+<!-- O MNĚ -->
+<section class="tz-about" id="o-mne">
+  <div class="tz-about-inner">
+    <div class="tz-about-photo tz-reveal">
+      <img src="foto/SK-96.jpg" alt="Tomáš Zahradník" loading="lazy">
+    </div>
+    <div class="tz-reveal" style="transition-delay:.12s;">
+      <div class="tz-label">O mně</div>
+      <h2>Marketing, který<br>dává <em>smysl</em></h2>
+      <p>Přes 10 let v marketingu, z toho 4 jako CMO pro <strong>Labona.cz</strong>: dvojciferný růst obratu, 5 trhů EU, vícemilionové rozpočty. Pak Head of Marketing v <strong>Skinners</strong>, desítky kampaní, migrace na Shopify, vedení MKT&nbsp;+&nbsp;IT týmu.</p>
+      <p>Nejsem agentura. Nastupuji jako součást týmu a přináším přesahový pohled přes UX, grafiku, PPC, webdesign a AI automatizaci. Marketing stavím na datech, ale vím, že nejsme roboti.</p>
+      <div class="tz-values">
+        <div class="tz-value">
+          <div class="tz-value-dot"></div>
+          <span><strong>Osobní přístup</strong>: rozpočty nejsou čísla, jsou to reální peníze lidí</span>
+        </div>
+        <div class="tz-value">
+          <div class="tz-value-dot"></div>
+          <span><strong>Transparentní komunikace</strong>: jasné dohody, žádná překvapení</span>
+        </div>
+        <div class="tz-value">
+          <div class="tz-value-dot"></div>
+          <span><strong>Silný morální kompas</strong>: záleží mi na lidech v týmu i na druhé straně obrazovky</span>
+        </div>
+        <div class="tz-value">
+          <div class="tz-value-dot"></div>
+          <span><strong>Přesahy do UX, designu a AI</strong>: vidím věci, které specializovaný marketér nevidí</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="tz-services" id="sluzby">
+  <div class="tz-container">
+    <div class="tz-services-head tz-reveal">
+      <div class="tz-label">Co dělám</div>
+      <h2>Čím konkrétně<br>mohu <em>pomoci</em></h2>
+      <p>Pracuji na tom, co firmám opravdu pomáhá, ne na tom, co dobře vypadá na prezentaci.</p>
+    </div>
+  </div>
+  <div class="tz-services-grid">
+    <a href="sluzby/interim-cmo.html" class="tz-svc tz-svc-flagship tz-reveal">
+      <div class="tz-svc-badge">Flagship</div>
+      <div class="tz-svc-inner">
+        <div class="tz-svc-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h18v18H3zM3 9h18M9 21V9"/></svg>
+        </div>
+        <div>
+          <h3>Řízení marketingu (Interim CMO)</h3>
+          <p>Strategický external CMO na weekly nebo bi-weekly bázi. Vstoupím do týmu, nastavím strategii, procesy a metriky. Zůstanu tak dlouho, jak je potřeba.</p>
+        </div>
+      </div>
+    </a>
+
+    <a href="sluzby/komunikacni-strategie.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+      </div>
+      <h3>Komunikační strategie</h3>
+      <p>Cílové skupiny, poloha na trhu, klíčová sdělení. Strategie, která dává smysl lidem v týmu i v boardroomu.</p>
+    </a>
+
+    <a href="sluzby/ux-audit.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+      </div>
+      <h3>UX audit na první dobrou</h3>
+      <p>Živé nahrávání první návštěvy webu s hlasovým komentářem. Reálný pohled nováčka. Konkrétní doporučení.</p>
+    </a>
+
+    <a href="sluzby/pl-plan.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+      </div>
+      <h3>P &amp; L tabulka a plán</h3>
+      <p>Plánování cílů, KPIs, tržeb a nákladů. Roční plán, který tým zvládne pochopit a dodržet.</p>
+    </a>
+
+    <a href="sluzby/publikacni-plan.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+      </div>
+      <h3>Publikační plán</h3>
+      <p>Web, sociální sítě, newslettery, influenceři, provázané kanály a kalendář na míru.</p>
+    </a>
+
+    <a href="sluzby/ai-automatizace.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+      </div>
+      <h3>AI automatizace</h3>
+      <p>Automatické newslettery, produktové texty, blogové články. Interní nástroje naprogramované na míru.</p>
+    </a>
+
+    <a href="sluzby/projektove-rizeni.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+      </div>
+      <h3>Projektové řízení</h3>
+      <p>Implementace ClickUp nebo Asana. Procesy, role a nástroje tak, aby marketing nestál na jednom člověku.</p>
+    </a>
+
+    <a href="sluzby/ux-vyzkum.html" class="tz-svc tz-reveal">
+      <div class="tz-svc-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+      </div>
+      <h3>UX výzkum</h3>
+      <p>Hloubkové rozhovory a uživatelské testování. Zjistíte, proč zákazníci odcházejí, ne jen že odcházejí.</p>
+    </a>
+  </div>
+  <div class="tz-services-note">
+    <p>Hodinová sazba <strong>1&nbsp;750&nbsp;Kč/hod</strong> · Projektové nacenění na základě zadání</p>
+  </div>
+</section>
+
+<!-- CASE STUDIES / REFERENCE -->
+<section class="tz-cases" id="reference">
+  <div class="tz-container">
+    <div class="tz-cases-head tz-reveal">
+      <div class="tz-label">Reference</div>
+      <h2>Co říkají <em>klienti</em></h2>
+      <p>Vybral jsem dvě reference, které nejlépe popisují, co ve spolupráci přináším.</p>
+    </div>
+
+    <!-- Featured testimonials: Čírtek + Dlugoš -->
+    <div class="tz-testi-grid">
+      <div class="tz-testi tz-reveal">
+        <div class="tz-testi-company">
+          <img src="https://skinnersfootwear.eu/cdn/shop/files/logo-Skinners-_RGB_-Black.jpg?height=200&pad_color=fff&v=1716363105&width=400" alt="Skinners" class="tz-testi-co-logo">
+          <span class="tz-testi-co-role">Head of Marketing · 2023–2024</span>
+        </div>
+        <blockquote class="tz-testi-quote">
+          Prokázal schopnost vytvářet a implementovat marketingové strategie, které podpořily naši obchodní činnost. Oceňuji jeho úsilí při správě a optimalizaci marketingového rozpočtu. Jeho profesionalita, upřímnost a otevřenost byla v mnoha případech neocenitelná.
+        </blockquote>
+        <div class="tz-testi-author">
+          <strong>Ing. Jiří Čírtek</strong>
+          <span>CEO, Skinners</span>
+        </div>
+      </div>
+
+      <div class="tz-testi tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-testi-company">
+          <img src="https://viruzin.czechvirus.cz/wp-content/uploads/2021/02/logo-czech-virus.png" alt="Czech Virus" class="tz-testi-co-logo">
+          <span class="tz-testi-co-role">Interim CMO · aktuálně</span>
+        </div>
+        <blockquote class="tz-testi-quote">
+          Co neměříš, to neřídíš. Tomáš pomáhá našemu trochu punkovýmu marketingovýmu oddělení zavádět zásady, metriky a postupy, díky kterým konečně dokážeme marketing, rozpočty a cíle řídit systematicky. Je vidět, že to nedělá poprvé.
+        </blockquote>
+        <div class="tz-testi-author">
+          <strong>Ondrej Dlugoš</strong>
+          <span>CEO, Czech Virus</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Secondary case study cards -->
+    <div class="tz-cases-grid" style="margin-top:0;">
+      <div class="tz-case tz-reveal">
+        <div>
+          <div class="tz-case-role">CMO · 4 roky</div>
+          <div class="tz-case-company">Labona.cz</div>
+          <div class="tz-case-period">Stínící technika na míru · 2018–2023</div>
+        </div>
+        <div class="tz-case-results">
+          <div class="tz-case-result">5 trhů EU, dvojciferný růst obratu</div>
+          <div class="tz-case-result">Konverzní redesign webu, nižší CPA</div>
+          <div class="tz-case-result">Vícemilionové marketingové rozpočty</div>
+        </div>
+      </div>
+
+      <div class="tz-case tz-reveal" style="transition-delay:.1s;">
+        <div>
+          <div class="tz-case-role">Interim CMO</div>
+          <div class="tz-case-company">Lyopotraviny</div>
+        </div>
+        <div class="tz-case-results">
+          <div class="tz-case-result">PnL systém a rozpočtové plánování</div>
+          <div class="tz-case-result">Publikační plán, implementace Asana</div>
+        </div>
+        <div class="tz-case-quote">
+          „Získali jsme stabilitu, která nám umožňuje růst bez chaosu."<br>
+          <strong style="font-style:normal; color:var(--text-secondary);">Lenka Bláhová, majitelka</strong>
+        </div>
+      </div>
+
+      <div class="tz-case tz-reveal" style="transition-delay:.15s;">
+        <div>
+          <div class="tz-case-role">Mentoring</div>
+          <div class="tz-case-company">Movle</div>
+        </div>
+        <div class="tz-case-quote">
+          „Ušetřil roky práce a pokroku vmáčknul do pár měsíců."<br>
+          <strong style="font-style:normal; color:var(--text-secondary);">Dominik Chu Huu, founder</strong>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TRUTHS -->
+<section class="tz-truths">
+  <div class="tz-truths-bg">
+    <img src="foto/truths.jpg" alt="">
+  </div>
+  <div class="tz-truths-inner">
+    <div class="tz-label">Nepříjemné pravdy</div>
+    <h2>Věci, které řeknu<br>každému <em>klientovi</em></h2>
+    <div class="tz-truths-list">
+      <div class="tz-truth tz-reveal">
+        <div class="tz-truth-num">1.</div>
+        <div>
+          <h3>Zodpovědnost za firmu máte vždy vy</h3>
+          <p>Ne já. Pomáhám vám ji unést lépe, ale nepřebírám ji za vás. Vědět tohle předem ušetří oběma stranám zklamání.</p>
+        </div>
+      </div>
+      <div class="tz-truth tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-truth-num">2.</div>
+        <div>
+          <h3>Konkrétní tržby vám nikdo nezaručí</h3>
+          <p>Marketing je pomocník prodeje, ne jeho garant. Firma je komplexní organismus, produkt, cenotvorba, nálada trhu. To je mimo dosah marketingu.</p>
+        </div>
+      </div>
+      <div class="tz-truth tz-reveal" style="transition-delay:.2s;">
+        <div class="tz-truth-num">3.</div>
+        <div>
+          <h3>Nechci dělat rutinu bez přidané hodnoty</h3>
+          <p>Pokud potřebujete někoho, kdo jen plní úkoly, nejsem správná volba. Potřebuji prostor přemýšlet a ovlivňovat, jinak naše spolupráce nedává smysl ani jednomu z nás.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BOOKING -->
+<section class="tz-booking" id="konzultace">
+  <div class="tz-booking-inner">
+    <div class="tz-booking-photo tz-reveal">
+      <img src="foto/cta.jpg" alt="Tomáš Zahradník">
+    </div>
+    <div class="tz-reveal" style="transition-delay:.12s;">
+      <div class="tz-label">Konzultace zdarma</div>
+      <h2>30 minut. Zdarma.<br>Bez <em>závazku.</em></h2>
+      <p>Popište mi, co nejvíc řešíte. Po vyplnění formuláře si rovnou rezervujete termín v kalendáři. Ozvu se a domluvíme se na dalším postupu.</p>
+      <div class="tz-perks">
+        <span class="tz-perk">30 min · zdarma</span>
+        <span class="tz-perk">Online nebo telefonicky</span>
+        <span class="tz-perk">Bez závazku</span>
+        <span class="tz-perk">Do 48 hodin odpovím</span>
+      </div>
+
+      <form class="tz-form" id="tz-form" novalidate>
+        <div class="tz-form-row">
+          <div class="tz-field">
+            <label for="tz-name">Jméno *</label>
+            <input type="text" id="tz-name" name="name" placeholder="Tomáš Novák" required autocomplete="name">
+            <span class="tz-form-error" id="tz-name-err">Vyplňte prosím jméno.</span>
+          </div>
+          <div class="tz-field">
+            <label for="tz-email">E-mail *</label>
+            <input type="email" id="tz-email" name="email" placeholder="tomas@firma.cz" required autocomplete="email">
+            <span class="tz-form-error" id="tz-email-err">Zadejte platný e-mail.</span>
+          </div>
+        </div>
+        <div class="tz-field">
+          <label for="tz-phone">Telefon (nepovinné)</label>
+          <input type="tel" id="tz-phone" name="phone" placeholder="+420 777 123 456" autocomplete="tel">
+        </div>
+        <div class="tz-field">
+          <label for="tz-msg">Co nejvíc řešíte? *</label>
+          <textarea id="tz-msg" name="message" placeholder="Popište krátce svůj projekt, firmu a co vás teď nejvíc trápí nebo kam chcete jít..." required></textarea>
+          <span class="tz-form-error" id="tz-msg-err">Napište pár vět o tom, co řešíte.</span>
+        </div>
+        <button type="submit" class="tz-form-submit">Odeslat a vybrat termín</button>
+        <p class="tz-form-note">Odesláním souhlasíte se zpracováním osobních údajů pro účely odpovědi na poptávku.</p>
+      </form>
+
+      <div class="tz-booking-success" id="tz-success">
+        <div style="font-size:2.2rem; margin-bottom:.6rem;">✓</div>
+        <h3>Zpráva odeslána, děkuji!</h3>
+        <p>Teď si vyberte termín pro náš hovor, trvá to jen chvíli.</p>
+        <!-- TODO: nahraď GOOGLE_CALENDAR_BOOKING_URL odkazem z Google Calendar → Appointment scheduling -->
+        <a class="tz-cal-btn" href="GOOGLE_CALENDAR_BOOKING_URL" target="_blank" rel="noopener">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+          Zarezervovat termín v kalendáři
+        </a>
+        <p class="tz-alt">Nebo napište přímo: <a href="mailto:info@tomaszahradnik.com">info@tomaszahradnik.com</a></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="tz-footer">
+  <div class="tz-footer-inner">
+    <div>
+      <div class="tz-footer-brand">Tomáš <em>Zahradník</em></div>
+      <p class="tz-footer-desc">Interim CMO · marketingový stratég · UX</p>
+    </div>
+    <div class="tz-footer-links">
+      <a href="mailto:info@tomaszahradnik.com">info@tomaszahradnik.com</a>
+      <a href="tel:+420774587771">+420 774 587 771</a>
+      <a href="https://www.linkedin.com/in/tomaszahradnik" target="_blank" rel="noopener">LinkedIn</a>
+      <a href="https://tomaszahradnik.com">tomaszahradnik.com</a>
+    </div>
+  </div>
+  <div class="tz-footer-bottom">
+    
+    
+  </div>
+</footer>
+
+<script>
+  // Nav scroll
+  const nav = document.getElementById('tz-nav');
+  window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 50), { passive: true });
+
+  // Reveal on scroll
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('tz-in'); obs.unobserve(e.target); } });
+  }, { threshold: 0.07 });
+  document.querySelectorAll('.tz-reveal').forEach(el => obs.observe(el));
+
+  // Form
+  const form = document.getElementById('tz-form');
+  const success = document.getElementById('tz-success');
+
+  function validate() {
+    const name = document.getElementById('tz-name');
+    const email = document.getElementById('tz-email');
+    const msg = document.getElementById('tz-msg');
+    let ok = true;
+    const emailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    document.getElementById('tz-name-err').classList.toggle('visible', !name.value.trim());
+    if (!name.value.trim()) { name.style.borderColor = '#C0392B'; ok = false; } else { name.style.borderColor = ''; }
+
+    document.getElementById('tz-email-err').classList.toggle('visible', !emailRe.test(email.value));
+    if (!emailRe.test(email.value)) { email.style.borderColor = '#C0392B'; ok = false; } else { email.style.borderColor = ''; }
+
+    document.getElementById('tz-msg-err').classList.toggle('visible', !msg.value.trim());
+    if (!msg.value.trim()) { msg.style.borderColor = '#C0392B'; ok = false; } else { msg.style.borderColor = ''; }
+
+    return ok;
+  }
+
+  form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (!validate()) return;
+
+    const name = document.getElementById('tz-name').value;
+    const email = document.getElementById('tz-email').value;
+    const phone = document.getElementById('tz-phone').value;
+    const msg = document.getElementById('tz-msg').value;
+    const sub = encodeURIComponent('Konzultace zdarma, ' + name);
+    const body = encodeURIComponent('Jméno: ' + name + '\nE-mail: ' + email + '\nTelefon: ' + phone + '\n\n' + msg);
+    window.open('mailto:info@tomaszahradnik.com?subject=' + sub + '&body=' + body);
+
+    form.style.display = 'none';
+    success.classList.add('visible');
+    success.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+
+  // Clear border on input
+  ['tz-name','tz-email','tz-msg'].forEach(id => {
+    document.getElementById(id).addEventListener('input', function() { this.style.borderColor = ''; });
+  });
+</script>
+</body>
+</html>

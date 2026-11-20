@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>O mně, Tomáš Zahradník, Interim CMO & marketingový stratég</title>
+  <meta name="description" content="Tomáš Zahradník, marketingový stratég a external CMO s 15 lety praxe. 4 roky CMO pro Labona.cz, 5 trhů EU, vícemilionové rozpočty. Nejsem agentura. Jsem součást týmu.">
+  <link rel="canonical" href="https://tomaszahradnik.com/o-mne/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <style>
+    /* ---- Hero 2-col ---- */
+    .tz-about-hero-grid {
+      display: grid;
+      grid-template-columns: 1fr 420px;
+      gap: 5rem;
+      align-items: center;
+    }
+    .tz-about-hero-photo-wrap {
+      position: relative;
+      border-radius: 20px;
+      overflow: hidden;
+      aspect-ratio: 3/4;
+      box-shadow: 0 32px 80px rgba(0,0,0,.35);
+    }
+    .tz-about-hero-photo-wrap .tz-photo-swap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+    }
+    .tz-about-hero-photo-wrap .tz-photo-swap img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%;
+      transition: opacity .45s ease;
+    }
+    .tz-about-hero-photo-wrap .tz-photo-swap .tz-photo-hover { opacity: 0; }
+    .tz-about-hero-photo-wrap .tz-photo-swap:hover .tz-photo-hover { opacity: 1; }
+    .tz-about-hero-photo-wrap .tz-photo-swap:hover .tz-photo-primary { opacity: 0; }
+
+    /* ---- Stats strip ---- */
+    .tz-about-stats {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 0;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .tz-about-stat {
+      padding: 2rem 2rem;
+      border-right: 1px solid var(--border);
+      text-align: center;
+    }
+    .tz-about-stat:last-child { border-right: none; }
+    .tz-about-stat-num {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 600;
+      color: var(--primary);
+      line-height: 1.1;
+      margin-bottom: .35rem;
+    }
+    .tz-about-stat-label {
+      font-size: .82rem;
+      color: var(--text-muted);
+      line-height: 1.4;
+    }
+
+    /* ---- Bio section ---- */
+    .tz-bio-grid {
+      display: grid;
+      grid-template-columns: 480px 1fr;
+      gap: 5rem;
+      align-items: start;
+    }
+    .tz-bio-photo {
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4/5;
+      box-shadow: 0 16px 48px rgba(106,76,147,.12);
+      position: sticky;
+      top: 5rem;
+    }
+    .tz-bio-photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 10%;
+      display: block;
+    }
+    .tz-bio-text h2 { margin-bottom: 1.5rem; }
+    .tz-bio-text p { font-size: 1.02rem; line-height: 1.8; color: var(--text-secondary); margin-bottom: 1.2rem; }
+    .tz-bio-text p strong { color: var(--text-primary); font-weight: 600; }
+    .tz-bio-text p:last-child { margin-bottom: 0; }
+    .tz-bio-timeline {
+      margin: 2rem 0;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+    .tz-bio-event {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 1.2rem;
+      align-items: start;
+    }
+    .tz-bio-event-year {
+      font-size: .78rem;
+      font-weight: 600;
+      color: var(--primary);
+      letter-spacing: .04em;
+      text-transform: uppercase;
+      padding-top: .15rem;
+    }
+    .tz-bio-event-content h4 {
+      font-size: .97rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: .2rem;
+    }
+    .tz-bio-event-content p {
+      font-size: .88rem;
+      color: var(--text-muted);
+      line-height: 1.6;
+      margin: 0;
+    }
+
+    /* ---- Ref quotes ---- */
+    .tz-refs-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .tz-ref-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .tz-ref-quote {
+      font-size: 1.08rem;
+      line-height: 1.7;
+      color: var(--text-primary);
+      font-style: italic;
+      margin-bottom: 1.5rem;
+      position: relative;
+    }
+    .tz-ref-quote::before {
+      content: '"';
+      font-family: 'Playfair Display', serif;
+      font-size: 3.5rem;
+      color: var(--primary);
+      opacity: .25;
+      position: absolute;
+      top: -.8rem;
+      left: -.3rem;
+      line-height: 1;
+    }
+    .tz-ref-quote-text { padding-left: 1.5rem; }
+    .tz-ref-author {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+    .tz-ref-author-info strong {
+      display: block;
+      font-size: .9rem;
+      font-weight: 600;
+      color: var(--text-primary);
+    }
+    .tz-ref-author-info span {
+      font-size: .82rem;
+      color: var(--text-muted);
+    }
+    .tz-ref-results {
+      margin-top: 1.2rem;
+      padding-top: 1.2rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .tz-ref-result-pill {
+      font-size: .78rem;
+      background: var(--surface-alt);
+      color: var(--text-secondary);
+      border-radius: 100px;
+      padding: .2rem .7rem;
+    }
+
+    /* ---- Vlastní projekty ---- */
+    .tz-projects-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.5rem;
+    }
+    .tz-project-card {
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem;
+      background: var(--surface);
+      transition: border-color .25s, box-shadow .25s;
+    }
+    .tz-project-card:hover {
+      border-color: var(--primary);
+      box-shadow: 0 4px 20px rgba(106,76,147,.1);
+    }
+    .tz-project-year {
+      font-size: .75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: .05em;
+      color: var(--primary);
+      margin-bottom: .6rem;
+    }
+    .tz-project-card h3 {
+      font-size: 1.1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: .4rem;
+    }
+    .tz-project-niche {
+      font-size: .82rem;
+      color: var(--text-muted);
+      margin-bottom: 1rem;
+    }
+    .tz-project-card p {
+      font-size: .9rem;
+      line-height: 1.65;
+      color: var(--text-secondary);
+    }
+    .tz-project-metric {
+      margin-top: 1rem;
+      font-size: .85rem;
+      font-weight: 500;
+      color: var(--primary);
+    }
+
+    /* ---- Hodnoty ---- */
+    .tz-values-dark {
+      background: var(--text-primary);
+      color: #fff;
+      padding: 6rem 0;
+    }
+    .tz-values-dark .tz-label { color: rgba(255,255,255,.5); }
+    .tz-values-dark .tz-label::before { background: rgba(255,255,255,.3); }
+    .tz-values-dark h2 { color: #fff; margin-bottom: 3rem; }
+    .tz-values-dark h2 em { color: var(--accent); }
+    .tz-values-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1.5rem;
+    }
+    .tz-value-card {
+      background: rgba(255,255,255,.06);
+      border: 1px solid rgba(255,255,255,.1);
+      border-radius: var(--radius);
+      padding: 2rem;
+    }
+    .tz-value-card h3 {
+      font-size: 1.08rem;
+      font-weight: 600;
+      color: #fff;
+      margin-bottom: .6rem;
+    }
+    .tz-value-card p {
+      font-size: .9rem;
+      line-height: 1.7;
+      color: rgba(255,255,255,.65);
+      margin: 0;
+    }
+    .tz-value-icon {
+      font-size: 1.6rem;
+      margin-bottom: .9rem;
+    }
+
+    /* ---- Honest section ---- */
+    .tz-honest-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3rem;
+    }
+    .tz-honest-block h3 {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text-primary);
+      margin-bottom: 1rem;
+    }
+    .tz-honest-list {
+      list-style: none;
+      padding: 0;
+      margin: 0;
+      display: flex;
+      flex-direction: column;
+      gap: .75rem;
+    }
+    .tz-honest-list li {
+      font-size: .92rem;
+      line-height: 1.6;
+      color: var(--text-secondary);
+      display: flex;
+      gap: .75rem;
+      align-items: flex-start;
+    }
+    .tz-honest-list li .tz-honest-icon {
+      flex-shrink: 0;
+      width: 20px;
+      height: 20px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: .7rem;
+      margin-top: .1rem;
+    }
+    .tz-honest-yes .tz-honest-icon { background: rgba(106,76,147,.12); color: var(--primary); }
+    .tz-honest-no .tz-honest-icon { background: rgba(220,53,69,.1); color: #dc3545; }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 900px) {
+      .tz-about-hero-grid { grid-template-columns: 1fr; gap: 3rem; }
+      .tz-about-hero-photo-wrap { max-width: 420px; }
+      .tz-about-stats { grid-template-columns: repeat(2, 1fr); }
+      .tz-about-stat:nth-child(2) { border-right: none; }
+      .tz-about-stat:nth-child(3) { border-top: 1px solid var(--border); }
+      .tz-about-stat:nth-child(4) { border-top: 1px solid var(--border); border-right: none; }
+      .tz-bio-grid { grid-template-columns: 1fr; }
+      .tz-bio-photo { position: static; aspect-ratio: 3/2; max-width: 480px; }
+      .tz-refs-grid { grid-template-columns: 1fr; }
+      .tz-projects-grid { grid-template-columns: 1fr; }
+      .tz-values-grid { grid-template-columns: 1fr; }
+      .tz-honest-grid { grid-template-columns: 1fr; gap: 2rem; }
+    }
+    @media (max-width: 600px) {
+      .tz-about-stats { grid-template-columns: 1fr 1fr; }
+      .tz-bio-event { grid-template-columns: 80px 1fr; gap: .8rem; }
+    }
+      .tz-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+    details summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  </style>
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          {"@type": "ListItem", "position": 1, "name": "Tomáš Zahradník", "item": "https://tomaszahradnik.com/"},
+          {"@type": "ListItem", "position": 2, "name": "O mně", "item": "https://tomaszahradnik.com/o-mne/"}
+        ]
+      },
+      {
+        "@type": "Person",
+        "name": "Tomáš Zahradník",
+        "jobTitle": "Interim CMO, marketingový stratég",
+        "url": "https://tomaszahradnik.com",
+        "sameAs": ["https://www.linkedin.com/in/tomaszahradnik/"],
+        "knowsAbout": ["Marketing management", "UX design", "E-commerce", "Marketing strategy", "AI automation"]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+
+<nav class="tz-nav" id="tz-nav">
+  <div class="tz-nav-inner">
+    <a href="../index.html" class="tz-nav-logo">Tomáš <em>Zahradník</em></a>
+    <ul class="tz-nav-links">
+      <li><a href="./index.html" style="color:var(--primary);">O&nbsp;mně</a></li>
+      <li><a href="../sluzby/index.html">Služby</a></li>
+      <li><a href="../index.html#reference">Reference</a></li>
+      <li><a href="../index.html#konzultace" class="tz-btn tz-btn-primary tz-btn-sm">Konzultace zdarma</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="tz-page-hero" style="padding-bottom: 6rem;">
+  <div class="tz-container">
+    <nav class="tz-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Tomáš Zahradník</a>
+      <span class="tz-breadcrumb-sep">›</span>
+      <span class="tz-breadcrumb-current">O mně</span>
+    </nav>
+    <div class="tz-about-hero-grid">
+      <div>
+        <div class="tz-label">O mně</div>
+        <h1>Za každým číslem<br>jsou <em>lidi</em></h1>
+        <p class="tz-hero-sub">Marketingový stratég a external CMO s 15 lety praxe. Nejsem agentura. Nastoupím, zorientuji&nbsp;se a&nbsp;zapojím se&nbsp;do týmu. Marketing stavím na&nbsp;datech, ale vím, že nejsme roboti.</p>
+        <div class="tz-avail"><span class="tz-avail-dot"></span>Zbývá mi kapacita pro 1 až 2 klienty</div>
+        <div class="tz-hero-actions" style="margin-top: 2rem;">
+          <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">30 min konzultace zdarma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="../sluzby/index.html" class="tz-btn tz-btn-outline">Co dělám</a>
+        </div>
+      </div>
+      <div>
+        <div class="tz-about-hero-photo-wrap">
+          <div class="tz-photo-swap">
+            <img src="../foto/SK-104.jpg" alt="Tomáš Zahradník, Interim CMO" class="tz-photo-primary" loading="eager">
+            <img src="../foto/SK-94.jpg" alt="Tomáš Zahradník" class="tz-photo-hover" loading="lazy">
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STATS STRIP -->
+<div class="tz-about-stats">
+  <div class="tz-about-stat">
+    <div class="tz-about-stat-num">15+</div>
+    <div class="tz-about-stat-label">let v&nbsp;marketingu</div>
+  </div>
+  <div class="tz-about-stat">
+    <div class="tz-about-stat-num">4</div>
+    <div class="tz-about-stat-label">roky jako CMO pro Labona.cz</div>
+  </div>
+  <div class="tz-about-stat">
+    <div class="tz-about-stat-num">5</div>
+    <div class="tz-about-stat-label">trhů EU v&nbsp;jednom portfoliu</div>
+  </div>
+  <div class="tz-about-stat">
+    <div class="tz-about-stat-num">3</div>
+    <div class="tz-about-stat-label">vlastní projekty od&nbsp;nuly</div>
+  </div>
+</div>
+
+<!-- BIO -->
+<section class="tz-section" style="background: #fff;">
+  <div class="tz-container">
+    <div class="tz-bio-grid">
+      <div class="tz-bio-photo tz-reveal">
+        <img src="../foto/SK-96.jpg" alt="Tomáš Zahradník" loading="lazy">
+      </div>
+      <div class="tz-bio-text tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-label">Příběh</div>
+        <h2>Odkud jsem přišel<br>a&nbsp;co to&nbsp;dalo <em>smysl</em></h2>
+        <p>Marketingu se věnuji přes 15 let. Začínal jsem v&nbsp;UX designu a&nbsp;UX výzkumu, kde jsem se naučil nejdůležitější věc: <strong>ptát se před tím, než navrhneme řešení.</strong> Tahle zvyklost ze mě nevymizela.</p>
+        <p>V&nbsp;roce 2018 jsem nastoupil jako CMO do <strong>Labona.cz</strong>, výrobce stínicí techniky na&nbsp;míru. Čtyři roky, pět trhů EU, dvojciferný růst obratu, vícemilionové rozpočty. Naučil jsem se, co to&nbsp;znamená řídit marketing jako byznys, ne jako kreativu.</p>
+        <p>Pak jsem přišel do <strong>Skinners</strong> jako Head of Marketing. Barefoot boty s globálním publikem, desítky kampaní, migrace e-shopu z&nbsp;Prestshopu na&nbsp;Shopify, vedení MKT a&nbsp;IT týmu.</p>
+        <p>Dneska pracuji jako external CMO a&nbsp;marketingový stratég. Přicházím do firem jako součást týmu, ne jako dodavatel výstupů. Nastoupím, rychle se&nbsp;zorientuji a&nbsp;zapojím se&nbsp;do práce.</p>
+        <div class="tz-bio-timeline">
+          <div class="tz-bio-event tz-reveal">
+            <div class="tz-bio-event-year">2018–2023</div>
+            <div class="tz-bio-event-content">
+              <h4>CMO, Labona.cz</h4>
+              <p>Stínicí technika na&nbsp;míru. 5 trhů EU, dvojciferný růst obratu, vícemilionové rozpočty. Konverzní redesign webu, nižší CPA.</p>
+            </div>
+          </div>
+          <div class="tz-bio-event tz-reveal">
+            <div class="tz-bio-event-year">2023–2024</div>
+            <div class="tz-bio-event-content">
+              <h4>Head of Marketing, Skinners</h4>
+              <p>Barefoot boty s&nbsp;globálním publikem. Desítky kampaní, Asana implementace, migrace na&nbsp;Shopify, vedení MKT&nbsp;+&nbsp;IT týmu.</p>
+            </div>
+          </div>
+          <div class="tz-bio-event tz-reveal">
+            <div class="tz-bio-event-year">2024–dnes</div>
+            <div class="tz-bio-event-content">
+              <h4>External CMO & stratég</h4>
+              <p>Pomáhám majitelům firem řídit marketing. Weekly spolupráce, jasné dohody, měřitelné výsledky.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REFERENCE -->
+<section class="tz-section" style="background: var(--surface-alt);">
+  <div class="tz-container">
+    <div class="tz-features-head tz-reveal">
+      <div class="tz-label">Co říkají klienti</div>
+      <h2>Výsledky mluví <em>samy za sebe</em></h2>
+    </div>
+    <div class="tz-refs-grid" style="margin-top: 3rem;">
+
+      <div class="tz-ref-card tz-reveal">
+        <div class="tz-ref-quote">
+          <div class="tz-ref-quote-text">Získali jsme stabilitu, která nám umožňuje růst bez chaosu. Konečně víme, co děláme, proč to&nbsp;děláme a&nbsp;co to&nbsp;přináší.</div>
+        </div>
+        <div class="tz-ref-author">
+          <div class="tz-ref-author-info">
+            <strong>Lenka Bláhová</strong>
+            <span>Majitelka, Lyopotraviny</span>
+          </div>
+        </div>
+        <div class="tz-ref-results">
+          <span class="tz-ref-result-pill">P&amp;L systém</span>
+          <span class="tz-ref-result-pill">Publikační plán</span>
+          <span class="tz-ref-result-pill">Asana implementace</span>
+          <span class="tz-ref-result-pill">Interim CMO</span>
+        </div>
+      </div>
+
+      <div class="tz-ref-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-ref-quote">
+          <div class="tz-ref-quote-text">Ušetřil roky práce. Pokrok, který by mi jinak trval roky, vmáčknul do&nbsp;pár měsíců.</div>
+        </div>
+        <div class="tz-ref-author">
+          <div class="tz-ref-author-info">
+            <strong>Dominik Chu Huu</strong>
+            <span>Founder, Movle</span>
+          </div>
+        </div>
+        <div class="tz-ref-results">
+          <span class="tz-ref-result-pill">Mentoring</span>
+          <span class="tz-ref-result-pill">Marketingová strategie</span>
+        </div>
+      </div>
+
+      <div class="tz-ref-card tz-reveal">
+        <div class="tz-ref-quote">
+          <div class="tz-ref-quote-text">Čtyři roky CMO pro Labona.cz, dvojciferný růst obratu, expanze do&nbsp;5 zemí EU, nižší CPA. Marketing přestal být náklad a&nbsp;stal se motorem růstu.</div>
+        </div>
+        <div class="tz-ref-author">
+          <div class="tz-ref-author-info">
+            <strong>Labona.cz</strong>
+            <span>Stínicí technika na&nbsp;míru</span>
+          </div>
+        </div>
+        <div class="tz-ref-results">
+          <span class="tz-ref-result-pill">CMO, 4 roky</span>
+          <span class="tz-ref-result-pill">5 trhů EU</span>
+          <span class="tz-ref-result-pill">Dvojciferný růst</span>
+          <span class="tz-ref-result-pill">Konverzní redesign</span>
+        </div>
+      </div>
+
+      <div class="tz-ref-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-ref-quote">
+          <div class="tz-ref-quote-text">Metriky a&nbsp;postupy pro systematické řízení marketingu. Konečně víme, co měřit a&nbsp;jak vyhodnocovat efektivitu kampaní.</div>
+        </div>
+        <div class="tz-ref-author">
+          <div class="tz-ref-author-info">
+            <strong>Czech Virus</strong>
+            <span>Sportovní výživa</span>
+          </div>
+        </div>
+        <div class="tz-ref-results">
+          <span class="tz-ref-result-pill">Konzultant</span>
+          <span class="tz-ref-result-pill">KPIs a&nbsp;metriky</span>
+          <span class="tz-ref-result-pill">Marketing reporting</span>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- VLASTNÍ PROJEKTY -->
+<section class="tz-section" style="background: #fff;">
+  <div class="tz-container">
+    <div class="tz-features-head tz-reveal">
+      <div class="tz-label">Vlastní projekty</div>
+      <h2>Věci, které jsem vybudoval <em>od nuly</em></h2>
+      <p>Marketing bez vlastního rizika chápu jako teorii. Proto mám za sebou tři projekty, kde jsem byl na&nbsp;druhé straně tabulky.</p>
+    </div>
+    <div class="tz-projects-grid" style="margin-top: 3rem;">
+
+      <div class="tz-project-card tz-reveal">
+        <div class="tz-project-year">2022</div>
+        <h3>Tozame.cz</h3>
+        <div class="tz-project-niche">Japonská keramika</div>
+        <p>E-shop s&nbsp;japonskou keramikou a&nbsp;potřebami na&nbsp;čajový ceremonál. Postavil jsem ho od&nbsp;nuly: produkty, marketing, logistiku. Prvních 6 měsíců přineslo 600+ objednávek a&nbsp;850 tis. Kč obratu.</p>
+        <div class="tz-project-metric">850 tis. Kč za 6 měsíců · 600+ objednávek</div>
+      </div>
+
+      <div class="tz-project-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-project-year">2016–2021</div>
+        <h3>DietSystem</h3>
+        <div class="tz-project-niche">Aplikace pro nutričními terapeuty</div>
+        <p>Webová aplikace pro nutriční terapeuty a&nbsp;jejich klienty. Stovky aktivních uživatelů po&nbsp;celé ČR, nasazená ve&nbsp;školách. Tohle je ten typ projektu, kde se naučíte, že produkt a&nbsp;marketing jsou jedno.</p>
+        <div class="tz-project-metric">Stovky uživatelů · školy v&nbsp;ČR</div>
+      </div>
+
+      <div class="tz-project-card tz-reveal" style="transition-delay:.2s;">
+        <div class="tz-project-year">2012–dnes</div>
+        <h3>Jugglequip</h3>
+        <div class="tz-project-niche">Žonglérské vybavení</div>
+        <p>E-shop se žonglérským vybavením, který jsem v&nbsp;roce 2022 předal světovému žonglérovi. Stále aktivní. Důkaz, že e-shop jde provozovat i&nbsp;mimo mainstream a&nbsp;s nulou reklamy, jen na&nbsp;komunitě.</p>
+        <div class="tz-project-metric">Aktivní dodnes · předáno top světovému žonglérovi</div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- HODNOTY -->
+<section class="tz-values-dark">
+  <div class="tz-container">
+    <div class="tz-features-head tz-reveal" style="text-align:left; max-width:580px;">
+      <div class="tz-label">Jak pracuji</div>
+      <h2>To, na&nbsp;čem mi <em>záleží</em></h2>
+    </div>
+    <div class="tz-values-grid" style="margin-top: 3rem;">
+
+      <div class="tz-value-card tz-reveal">
+        <div class="tz-value-icon">🤝</div>
+        <h3>Osobní přístup</h3>
+        <p>Rozpočty nejsou čísla. Jsou to&nbsp;reální peníze lidí, kteří makají, aby firma fungovala. K&nbsp;tomu přistupuji s&nbsp;respektem a&nbsp;zodpovědností.</p>
+      </div>
+
+      <div class="tz-value-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-value-icon">💬</div>
+        <h3>Transparentní komunikace</h3>
+        <p>Jasné dohody, žádná překvapení. Vím, v&nbsp;čem jsem dobrý a&nbsp;v&nbsp;čem ne. Říkám to&nbsp;nahlas, protože falešná skromnost nikomu nepomůže.</p>
+      </div>
+
+      <div class="tz-value-card tz-reveal" style="transition-delay:.2s;">
+        <div class="tz-value-icon">🧭</div>
+        <h3>Silný morální kompas</h3>
+        <p>Záleží mi na&nbsp;lidech v&nbsp;týmu i&nbsp;na druhé straně obrazovky. Nepracuji na&nbsp;projektech, které poškozují lidi, zvířata nebo přírodu.</p>
+      </div>
+
+      <div class="tz-value-card tz-reveal" style="transition-delay:.3s;">
+        <div class="tz-value-icon">🔀</div>
+        <h3>Přesahový pohled</h3>
+        <p>UX, grafika, design, PPC, webdesign, AI automatizace. Vidím věci, které specializovaný marketér nevidí, protože jsem byl na&nbsp;všech těch místech.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CO DĚLÁM A CO NE -->
+<section class="tz-section" style="background: #fff;">
+  <div class="tz-container">
+    <div class="tz-features-head tz-reveal">
+      <div class="tz-label">Hranice spolupráce</div>
+      <h2>Co dělám rád a&nbsp;co <em>nedělám</em></h2>
+      <p>Tohle nemám rád obcházet. Raději to říct rovnou.</p>
+    </div>
+    <div class="tz-honest-grid" style="margin-top: 3rem;">
+
+      <div class="tz-honest-block tz-honest-yes tz-reveal">
+        <h3>Rád to dělám</h3>
+        <ul class="tz-honest-list">
+          <li>
+            <span class="tz-honest-icon">✓</span>
+            <span>Konzultuji a&nbsp;stavím marketingové a&nbsp;komunikační strategie od&nbsp;základů</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon">✓</span>
+            <span>Pomáhám klientům definovat, co je nejvíc bolí, a&nbsp;prioritizuji pozornost</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon">✓</span>
+            <span>Věci řeším transparentně a&nbsp;dávám do&nbsp;spolupráce jasnost</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon">✓</span>
+            <span>Pracuji s&nbsp;AI automatizací a&nbsp;interními nástroji, které šetří čas</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon">✓</span>
+            <span>Spolupracuji long-term: weekly nebo bi-weekly, přes celý marketingový ekosystém</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="tz-honest-block tz-honest-no tz-reveal" style="transition-delay:.1s;">
+        <h3>Tohle nedělám</h3>
+        <ul class="tz-honest-list">
+          <li>
+            <span class="tz-honest-icon" style="background:rgba(220,53,69,.1); color:#dc3545;">✕</span>
+            <span>Rutinní práci bez přidané hodnoty, tam patří agentura</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon" style="background:rgba(220,53,69,.1); color:#dc3545;">✕</span>
+            <span>Předstírám, že něco nevidím nebo se to&nbsp;neděje</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon" style="background:rgba(220,53,69,.1); color:#dc3545;">✕</span>
+            <span>Zaručuji konkrétní tržby: nikdo to&nbsp;nezaručí a&nbsp;kdo říká, že ano, lže</span>
+          </li>
+          <li>
+            <span class="tz-honest-icon" style="background:rgba(220,53,69,.1); color:#dc3545;">✕</span>
+            <span>Pracuji s&nbsp;firmami, jejichž hodnoty jsou v&nbsp;rozporu s&nbsp;respektem k&nbsp;lidem, zvířatům nebo přírodě</span>
+          </li>
+        </ul>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- PHOTO SECTION -->
+<div style="height: 480px; overflow: hidden; position: relative;">
+  <img src="../foto/SK-90.jpg" alt="Tomáš Zahradník" loading="lazy" style="width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:brightness(.88) saturate(.9);">
+  <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(26,21,35,.0) 30%, rgba(26,21,35,.85)); display:flex; align-items:flex-end; padding:3rem 0;">
+    <div class="tz-container">
+      <p style="font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic; color:#fff; max-width:680px; line-height:1.5; margin:0;">„Marketing stavím na&nbsp;strategii a&nbsp;datech, ale vím, že za&nbsp;každým číslem jsou lidi."</p>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<section class="tz-cta-dark" id="konzultace">
+  <div class="tz-container tz-cta-dark-inner tz-reveal">
+    <div>
+      <div class="tz-label" style="color:rgba(255,255,255,.5);">Pojďme se potkat</div>
+      <h2 style="color:#fff; margin-bottom:.75rem;">30 minut, zdarma,<br>bez <em>závazku</em></h2>
+      <p style="color:rgba(255,255,255,.65); font-size:1rem; line-height:1.7; max-width:480px;">Popíšete situaci a&nbsp;co vás trápí. Já sdělím, jestli a&nbsp;jak mohu pomoci. Pokud si nesedneme, žádná škoda. Popovídáme si a&nbsp;rozejdeme se s&nbsp;jasnem.</p>
+    </div>
+    <div style="text-align:right;">
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-cta" style="font-size:1.08rem; padding:1rem 2.2rem; display:inline-flex; align-items:center; gap:.6rem;">
+        Rezervovat konzultaci
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </a>
+      <div style="margin-top:.9rem; font-size:.82rem; color:rgba(255,255,255,.45);">1 750 Kč/hod · nebo projektem</div>
+    </div>
+  </div>
+</section>
+
+<footer class="tz-footer">
+  <div class="tz-container tz-footer-inner">
+    <div class="tz-footer-brand">
+      <a href="../index.html" class="tz-footer-logo">Tomáš <em>Zahradník</em></a>
+      <p>Interim CMO &amp; marketingový stratég.<br>Praha a&nbsp;online.</p>
+    </div>
+    <div>
+      <div class="tz-footer-heading">Stránky</div>
+      <ul class="tz-footer-links">
+        <li><a href="./index.html">O mně</a></li>
+        <li><a href="../sluzby/index.html">Služby</a></li>
+        <li><a href="../index.html#reference">Reference</a></li>
+        <li><a href="../index.html#konzultace">Konzultace zdarma</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="tz-footer-heading">Služby</div>
+      <ul class="tz-footer-links">
+        <li><a href="../sluzby/interim-cmo.html">Interim CMO</a></li>
+        <li><a href="../sluzby/komunikacni-strategie.html">Komunikační strategie</a></li>
+        <li><a href="../sluzby/ux-audit.html">UX audit</a></li>
+        <li><a href="../sluzby/pl-plan.html">P&amp;L plán</a></li>
+      </ul>
+    </div>
+    <div>
+      <div class="tz-footer-heading">Kontakt</div>
+      <ul class="tz-footer-links">
+        <li><a href="mailto:tomas@tomaszahradnik.com">tomas@tomaszahradnik.com</a></li>
+        <li><a href="https://www.linkedin.com/in/tomaszahradnik/" target="_blank" rel="noopener">LinkedIn</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="tz-footer-bottom">
+    <div class="tz-container">
+      <span>© 2025 Tomáš Zahradník</span>
+    </div>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>

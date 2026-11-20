@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Marketingové služby | Tomáš Zahradník, Interim CMO</title>
+  <meta name="description" content="Kompletní přehled marketingových služeb Tomáše Zahradníka. Interim CMO, strategie, UX audit, AI automatizace a další. Konzultace zdarma.">
+  <link rel="canonical" href="https://tomaszahradnik.com/sluzby/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tomáš Zahradník","item":"https://tomaszahradnik.com/"},{"@type":"ListItem","position":2,"name":"Služby","item":"https://tomaszahradnik.com/sluzby/"}]}
+  </script>
+  <style>
+    /* ── Flagship card ── */
+    .tz-flagship {
+      background: var(--surface-alt);
+      border: 2px solid var(--primary);
+      border-radius: var(--radius);
+      padding: 2.5rem 2.25rem;
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 2rem;
+      align-items: center;
+      text-decoration: none;
+      transition: all .28s ease;
+      margin-bottom: 1.25rem;
+    }
+    .tz-flagship:hover { box-shadow: var(--shadow-lg); transform: translateY(-2px); }
+    .tz-flagship-left { display: flex; flex-direction: column; gap: .85rem; }
+    .tz-flagship-badge {
+      display: inline-flex; align-items: center; gap: .4rem;
+      font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .11em;
+      color: var(--primary); background: rgba(106,76,147,.12);
+      border-radius: 100px; padding: .22rem .75rem; width: fit-content;
+    }
+    .tz-flagship-badge::before { content: '★'; font-size: .65rem; }
+    .tz-flagship h2 {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 1.35rem; font-weight: 700; color: var(--text-primary); margin: 0;
+    }
+    .tz-flagship p { font-size: .96rem; line-height: 1.65; max-width: 56ch; }
+    .tz-flagship-checks { display: flex; flex-direction: column; gap: .4rem; margin-top: .2rem; }
+    .tz-flagship-check {
+      display: flex; align-items: center; gap: .55rem;
+      font-size: .88rem; color: var(--text-secondary);
+    }
+    .tz-flagship-check::before {
+      content: '✓'; width: 18px; height: 18px; border-radius: 50%;
+      background: rgba(106,76,147,.12); border: 1.5px solid var(--accent);
+      display: flex; align-items: center; justify-content: center;
+      font-size: .62rem; font-weight: 800; color: var(--primary);
+      flex-shrink: 0; line-height: 18px; text-align: center;
+    }
+    .tz-flagship-cta {
+      display: flex; align-items: center; gap: .5rem;
+      background: var(--primary); color: #fff;
+      padding: .9rem 1.6rem; border-radius: 100px;
+      font-size: .92rem; font-weight: 600; white-space: nowrap;
+      transition: all .22s;
+    }
+    .tz-flagship:hover .tz-flagship-cta { background: var(--primary-dark); box-shadow: 0 8px 24px rgba(106,76,147,.28); }
+
+    /* ── Service cards grid ── */
+    .tz-svc-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.1rem;
+    }
+    .tz-svc-card {
+      background: #fff;
+      border: 1.5px solid var(--border);
+      border-radius: var(--radius);
+      padding: 1.75rem 1.6rem;
+      display: flex; flex-direction: column; gap: .7rem;
+      text-decoration: none;
+      transition: all .28s ease;
+    }
+    .tz-svc-card:hover { border-color: var(--accent); box-shadow: var(--shadow); transform: translateY(-3px); }
+    .tz-svc-card-icon {
+      width: 42px; height: 42px; border-radius: 11px;
+      background: var(--surface-alt);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--primary); flex-shrink: 0;
+    }
+    .tz-svc-card-label {
+      font-size: .72rem; font-weight: 700; text-transform: uppercase;
+      letter-spacing: .1em; color: var(--primary);
+    }
+    .tz-svc-card h3 {
+      font-family: 'Inter Tight', sans-serif;
+      font-size: 1rem; font-weight: 700; color: var(--text-primary); margin: 0;
+    }
+    .tz-svc-card p { font-size: .86rem; line-height: 1.65; flex: 1; }
+    .tz-svc-card-link {
+      font-size: .86rem; font-weight: 600; color: var(--primary);
+      display: flex; align-items: center; gap: .3rem;
+      margin-top: .15rem;
+    }
+
+    /* ── Pricing bar ── */
+    .tz-pricing-bar {
+      background: var(--text-primary);
+      border-radius: var(--radius);
+      padding: 1.6rem 2rem;
+      display: flex; align-items: center; justify-content: space-between;
+      gap: 1.5rem; flex-wrap: wrap;
+      margin-top: 2.5rem;
+    }
+    .tz-pricing-bar-left { display: flex; flex-direction: column; gap: .2rem; }
+    .tz-pricing-bar-label { font-size: .73rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.45); }
+    .tz-pricing-bar-value { font-size: 1.5rem; font-weight: 700; color: #fff; font-family: 'Playfair Display', serif; }
+    .tz-pricing-bar-value em { color: var(--accent); font-style: italic; }
+    .tz-pricing-bar-right { display: flex; align-items: center; gap: 2rem; flex-wrap: wrap; }
+    .tz-pricing-pill {
+      display: flex; align-items: center; gap: .5rem;
+      font-size: .88rem; color: rgba(255,255,255,.65);
+    }
+    .tz-pricing-pill::before {
+      content: ''; width: 6px; height: 6px; border-radius: 50%;
+      background: var(--accent); flex-shrink: 0;
+    }
+
+    @media (max-width: 860px) {
+      .tz-svc-grid { grid-template-columns: 1fr 1fr; }
+      .tz-flagship { grid-template-columns: 1fr; }
+      .tz-flagship-cta { width: fit-content; }
+    }
+    @media (max-width: 540px) {
+      .tz-svc-grid { grid-template-columns: 1fr; }
+      .tz-pricing-bar { flex-direction: column; align-items: flex-start; }
+      .tz-pricing-bar-right { flex-direction: column; align-items: flex-start; gap: .6rem; }
+    }
+      .tz-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
+    details summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+  </style>
+</head>
+<body>
+
+<nav class="tz-nav" id="tz-nav">
+  <div class="tz-nav-inner">
+    <a href="../index.html" class="tz-nav-logo">Tomáš <em>Zahradník</em></a>
+    <ul class="tz-nav-links">
+      <li><a href="../o-mne/index.html">O mně</a></li>
+      <li><a href="./" aria-current="page" style="color:var(--primary);">Služby</a></li>
+      <li><a href="../index.html#reference">Reference</a></li>
+      <li><a href="../index.html#konzultace" class="tz-btn tz-btn-primary tz-btn-sm">Konzultace zdarma</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section class="tz-page-hero">
+  <div class="tz-container tz-page-hero-inner">
+    <nav class="tz-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Tomáš Zahradník</a>
+      <span class="tz-breadcrumb-sep">›</span>
+      <span class="tz-breadcrumb-current">Služby</span>
+    </nav>
+    <div class="tz-label">Co dělám</div>
+    <h1>Marketingové <em>služby</em></h1>
+    <p class="tz-hero-sub">Pracuji na tom, co firmám opravdu pomáhá, ne na tom, co dobře vypadá na prezentaci. 8 služeb, jedna sazba, žádné skryté poplatky.</p>
+    <div class="tz-hero-actions">
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">30 min konzultace zdarma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="../o-mne/index.html" class="tz-btn tz-btn-outline">O mně</a>
+    </div>
+  </div>
+</section>
+
+<div class="tz-specialist-bar">
+  <div class="tz-specialist-bar-inner">
+    <img src="../foto/omne.jpg" width="44" height="44" class="tz-specialist-photo" alt="Tomáš Zahradník">
+    <div>
+      <span class="tz-specialist-name">Tomáš Zahradník</span>
+      <span class="tz-specialist-role">Interim CMO &amp; marketingový stratég</span>
+    </div>
+  </div>
+</div>
+
+<section class="tz-section" style="background:#fff;">
+  <div class="tz-container">
+
+    <!-- Flagship -->
+    <a href="interim-cmo.html" class="tz-flagship tz-reveal">
+      <div class="tz-flagship-left">
+        <div class="tz-flagship-badge">Flagship služba</div>
+        <h2>Řízení marketingu (Interim CMO)</h2>
+        <p>Strategický external CMO na weekly nebo bi-weekly bázi. Vstoupím do týmu, nastavím strategii, procesy a metriky, a zůstanu tak dlouho, jak je potřeba.</p>
+        <div class="tz-flagship-checks">
+          <div class="tz-flagship-check">Rychlé zorientování bez dlouhého onboardingu</div>
+          <div class="tz-flagship-check">Strategie, procesy i denní operativa</div>
+          <div class="tz-flagship-check">Přesahový pohled přes UX, grafiku, PPC, AI</div>
+        </div>
+      </div>
+      <div class="tz-flagship-cta">
+        Detail
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+      </div>
+    </a>
+
+    <!-- 7 service cards -->
+    <div class="tz-svc-grid">
+
+      <a href="komunikacni-strategie.html" class="tz-svc-card tz-reveal">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+        </div>
+        <div class="tz-svc-card-label">Strategie</div>
+        <h3>Komunikační & marketingová strategie</h3>
+        <p>Cílové skupiny, pozicinování, klíčová sdělení. Strategie, která drží víc než jeden brief a dává smysl celému týmu.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="ux-audit.html" class="tz-svc-card tz-reveal" style="transition-delay:.05s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg>
+        </div>
+        <div class="tz-svc-card-label">UX</div>
+        <h3>UX audit na první dobrou</h3>
+        <p>Živé nahrávání první návštěvy webu s hlasovým komentářem. Reálný pohled nováčka. Konkrétní doporučení do 48 hodin.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="pl-plan.html" class="tz-svc-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z"/></svg>
+        </div>
+        <div class="tz-svc-card-label">Plánování</div>
+        <h3>P &amp; L tabulka a marketingový plán</h3>
+        <p>KPIs, tržby, náklady, sezónní koeficienty. Roční plán, který tým zvládne pochopit a dodržet bez MBA.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="publikacni-plan.html" class="tz-svc-card tz-reveal" style="transition-delay:.05s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>
+        </div>
+        <div class="tz-svc-card-label">Obsah</div>
+        <h3>Publikační plán</h3>
+        <p>Web, sociální sítě, newslettery, influenceři, provázané kanály a redakční kalendář na míru vaší firmě.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="ai-automatizace.html" class="tz-svc-card tz-reveal" style="transition-delay:.1s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/></svg>
+        </div>
+        <div class="tz-svc-card-label">AI & technologie</div>
+        <h3>AI automatizace & interní nástroje</h3>
+        <p>Automatické newslettery, produktové texty, SEO články. Nakrmené strategií a tónem vaší značky, ne generickým výstupem.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="projektove-rizeni.html" class="tz-svc-card tz-reveal" style="transition-delay:.15s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <div class="tz-svc-card-label">PM</div>
+        <h3>Projektové řízení</h3>
+        <p>Implementace ClickUp nebo Asana. Procesy, role a úkoly nastavené tak, aby marketing nestál na jednom člověku.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+      <a href="ux-vyzkum.html" class="tz-svc-card tz-reveal" style="transition-delay:.05s;">
+        <div class="tz-svc-card-icon">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg>
+        </div>
+        <div class="tz-svc-card-label">UX výzkum</div>
+        <h3>UX výzkum</h3>
+        <p>Hloubkové rozhovory a uživatelské testování. Zjistíte proč zákazníci odcházejí, ne jen kde na webu klikají.</p>
+        <div class="tz-svc-card-link">Detail <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div>
+      </a>
+
+    </div>
+
+    <!-- Pricing bar -->
+    <div class="tz-pricing-bar tz-reveal">
+      <div class="tz-pricing-bar-left">
+        <div class="tz-pricing-bar-label">Sazba</div>
+        <div class="tz-pricing-bar-value">1 750 Kč<em>/hod</em></div>
+      </div>
+      <div class="tz-pricing-bar-right">
+        <div class="tz-pricing-pill">Projektové nacenění na základě zadání</div>
+        <div class="tz-pricing-pill">Bez DPH · fyzická osoba</div>
+        <div class="tz-pricing-pill">Bez skrytých poplatků</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="tz-cta-section">
+  <div class="tz-container">
+    <div class="tz-cta-box tz-reveal">
+      <div class="tz-label" style="justify-content:center;">Začněte zde</div>
+      <h2>Nevíte, které <em>řešení</em> je pro vás?</h2>
+      <p>Rezervujte si 30 minut zdarma. Popíšete situaci, já doporučím, co by vám opravdu pomohlo, a jestli to budu já, nebo někdo jiný.</p>
+      <div class="tz-cta-perks">
+        <span class="tz-cta-perk">30 min · zdarma</span>
+        <span class="tz-cta-perk">Bez závazku</span>
+        <span class="tz-cta-perk">Do 48 hodin odpovím</span>
+      </div>
+      <div class="tz-cta-actions">
+        <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">Rezervovat konzultaci</a>
+        <a href="../index.html" class="tz-btn tz-btn-outline">Zpět na úvod</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="tz-footer">
+  <div class="tz-footer-inner">
+    <div>
+      <a href="../index.html" class="tz-footer-brand">Tomáš <em>Zahradník</em></a>
+      <p class="tz-footer-desc">Interim CMO · marketingový stratég · UX</p>
+    </div>
+    <div class="tz-footer-links">
+      <a href="mailto:info@tomaszahradnik.com">info@tomaszahradnik.com</a>
+      <a href="tel:+420774587771">+420 774 587 771</a>
+      <a href="https://www.linkedin.com/in/tomaszahradnik" target="_blank" rel="noopener">LinkedIn</a>
+    </div>
+  </div>
+  <div class="tz-footer-bottom">
+    <span>© 1994–2026 Tomáš Zahradník</span>
+    <span>Fyzická osoba (neplátce DPH) · IČ:&nbsp;00731447</span>
+  </div>
+</footer>
+
+<script src="../assets/main.js"></script>
+</body>
+</html>
