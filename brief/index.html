@@ -1,0 +1,730 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Úvodní brief spolupráce – Tomáš Zahradník</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #6A4C93;
+      --primary-light: #8B6DB5;
+      --primary-dark: #4E3570;
+      --accent: #C4A8E8;
+      --surface: #FAFAF8;
+      --surface-alt: #F3EFF9;
+      --text-primary: #1A1523;
+      --text-secondary: #5C5470;
+      --text-muted: #9B93A8;
+      --border: #E8E0F0;
+      --text-body: #3F3852;
+      --ok: #1F7A55;
+    }
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 17px; }
+    body {
+      font-family: 'Inter Tight', sans-serif; color: var(--text-primary);
+      background: #EDEAF4; -webkit-font-smoothing: antialiased; line-height: 1.6;
+      min-height: 100vh; display: flex; flex-direction: column;
+    }
+    button { font-family: inherit; }
+    a { color: var(--primary); font-weight: 600; }
+
+    /* ─── TOP BAR ─── */
+    .tz-top {
+      position: sticky; top: 0; z-index: 20; background: rgba(255,255,255,.92);
+      backdrop-filter: blur(8px); border-bottom: 1px solid var(--border);
+    }
+    .tz-top-inner { max-width: 760px; margin: 0 auto; padding: .8rem 1.25rem; display: flex; align-items: center; gap: 1rem; }
+    .tz-brand { font-family: 'Playfair Display', serif; font-weight: 600; font-size: 1rem; white-space: nowrap; }
+    .tz-brand em { color: var(--primary); }
+    .tz-prog { flex: 1; display: flex; align-items: center; gap: .75rem; min-width: 0; }
+    .tz-prog-track { flex: 1; height: 8px; background: var(--surface-alt); border-radius: 100px; overflow: hidden; }
+    .tz-prog-fill { height: 100%; width: 0; background: linear-gradient(90deg, var(--primary-light), var(--primary)); border-radius: 100px; transition: width .5s cubic-bezier(.2,.8,.2,1); }
+    .tz-prog-label { font-size: .78rem; font-weight: 700; color: var(--text-secondary); white-space: nowrap; }
+    .tz-top.is-hidden .tz-prog { visibility: hidden; }
+
+    /* ─── STAGE ─── */
+    .tz-stage { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 2.25rem 1.25rem 7rem; }
+    .tz-step { animation: tz-in .45s cubic-bezier(.2,.8,.2,1); }
+    .tz-step.is-back { animation-name: tz-in-back; }
+    @keyframes tz-in { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    @keyframes tz-in-back { from { opacity: 0; transform: translateY(-18px); } to { opacity: 1; transform: none; } }
+
+    .tz-kicker {
+      display: inline-flex; align-items: center; gap: .5rem; font-size: .74rem; font-weight: 700;
+      letter-spacing: .13em; text-transform: uppercase; color: var(--primary); margin-bottom: .8rem;
+    }
+    .tz-kicker::before { content: ''; width: 20px; height: 1.5px; background: var(--primary); }
+    .tz-h {
+      font-family: 'Playfair Display', serif; font-size: clamp(1.9rem, 5vw, 2.6rem);
+      font-weight: 700; line-height: 1.12; margin-bottom: .7rem;
+    }
+    .tz-h em { color: var(--primary); }
+    .tz-lead { font-size: 1.05rem; color: var(--text-body); max-width: 600px; margin-bottom: 2rem; }
+
+    /* ─── QUESTION CARD ─── */
+    .tz-q {
+      background: #fff; border: 1.5px solid var(--border); border-radius: 18px;
+      padding: 1.4rem 1.5rem 1.5rem; margin-bottom: 1rem; box-shadow: 0 2px 12px rgba(106,76,147,.05);
+      transition: border-color .2s, box-shadow .2s;
+    }
+    .tz-q:focus-within { border-color: var(--accent); box-shadow: 0 6px 24px rgba(106,76,147,.10); }
+    .tz-q-title { display: block; font-size: 1.08rem; font-weight: 600; line-height: 1.45; color: var(--text-primary); }
+    .tz-q-title .req { color: var(--primary); }
+    .tz-q-hint { font-size: .9rem; color: var(--text-secondary); margin-top: .3rem; line-height: 1.55; }
+    .tz-q-body { margin-top: 1rem; }
+
+    .tz-in, .tz-ta {
+      width: 100%; font: inherit; font-size: 1rem; color: var(--text-primary);
+      background: var(--surface); border: 1.5px solid var(--border); border-radius: 12px;
+      padding: .8rem 1rem; line-height: 1.55; transition: border-color .2s, background .2s, box-shadow .2s;
+    }
+    .tz-ta { min-height: 96px; resize: none; overflow: hidden; }
+    .tz-in::placeholder, .tz-ta::placeholder { color: #ABA3B8; }
+    .tz-in:focus, .tz-ta:focus { outline: none; border-color: var(--primary-light); background: #fff; box-shadow: 0 0 0 4px rgba(106,76,147,.10); }
+    .tz-in.is-error { border-color: #D9534F; }
+    .tz-grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .tz-grid3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; }
+    .tz-mini-label { display: block; font-size: .82rem; font-weight: 600; color: var(--text-secondary); margin-bottom: .3rem; }
+
+    .tz-under { display: flex; justify-content: space-between; align-items: center; gap: .75rem; margin-top: .5rem; min-height: 1.6rem; }
+    .tz-idk {
+      font-size: .82rem; font-weight: 600; color: var(--text-secondary); background: none; border: none;
+      cursor: pointer; padding: .2rem .1rem; border-bottom: 1px dashed var(--text-muted);
+    }
+    .tz-idk:hover { color: var(--primary); border-color: var(--primary); }
+    .tz-tick { font-size: .8rem; font-weight: 600; color: var(--ok); opacity: 0; transition: opacity .25s; }
+    .tz-q.is-done .tz-tick { opacity: 1; }
+
+    /* ─── CHIPS ─── */
+    .tz-chips { display: flex; flex-wrap: wrap; gap: .55rem; }
+    .tz-chip {
+      display: inline-flex; align-items: center; gap: .45rem; font-size: .95rem; font-weight: 500;
+      color: var(--text-body); background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 100px; padding: .55rem 1.05rem; cursor: pointer; transition: all .18s ease;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .tz-chip:hover { border-color: var(--primary-light); color: var(--primary-dark); transform: translateY(-1px); }
+    .tz-chip[aria-pressed="true"] { background: var(--primary); border-color: var(--primary); color: #fff; box-shadow: 0 4px 14px rgba(106,76,147,.28); }
+    .tz-chip .ck { width: 16px; height: 16px; display: none; }
+    .tz-chip[aria-pressed="true"] .ck { display: block; animation: tz-pop .25s ease; }
+    @keyframes tz-pop { from { transform: scale(.3); } to { transform: scale(1); } }
+    .tz-chip:focus-visible, .tz-btn:focus-visible, .tz-idk:focus-visible, .tz-card-opt:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+    .tz-multi-note { font-size: .8rem; color: var(--text-muted); margin-bottom: .6rem; }
+    .tz-extra { margin-top: .75rem; }
+
+    /* big option cards (přístupy) */
+    .tz-cards { display: grid; grid-template-columns: 1fr 1fr; gap: .6rem; }
+    .tz-card-opt {
+      display: flex; align-items: center; gap: .75rem; text-align: left; font-size: .95rem; font-weight: 500;
+      color: var(--text-body); background: var(--surface); border: 1.5px solid var(--border);
+      border-radius: 14px; padding: .85rem 1rem; cursor: pointer; transition: all .18s ease;
+    }
+    .tz-card-opt .box {
+      width: 22px; height: 22px; border-radius: 7px; border: 2px solid var(--accent); flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center; transition: all .18s;
+    }
+    .tz-card-opt .box svg { width: 14px; height: 14px; opacity: 0; }
+    .tz-card-opt:hover { border-color: var(--primary-light); }
+    .tz-card-opt[aria-pressed="true"] { background: var(--surface-alt); border-color: var(--primary); color: var(--text-primary); }
+    .tz-card-opt[aria-pressed="true"] .box { background: var(--primary); border-color: var(--primary); }
+    .tz-card-opt[aria-pressed="true"] .box svg { opacity: 1; animation: tz-pop .25s ease; }
+
+    /* ─── WELCOME ─── */
+    .tz-hero {
+      background: linear-gradient(135deg, #2d1654 0%, #4E3570 45%, #6A4C93 100%); color: #fff;
+      border-radius: 24px; padding: 2.75rem 2.25rem; position: relative; overflow: hidden; margin-bottom: 1.25rem;
+    }
+    .tz-hero::after {
+      content: ''; position: absolute; top: -80px; right: -80px; width: 340px; height: 340px; border-radius: 50%;
+      background: radial-gradient(circle, rgba(196,168,232,.18) 0%, transparent 70%);
+    }
+    .tz-hero .tz-kicker { color: var(--accent); }
+    .tz-hero .tz-kicker::before { background: var(--accent); }
+    .tz-hero .tz-h { color: #fff; font-size: clamp(2.2rem, 6vw, 3.1rem); }
+    .tz-hero .tz-h em { color: var(--accent); }
+    .tz-hero p { color: rgba(255,255,255,.82); font-size: 1.08rem; max-width: 540px; position: relative; }
+    .tz-facts { display: grid; grid-template-columns: repeat(3, 1fr); gap: .75rem; margin-bottom: 1.75rem; }
+    .tz-fact { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; padding: 1.1rem 1.15rem; }
+    .tz-fact b { display: block; font-family: 'Playfair Display', serif; font-size: 1.45rem; color: var(--primary); line-height: 1.2; }
+    .tz-fact span { font-size: .88rem; color: var(--text-secondary); line-height: 1.45; display: block; margin-top: .2rem; }
+    .tz-bonus {
+      display: flex; gap: 1rem; align-items: flex-start; background: #fff; border: 2px solid var(--accent);
+      border-radius: 18px; padding: 1.2rem 1.3rem; margin-bottom: 1.75rem; box-shadow: 0 6px 24px rgba(106,76,147,.10);
+    }
+    .tz-bonus-icon {
+      width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; background: var(--surface-alt);
+      color: var(--primary); display: flex; align-items: center; justify-content: center;
+      font-family: 'Playfair Display', serif; font-weight: 700; font-size: .95rem; border: 1.5px solid var(--border);
+    }
+    .tz-bonus h3 { font-size: 1.05rem; font-weight: 700; margin-bottom: .25rem; }
+    .tz-bonus h3 span { display: inline-block; font-size: .66rem; letter-spacing: .12em; text-transform: uppercase; background: var(--primary); color: #fff; border-radius: 6px; padding: .12rem .45rem; margin-right: .45rem; vertical-align: .12rem; }
+    .tz-bonus p { font-size: .95rem; color: var(--text-body); line-height: 1.6; }
+    .tz-bonus-sm { padding: .9rem 1.1rem; margin: 0 0 1.25rem; box-shadow: none; }
+    .tz-bonus-sm .tz-bonus-icon { width: 38px; height: 38px; font-size: .8rem; }
+    .tz-resume {background: var(--surface-alt); border: 1.5px dashed var(--accent); border-radius: 14px; padding: .9rem 1.1rem; font-size: .93rem; color: var(--text-body); margin-bottom: 1.25rem; }
+
+    /* ─── RULES ─── */
+    .tz-resp { display: grid; gap: .6rem; margin-bottom: 1.5rem; }
+    .tz-resp-row { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: .95rem 1.1rem; }
+    .tz-resp-row h3 { font-size: .98rem; font-weight: 700; margin-bottom: .45rem; }
+    .tz-resp-cols { display: grid; grid-template-columns: 1fr 1fr; gap: .75rem; }
+    .tz-resp-cols div { font-size: .9rem; color: var(--text-body); line-height: 1.5; }
+    .tz-who { display: inline-block; font-size: .68rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; padding: .12rem .5rem; border-radius: 6px; margin-bottom: .25rem; }
+    .tz-who-me { background: var(--surface-alt); color: var(--primary-dark); }
+    .tz-who-you { background: #ECFDF5; color: #065F46; }
+    .tz-rules { list-style: none; display: grid; gap: .55rem; margin-bottom: 1.5rem; }
+    .tz-rules li { font-size: .95rem; color: var(--text-body); line-height: 1.6; padding: .8rem 1rem; background: #fff; border-left: 3px solid var(--accent); border-radius: 0 12px 12px 0; }
+    .tz-rules strong { color: var(--text-primary); }
+    .tz-consent {
+      display: flex; gap: .85rem; align-items: flex-start; padding: 1.1rem 1.2rem; background: #fff;
+      border: 2px solid var(--accent); border-radius: 16px; font-size: .98rem; color: var(--text-body); cursor: pointer;
+    }
+    .tz-consent input { accent-color: var(--primary); width: 22px; height: 22px; margin-top: .1rem; flex-shrink: 0; cursor: pointer; }
+    .tz-consent.is-error { border-color: #D9534F; }
+
+    /* ─── SUMMARY ─── */
+    .tz-sum { background: #fff; border: 1.5px solid var(--border); border-radius: 16px; margin-bottom: .9rem; overflow: hidden; }
+    .tz-sum-head { display: flex; justify-content: space-between; align-items: center; gap: 1rem; padding: .85rem 1.1rem; background: var(--surface); border-bottom: 1px solid var(--border); }
+    .tz-sum-head h3 { font-size: 1rem; font-weight: 700; }
+    .tz-sum-head button { font-size: .82rem; font-weight: 600; color: var(--primary); background: none; border: 1.5px solid var(--border); border-radius: 100px; padding: .3rem .8rem; cursor: pointer; }
+    .tz-sum-head button:hover { border-color: var(--primary); }
+    .tz-sum dl { padding: .4rem 1.1rem .9rem; }
+    .tz-sum dt { font-size: .84rem; color: var(--text-secondary); margin-top: .7rem; }
+    .tz-sum dd { font-size: .95rem; color: var(--text-primary); white-space: pre-wrap; }
+    .tz-sum dd.is-empty { color: var(--text-muted); font-style: italic; }
+    .tz-sum-stat { font-size: .95rem; color: var(--text-body); margin-bottom: 1.25rem; }
+
+    .tz-status { margin-top: 1rem; padding: 1rem 1.1rem; border-radius: 12px; font-size: .93rem; background: #FFF7ED; border: 1px solid #FED7AA; color: #92400E; }
+
+    /* ─── THANKS ─── */
+    .tz-thanks { text-align: center; padding-top: 2rem; }
+    .tz-thanks-icon { width: 84px; height: 84px; border-radius: 50%; background: var(--primary); color: #fff; display: flex; align-items: center; justify-content: center; margin: 0 auto 1.5rem; animation: tz-pop .5s cubic-bezier(.2,1.6,.4,1); box-shadow: 0 12px 40px rgba(106,76,147,.35); }
+    .tz-thanks .tz-lead { margin: 0 auto 1.75rem; }
+    .tz-next { text-align: left; max-width: 520px; margin: 0 auto; display: grid; gap: .6rem; }
+    .tz-next div { background: #fff; border: 1.5px solid var(--border); border-radius: 14px; padding: .85rem 1.1rem; font-size: .95rem; color: var(--text-body); }
+    .tz-next b { color: var(--primary); margin-right: .4rem; }
+    .tz-confetti { position: fixed; inset: 0; pointer-events: none; overflow: hidden; z-index: 60; }
+    .tz-confetti i { position: absolute; top: -12px; width: 9px; height: 14px; border-radius: 2px; animation: tz-fall linear forwards; }
+    @keyframes tz-fall { to { transform: translateY(105vh) rotate(720deg); opacity: .2; } }
+
+    /* ─── BOTTOM NAV ─── */
+    .tz-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: rgba(255,255,255,.95);
+      backdrop-filter: blur(8px); border-top: 1px solid var(--border);
+    }
+    .tz-nav-inner { max-width: 760px; margin: 0 auto; padding: .8rem 1.25rem; display: flex; align-items: center; gap: .75rem; }
+    .tz-nav-hint { font-size: .78rem; color: var(--text-muted); margin-right: auto; }
+    .tz-nav-hint kbd { font-family: inherit; font-size: .72rem; font-weight: 700; background: var(--surface-alt); border: 1px solid var(--border); border-radius: 5px; padding: .05rem .35rem; color: var(--text-secondary); }
+    .tz-btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: .5rem; padding: .85rem 1.6rem;
+      border-radius: 100px; font-size: .98rem; font-weight: 600; cursor: pointer; border: none; transition: all .2s ease; white-space: nowrap;
+    }
+    .tz-btn-primary { background: var(--primary); color: #fff; box-shadow: 0 6px 18px rgba(106,76,147,.28); }
+    .tz-btn-primary:hover { background: var(--primary-dark); transform: translateY(-1px); }
+    .tz-btn-primary:disabled { opacity: .6; cursor: wait; transform: none; }
+    .tz-btn-ghost { background: transparent; color: var(--text-secondary); border: 1.5px solid var(--border); }
+    .tz-btn-ghost:hover { border-color: var(--primary); color: var(--primary); }
+    .tz-btn-big { padding: 1rem 2.2rem; font-size: 1.05rem; }
+    .tz-nav.is-hidden { display: none; }
+
+    .tz-saved { position: fixed; right: 1rem; bottom: 5.2rem; font-size: .78rem; font-weight: 600; color: var(--ok); background: #fff; border: 1px solid #A7F3D0; border-radius: 100px; padding: .3rem .8rem; opacity: 0; transform: translateY(6px); transition: all .3s; pointer-events: none; z-index: 30; }
+    .tz-saved.is-on { opacity: 1; transform: none; }
+
+    @media (max-width: 640px) {
+      html { font-size: 16px; }
+      .tz-brand { display: none; }
+      .tz-stage { padding: 1.5rem 1rem 7rem; }
+      .tz-q { padding: 1.15rem 1.1rem 1.2rem; }
+      .tz-grid2, .tz-grid3, .tz-cards, .tz-resp-cols { grid-template-columns: 1fr; }
+      .tz-facts { grid-template-columns: 1fr; }
+      .tz-hero { padding: 2rem 1.4rem; border-radius: 20px; }
+      .tz-nav-hint { display: none; }
+      .tz-nav-inner { justify-content: space-between; }
+      .tz-nav .tz-btn-primary { flex: 1; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { animation: none !important; transition: none !important; } }
+    @media print {
+      body { background: #fff; }
+      .tz-top, .tz-nav, .tz-saved, .tz-sum-head button, .tz-print-hide { display: none !important; }
+      .tz-stage { padding: 0; }
+      .tz-sum { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="tz-top is-hidden" id="tz-top">
+    <div class="tz-top-inner">
+      <div class="tz-brand">Tomáš <em>Zahradník</em></div>
+      <div class="tz-prog">
+        <div class="tz-prog-track"><div class="tz-prog-fill" id="tz-fill"></div></div>
+        <span class="tz-prog-label" id="tz-plabel"></span>
+      </div>
+    </div>
+  </header>
+
+  <main class="tz-stage" id="tz-stage" aria-live="polite"></main>
+
+  <nav class="tz-nav is-hidden" id="tz-nav">
+    <div class="tz-nav-inner">
+      <span class="tz-nav-hint">Tip: <kbd>Enter</kbd> pokračuje, v delším textu <kbd>Ctrl</kbd>+<kbd>Enter</kbd></span>
+      <button type="button" class="tz-btn tz-btn-ghost" id="tz-back">Zpět</button>
+      <button type="button" class="tz-btn tz-btn-primary" id="tz-next">Pokračovat</button>
+    </div>
+  </nav>
+
+  <div class="tz-saved" id="tz-saved">✓ Uloženo</div>
+
+  <script>
+  (function () {
+    // ─── OBSAH DOTAZNÍKU ────────────────────────────────────────────────
+    // typy: short | long | chips (jedna volba) | multi | cards (multi, velké karty) | pair | trio
+    var STEPS = [
+      { id: 'kontakt', kicker: 'Začínáme', title: 'Nejdřív se <em>seznámíme</em>', lead: 'Kontakt potřebuji, abych vám mohl na brief odpovědět. Na zadaný e-mail vám po odeslání přijde i firemní kontext pro AI.', fields: [
+        { k: 'jmeno', type: 'pair', q: 'Kdo brief vyplňuje?', req: true, parts: [
+          { k: 'jmeno', label: 'Jméno a příjmení *', ph: 'Jana Nováková', ac: 'name' },
+          { k: 'funkce', label: 'Vaše role', ph: 'Majitelka, CEO…', ac: 'organization-title' } ] },
+        { k: 'kontakt', type: 'pair', q: 'Kam se vám ozvu?', parts: [
+          { k: 'email', label: 'E-mail *', ph: 'jana@firma.cz', ac: 'email', it: 'email' },
+          { k: 'telefon', label: 'Telefon', ph: '+420 …', ac: 'tel', it: 'tel' } ] },
+        { k: 'firma', type: 'pair', q: 'Firma', parts: [
+          { k: 'firma_nazev', label: 'Název firmy', ph: 'Firma s.r.o.', ac: 'organization' },
+          { k: 'firma_web', label: 'Web', ph: 'www.firma.cz', ac: 'url' } ] }
+      ]},
+      { id: 'firma', section: 'Firma', kicker: 'O vás', title: 'Co děláte a <em>pro koho</em>', lead: 'Pár rychlých kliknutí, ať mám představu.', fields: [
+        { k: 'co_prodavate', type: 'long', q: 'Co prodáváte a komu?', hint: 'Jednou dvěma větami, jako byste to říkali známému.', ph: 'Např.: Prodáváme ručně šité batohy lidem, kteří jezdí do práce na kole.' },
+        { k: 'delka', type: 'chips', q: 'Jak dlouho podnikáte?', opts: ['Méně než rok', '1–3 roky', '3–10 let', 'Víc než 10 let'] },
+        { k: 'tym', type: 'chips', q: 'Kolik vás ve firmě je?', opts: ['Jen já', '2–5', '6–20', '21–50', 'Víc než 50'] },
+        { k: 'obrat', type: 'chips', q: 'Přibližný roční obrat', opts: ['Do 1 mil. Kč', '1–10 mil. Kč', '10–30 mil. Kč', '30–80 mil. Kč', 'Víc než 80 mil. Kč', 'Nechci uvádět'] }
+      ]},
+      { id: 'proc', section: 'Proč teď', kicker: 'Proč teď', title: 'Proč právě <em>teď</em>?', lead: 'Pomůže mi pochopit, co vás k tomu dovedlo a jak je to naléhavé.', fields: [
+        { k: 'odkud', type: 'multi', q: 'Jak jste se ke mně dostali?', opts: ['Doporučení', 'LinkedIn', 'Instagram', 'Můj web', 'Přednáška / workshop', 'Známe se osobně'], extra: 'Něco jiného?' },
+        { k: 'proc_ja', type: 'long', q: 'Proč jste se obrátili právě na mě?', ph: 'Např.: Potřebujeme někoho, kdo rozumí e-shopům a řekne nám, kde začít.' },
+        { k: 'priorita', type: 'long', q: 'Co se ve firmě právě děje, že je to teď priorita?', ph: 'Např.: Tržby stagnují, chystáme nový produkt, odešel nám marketér…' },
+        { k: 'kdyz_ne', type: 'long', q: 'Co se stane, když to dalších 6 měsíců řešit nebudete?' }
+      ]},
+      { id: 'vize', section: 'Cíle', kicker: 'Cíle', title: 'Za rok <em>slavíme</em>', lead: 'Představte si, že je to za 12 měsíců a máme za sebou skvělý rok. Co se stalo?', fields: [
+        { k: 'oslava', type: 'long', q: 'Co konkrétně slavíme?', ph: 'Např.: E-shop vydělává tolik, že jsme přijali dva lidi, a já už nemusím řešit každou kampaň sám.' },
+        { k: 'metriky', type: 'multi', q: 'Podle čeho poznáme, že se to povedlo?', hint: 'Vyberte 1–3 čísla, která sledujete nebo chcete sledovat.', opts: ['Tržby', 'Počet objednávek', 'Počet poptávek', 'Konverzní poměr', 'Náklad na objednávku (CPA/PNO)', 'Opakované nákupy', 'Znalost značky'] },
+        { k: 'cisla', type: 'pair', q: 'A v číslech?', hint: 'Klidně odhadem. Pokud výchozí hodnotu neznáte, napište „nevím“.', parts: [
+          { k: 'cisla_dnes', label: 'Kde jste dnes', ph: 'Např.: 400 tis. Kč měsíčně' },
+          { k: 'cisla_cil', label: 'Kde chcete být za rok', ph: 'Např.: 700 tis. Kč měsíčně' } ] },
+        { k: 'kdy', type: 'chips', q: 'Kdy chcete vidět první výsledky?', opts: ['Do měsíce', 'Do 3 měsíců', 'Do 6 měsíců', 'Do roka'], extra: 'Pevný deadline? (sezóna, launch, veletrh)' },
+        { k: 'zklamani', type: 'long', q: 'Co by pro vás bylo zklamáním, i kdyby čísla vyrostla?', ph: 'Např.: Kdybychom rostli jen díky slevám.' }
+      ]},
+      { id: 'zakaznik', section: 'Zákazník', kicker: 'Zákazník', title: 'Kdo je váš <em>nejlepší</em> zákazník?', lead: 'Čím líp ho znáte vy, tím líp ho najdeme.', fields: [
+        { k: 'nejlepsi', type: 'long', q: 'Popište zákazníka, kterého byste nejradši naklonovali.', ph: 'Např.: Žena 30–45, pracuje v kanceláři, kupuje dárky, vrací se 2× ročně.' },
+        { k: 'problem', type: 'long', q: 'Jaký problém řeší, když k vám přichází? Jakými slovy ho popisuje?' },
+        { k: 'proc_vy', type: 'long', q: 'Proč si vybírá vás, a ne konkurenci?', hint: 'Nejlépe tak, jak to říkají sami zákazníci.' },
+        { k: 'namitky', type: 'long', q: 'Proč naopak nenakupuje? Jaké námitky slyšíte nejčastěji?' },
+        { k: 'kanaly', type: 'multi', q: 'Odkud k vám zákazníci chodí?', opts: ['Google vyhledávání', 'Google Ads / Sklik', 'Meta reklamy', 'Instagram / Facebook', 'Newsletter', 'Doporučení', 'Heureka / Zboží', 'Marketplace', 'Osobní prodej'], extra: 'Který kanál přináší nejvíc?' }
+      ]},
+      { id: 'nabidka', section: 'Nabídka a konkurence', kicker: 'Nabídka', title: 'Co prodáváte a <em>kdo vám šlape na paty</em>', fields: [
+        { k: 'top_produkty', type: 'long', q: 'Co chcete prodávat nejvíc a proč?', hint: 'Marže, sklad, strategie…' },
+        { k: 'ekonomika', type: 'pair', q: 'Ekonomika objednávky', parts: [
+          { k: 'aov', label: 'Průměrná objednávka', ph: 'Např.: 1 800 Kč' },
+          { k: 'marze', label: 'Přibližná marže', ph: 'Např.: 45 %' } ] },
+        { k: 'opakovani', type: 'chips', q: 'Jak často zákazník nakoupí znovu?', opts: ['Většinou jednou', '1–2× ročně', 'Několikrát ročně', 'Pravidelně / předplatné', 'Nevím'] },
+        { k: 'konkurence', type: 'trio', q: 'Tři hlavní konkurenti', hint: 'Web a v čem jsou lepší než vy.', parts: [
+          { k: 'konk1', ph: 'konkurent1.cz – …' }, { k: 'konk2', ph: 'konkurent2.cz – …' }, { k: 'konk3', ph: 'konkurent3.cz – …' } ] },
+        { k: 'vzor', type: 'long', q: 'Kdo je pro vás vzor, klidně mimo obor? Co se vám na něm líbí?' }
+      ]},
+      { id: 'prekazky', section: 'Co brání', kicker: 'Překážky', title: 'Co vám zatím <em>stojí v cestě</em>?', lead: 'Tahle část je nejdůležitější. Upřímné odpovědi ušetří spoustu času i peněz.', fields: [
+        { k: 'brani', type: 'long', q: 'Co vám nejvíc brání dosáhnout cíle, který jste popsali?', ph: 'Např.: Nemáme čas, nevíme, co funguje, reklamy jsou drahé…' },
+        { k: 'zkouseli', type: 'multi', q: 'Co už jste zkoušeli?', opts: ['Agenturu', 'Freelancera', 'Sami vlastními silami', 'Nový nástroj / software', 'Kurz nebo školení', 'Zatím nic'] },
+        { k: 'jak_dopadlo', type: 'long', q: 'Co fungovalo, co ne a proč to skončilo?' },
+        { k: 'opakovani_chyb', type: 'long', q: 'Co by se muselo stát, aby naše spolupráce dopadla stejně jako ty předchozí?', hint: 'Pomůže nám to předem se tomu vyhnout.' }
+      ]},
+      { id: 'pristupy', section: 'Data a přístupy', kicker: 'Data', title: 'S čím můžeme <em>pracovat</em>', lead: 'Klikněte na všechno, co máte. Přístupy budete později sdílet na info@tomaszahradnik.com, nikdy neposílejte hesla e-mailem.', fields: [
+        { k: 'pristupy', type: 'cards', q: 'Co máte k dispozici?', opts: ['Google Analytics 4', 'Google Search Console', 'Administrace webu / e-shopu', 'Reklamní účty (Meta, Google, Sklik)', 'E-mailing (Ecomail, Mailchimp…)', 'Sociální sítě (Meta Business)', 'Brand manuál, loga, fotky', 'Reporty a analýzy'] },
+        { k: 'mereni', type: 'chips', q: 'Je nastavené měření konverzí?', opts: ['Ano a věřím mu', 'Ano, ale nevěřím mu', 'Ne', 'Nevím'] },
+        { k: 'vlastnik', type: 'long', q: 'Kdo účty vlastní a spravuje?', hint: 'Hlavně pokud je má bývalá agentura nebo někdo mimo firmu.' }
+      ]},
+      { id: 'rozpocet', section: 'Rozpočet a čas', kicker: 'Rozpočet', title: 'Rozpočet a <em>čas</em>', lead: 'Bez toho nejde navrhnout realistický plán. Stačí rozmezí.', fields: [
+        { k: 'rozpocet_prace', type: 'chips', q: 'Měsíční rozpočet na mou práci', opts: ['Do 15 tis. Kč', '15–30 tis. Kč', '30–60 tis. Kč', 'Víc než 60 tis. Kč', 'Zatím nevím'] },
+        { k: 'rozpocet_media', type: 'chips', q: 'Měsíční rozpočet na reklamu a nástroje', opts: ['Žádný', 'Do 20 tis. Kč', '20–50 tis. Kč', '50–150 tis. Kč', 'Víc než 150 tis. Kč', 'Zatím nevím'] },
+        { k: 'hodiny', type: 'chips', q: 'Kolik hodin týdně můžete spolupráci věnovat vy nebo váš tým?', hint: 'Podklady, schvalování, realizace na vaší straně.', opts: ['Do 1 hodiny', '1–2 hodiny', '3–5 hodin', 'Víc než 5 hodin'] },
+        { k: 'prestanete', type: 'long', q: 'Co přestanete dělat, abyste na to čas měli?' }
+      ]},
+      { id: 'rozsah', section: 'Rozsah', kicker: 'Rozsah', title: 'Co ode mě <em>čekáte</em>', fields: [
+        { k: 'ocekavani', type: 'chips', q: 'Co ode mě hlavně potřebujete?', opts: ['Strategii a doporučení', 'Realizaci', 'Obojí', 'Nevím, poraďte'] },
+        { k: 'mimo', type: 'multi', q: 'Co si zajistíte sami nebo přes jiného dodavatele?', opts: ['Texty', 'Grafiku', 'Programování webu', 'Správu reklam', 'Sociální sítě', 'Zákaznickou podporu'] },
+        { k: 'dodavatele', type: 'long', q: 'Spolupracujete s dalšími dodavateli?', hint: 'Kdo to je, kontakt a kdo z nás jim bude zadávat práci.' },
+        { k: 'tabu', type: 'long', q: 'Je něco tabu?', hint: 'Témata, tvrzení nebo kanály. Právní omezení, regulace oboru, firemní politika.' }
+      ]},
+      { id: 'komunikace', section: 'Rozhodování a komunikace', kicker: 'Spolupráce', title: 'Jak spolu budeme <em>fungovat</em>', fields: [
+        { k: 'rozhoduje', type: 'long', q: 'Kdo má poslední slovo u rozpočtu, strategie a finálních výstupů?', ph: 'Např.: Já, u rozpočtu nad 50 tis. Kč i společník.' },
+        { k: 'dalsi_schvaluji', type: 'short', q: 'Kdo další musí výstupy vidět, než je schválíte?', ph: 'Společník, právník, mateřská firma… nebo nikdo' },
+        { k: 'schvaleni', type: 'chips', q: 'Kolik pracovních dnů potřebujete na schválení výstupu?', hint: 'Po této době výstup považujeme za schválený.', opts: ['1 den', '2 dny', '3 dny', '5 dní'] },
+        { k: 'kanal', type: 'multi', q: 'Kde spolu budeme komunikovat?', opts: ['E-mail', 'ClickUp', 'Asana', 'WhatsApp', 'Telefon'] },
+        { k: 'frekvence', type: 'chips', q: 'Jak často chcete společný call nebo report?', opts: ['Každý týden', 'Jednou za 14 dní', 'Jednou měsíčně'] },
+        { k: 'odezva', type: 'chips', q: 'Jaká doba odpovědi je pro vás v pohodě?', hint: 'Já standardně odpovídám do 1 pracovního dne.', opts: ['Do pár hodin', 'Do 1 pracovního dne', 'Do 2 pracovních dnů'] }
+      ]},
+      { id: 'pravidla', kicker: 'Skoro hotovo', title: 'Kdo za co <em>odpovídá</em>', lead: 'Aby bylo od prvního dne jasno. Projdeme to i spolu na konzultaci.', special: 'rules' },
+      { id: 'shrnuti', kicker: 'Poslední krok', title: 'Zkontrolujte a <em>odešlete</em>', special: 'summary' }
+    ];
+
+    var RESP = [
+      ['Strategie a doporučení', 'Navrhuji, zdůvodňuji, upozorňuji na rizika.', 'Schvalujete a rozhodujete o použití.'],
+      ['Podklady, data, přístupy', 'Řeknu, co a kdy potřebuji.', 'Dodáte v termínu a ručíte za pravdivost.'],
+      ['Obsah a tvrzení o produktech', 'Připravím návrh.', 'Ověříte fakta, ceny a odborná i právní tvrzení.'],
+      ['Práva k fotkám, textům, značkám', 'Používám jen licencované nebo dodané materiály.', 'Ručíte za práva k materiálům, které dodáte.'],
+      ['GDPR, cookies, obchodní podmínky', 'Upozorním na zjevné nedostatky.', 'Odpovídáte za soulad s právem. Právní rady nejsou součástí spolupráce.'],
+      ['Reklamní rozpočet', 'Navrhnu rozdělení a hlídám dohodnutý limit.', 'Platíte média ze svých účtů a schvalujete limit.'],
+      ['Realizace doporučení', 'Realizuji to, co je v dohodnutém rozsahu.', 'Zbytek realizujete sami nebo přes dodavatele.'],
+      ['Účty a data', 'Pracuji přes sdílený přístup.', 'Vlastníte všechny účty, po skončení přístupy odeberete.']
+    ];
+    var RULES = [
+      ['Výsledky', 'doporučení stojí na datech a zkušenosti, konkrétní tržby ani pozice ale nikdo garantovat nemůže. Výsledek závisí i na produktu, cenách, rozpočtu a realizaci u vás.'],
+      ['Změny rozsahu', 'práci navíc vždy nejdřív odsouhlasíme písemně (stačí e-mail) i s odhadem času a ceny.'],
+      ['Zpoždění', 'když podklady nebo schválení dorazí později, posouvá se o stejnou dobu i termín dodání.'],
+      ['Vaše rozhodnutí', 'pokud se rozhodnete doporučení nerealizovat nebo upravit, je to vaše volba i odpovědnost. Zaznamenáme to v reportu.'],
+      ['Písemně', 'platí to, co je potvrzené písemně. Závěry z callů posílám e-mailem do 24 hodin.'],
+      ['Start', 'spolupráce začíná odsouhlasením briefu a úhradou zálohy.']
+    ];
+    var CHEERS = ['', 'Rozjíždíme se.', 'Super, jedeme dál.', 'To je ta nejzajímavější část.', 'Skvělé, čtvrtina je za vámi.', 'Výborně.', 'Teď to nejdůležitější.', 'Polovina hotová.', 'Už se blížíme.', 'Zbývá jen kousek.', 'Poslední otázky.', '', ''];
+
+    var CHECK = '<svg class="ck" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>';
+    var STORE = 'tz-brief-v2';
+    var stage = document.getElementById('tz-stage');
+    var nav = document.getElementById('tz-nav');
+    var top = document.getElementById('tz-top');
+    var nextBtn = document.getElementById('tz-next');
+    var backBtn = document.getElementById('tz-back');
+    var S = { v: {}, step: -1 };
+    var fromSummary = false;
+
+    try { var prev = JSON.parse(localStorage.getItem(STORE) || 'null'); if (prev && prev.v) S = prev; } catch (e) {}
+
+    function esc(s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+    var savedEl = document.getElementById('tz-saved'), savedT;
+    function save(flash) {
+      try { localStorage.setItem(STORE, JSON.stringify(S)); } catch (e) { return; }
+      if (flash) { savedEl.classList.add('is-on'); clearTimeout(savedT); savedT = setTimeout(function () { savedEl.classList.remove('is-on'); }, 1200); }
+    }
+    var saveT;
+    function saveSoon() { clearTimeout(saveT); saveT = setTimeout(function () { save(true); }, 600); }
+
+    var questionSteps = STEPS.filter(function (s) { return s.fields; });
+
+    // ─── RENDER ─────────────────────────────────────────────────────
+    function fieldHTML(f) {
+      var v = S.v[f.k];
+      var h = '<div class="tz-q" data-field="' + f.k + '"><label class="tz-q-title"' + (f.type === 'long' || f.type === 'short' ? ' for="f_' + f.k + '"' : '') + '>' + esc(f.q) + (f.req ? ' <span class="req">*</span>' : '') + '</label>';
+      if (f.hint) h += '<div class="tz-q-hint">' + esc(f.hint) + '</div>';
+      h += '<div class="tz-q-body">';
+      if (f.type === 'long') {
+        h += '<textarea class="tz-ta" id="f_' + f.k + '" data-k="' + f.k + '" placeholder="' + esc(f.ph || 'Napište pár vět…') + '">' + esc(v) + '</textarea>';
+        h += '<div class="tz-under"><button type="button" class="tz-idk" data-idk="' + f.k + '">Nevím / nechci uvádět</button><span class="tz-tick">✓ Vyplněno</span></div>';
+      } else if (f.type === 'short') {
+        h += '<input class="tz-in" id="f_' + f.k + '" data-k="' + f.k + '" placeholder="' + esc(f.ph || '') + '" value="' + esc(v) + '">';
+      } else if (f.type === 'pair' || f.type === 'trio') {
+        h += '<div class="' + (f.type === 'pair' ? 'tz-grid2' : 'tz-grid3') + '">';
+        f.parts.forEach(function (p) {
+          h += '<div>' + (p.label ? '<label class="tz-mini-label" for="f_' + p.k + '">' + esc(p.label) + '</label>' : '') +
+            '<input class="tz-in" id="f_' + p.k + '" data-k="' + p.k + '" type="' + (p.it || 'text') + '"' + (p.ac ? ' autocomplete="' + p.ac + '"' : '') +
+            ' placeholder="' + esc(p.ph || '') + '" value="' + esc(S.v[p.k]) + '"' + (p.label ? '' : ' aria-label="' + esc(f.q) + '"') + '></div>';
+        });
+        h += '</div>';
+      } else if (f.type === 'chips' || f.type === 'multi') {
+        var sel = f.type === 'multi' ? (v || []) : [v];
+        if (f.type === 'multi') h += '<div class="tz-multi-note">Můžete vybrat víc možností.</div>';
+        h += '<div class="tz-chips" role="group" aria-label="' + esc(f.q) + '">';
+        f.opts.forEach(function (o) {
+          h += '<button type="button" class="tz-chip" data-chip="' + f.k + '" data-val="' + esc(o) + '" aria-pressed="' + (sel.indexOf(o) > -1) + '">' + CHECK + esc(o) + '</button>';
+        });
+        h += '</div>';
+        if (f.extra) h += '<div class="tz-extra"><input class="tz-in" data-k="' + f.k + '_x" placeholder="' + esc(f.extra) + '" value="' + esc(S.v[f.k + '_x']) + '" aria-label="' + esc(f.extra) + '"></div>';
+      } else if (f.type === 'cards') {
+        var selc = v || [];
+        h += '<div class="tz-cards">';
+        f.opts.forEach(function (o) {
+          h += '<button type="button" class="tz-card-opt" data-chip="' + f.k + '" data-multi="1" data-val="' + esc(o) + '" aria-pressed="' + (selc.indexOf(o) > -1) + '"><span class="box"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span>' + esc(o) + '</button>';
+        });
+        h += '</div>';
+      }
+      return h + '</div></div>';
+    }
+
+    function rulesHTML() {
+      var h = '<div class="tz-resp">';
+      RESP.forEach(function (r) {
+        h += '<div class="tz-resp-row"><h3>' + r[0] + '</h3><div class="tz-resp-cols"><div><span class="tz-who tz-who-me">Já</span><br>' + r[1] + '</div><div><span class="tz-who tz-who-you">Vy</span><br>' + r[2] + '</div></div></div>';
+      });
+      h += '</div><div class="tz-kicker">Pravidla, která chrání nás oba</div><ul class="tz-rules">';
+      RULES.forEach(function (r) { h += '<li><strong>' + r[0] + ':</strong> ' + r[1] + '</li>'; });
+      h += '</ul><label class="tz-consent" id="tz-consent"><input type="checkbox" id="f_souhlas"' + (S.v.souhlas ? ' checked' : '') + '><span>Rozumím a souhlasím s tímto rozdělením odpovědností. Odpovědi v briefu jsou pravdivé podle mého nejlepšího vědomí.</span></label>';
+      return h;
+    }
+
+    function answerText(f) {
+      if (f.type === 'pair' || f.type === 'trio') {
+        return f.parts.map(function (p) { var x = (S.v[p.k] || '').trim(); return x ? (p.label ? p.label.replace(' *', '') + ': ' : '') + x : ''; }).filter(Boolean).join('\n');
+      }
+      var v = S.v[f.k], out = '';
+      if (Array.isArray(v)) out = v.join(', '); else out = (v || '').trim();
+      var x = (S.v[f.k + '_x'] || '').trim();
+      if (x) out = out ? out + ' · ' + x : x;
+      return out;
+    }
+
+    function summaryHTML() {
+      var total = 0, done = 0, h = '';
+      questionSteps.forEach(function (s) {
+        var idx = STEPS.indexOf(s);
+        h += '<div class="tz-sum"><div class="tz-sum-head"><h3>' + esc(s.section || 'Kontakt') + '</h3><button type="button" data-goto="' + idx + '">Upravit</button></div><dl>';
+        s.fields.forEach(function (f) {
+          var a = answerText(f); total++; if (a) done++;
+          h += '<dt>' + esc(f.q) + '</dt><dd' + (a ? '' : ' class="is-empty"') + '>' + (a ? esc(a) : 'bez odpovědi') + '</dd>';
+        });
+        h += '</dl></div>';
+      });
+      var pre = '<p class="tz-sum-stat">Vyplnili jste <strong>' + done + ' z ' + total + '</strong> otázek. ' +
+        (done < total ? 'Prázdné otázky můžete doplnit, nebo je probereme na konzultaci.' : 'Paráda, nic nechybí.') + '</p>' +
+        '<div class="tz-bonus tz-bonus-sm tz-print-hide"><div class="tz-bonus-icon">.md</div><p>Po odeslání vám na <strong>' + esc(S.v.email) + '</strong> přijde soubor s firemním kontextem pro AI. ' +
+        (done < total ? 'Každá doplněná odpověď ho udělá přesnějším.' : 'Z vašich odpovědí bude hodně přesný.') + '</p></div>' +
+        '<div class="tz-print-hide" style="display:flex;gap:.6rem;flex-wrap:wrap;margin-bottom:1.25rem"><button type="button" class="tz-btn tz-btn-ghost" id="tz-print">Uložit kopii jako PDF</button></div>';
+      return pre + h + '<div id="tz-status"></div>';
+    }
+
+    function welcomeHTML() {
+      var started = Object.keys(S.v).length > 0;
+      return '<div class="tz-step"><div class="tz-hero"><div class="tz-kicker">Tomáš Zahradník · externí marketingový ředitel</div>' +
+        '<h1 class="tz-h">Úvodní brief<br><em>spolupráce</em></h1>' +
+        '<p>Než se poprvé potkáme, potřebuji pochopit, kde jste, kam chcete a co vám brání. Díky tomu na konzultaci nebudeme ztrácet čas obecnými radami.</p></div>' +
+        '<div class="tz-bonus"><div class="tz-bonus-icon">.md</div><div><h3><span>Bonus</span>Firemní kontext pro vaši AI</h3>' +
+        '<p>Hned po odeslání vám na e-mail automaticky přijde soubor <strong>.md</strong> s kontextem vaší firmy. Vložíte ho do ChatGPT, Claude nebo Gemini a AI bude psát texty, nápady i analýzy přímo pro váš byznys, ne obecně. <strong>Čím víc toho vyplníte, tím lepší výstupy dostanete.</strong></p></div></div>' +
+        '<div class="tz-facts"><div class="tz-fact"><b>± 20 min</b><span>Většinu otázek odkliknete.</span></div>' +
+        '<div class="tz-fact"><b>Ukládá se</b><span>Můžete odejít a pokračovat později.</span></div>' +
+        '<div class="tz-fact"><b>„Nevím“ je OK</b><span>Žádná otázka kromě kontaktu není povinná.</span></div></div>' +
+        (started ? '<div class="tz-resume">Máte rozpracovaný brief, navážeme tam, kde jste skončili.</div>' : '') +
+        '<button type="button" class="tz-btn tz-btn-primary tz-btn-big" id="tz-start">' + (started ? 'Pokračovat ve vyplňování' : 'Začít') + ' →</button></div>';
+    }
+
+    function thanksHTML() {
+      return '<div class="tz-step tz-thanks"><div class="tz-thanks-icon"><svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></div>' +
+        '<div class="tz-kicker" style="justify-content:center">Hotovo</div><h1 class="tz-h">Děkuji, brief <em>dorazil</em>!</h1>' +
+        '<p class="tz-lead">Teď je řada na mně. Odpovědi si projdu a připravím se na naši první schůzku.</p>' +
+        '<div class="tz-next">' +
+        (S.mdSent === false
+          ? '<div><b>.md</b>Soubor s firemním kontextem se nepodařilo odeslat automaticky. Pošlu vám ho ručně spolu s termínem konzultace.</div>'
+          : '<div><b>.md</b>Ve schránce na vás čeká soubor s firemním kontextem pro AI. Návod k použití je přímo v e-mailu. Pokud ho nevidíte, mrkněte do spamu.</div>') +
+        '<div><b>1.</b>Do 1 pracovního dne se vám ozvu s termínem konzultace.</div>' +
+        '<div><b>2.</b>Pošlu vám návod, jak mi bezpečně nasdílet přístupy.</div>' +
+        '<div><b>3.</b>Na konzultaci shrnu, co jsem z briefu vyčetl, a navrhnu další postup.</div></div></div>';
+    }
+
+    function render(dir) {
+      var i = S.step;
+      window.scrollTo(0, 0);
+      if (i < 0) {
+        stage.innerHTML = welcomeHTML();
+        nav.classList.add('is-hidden'); top.classList.add('is-hidden');
+        document.getElementById('tz-start').onclick = function () { S.step = Math.max(0, S.last || 0); save(); render(1); };
+        return;
+      }
+      if (i >= STEPS.length) {
+        stage.innerHTML = thanksHTML(); nav.classList.add('is-hidden'); top.classList.add('is-hidden'); confetti(); return;
+      }
+      var s = STEPS[i];
+      nav.classList.remove('is-hidden'); top.classList.remove('is-hidden');
+      var h = '<div class="tz-step' + (dir < 0 ? ' is-back' : '') + '"><div class="tz-kicker">' + esc(s.kicker) + (CHEERS[i] ? ' · ' + CHEERS[i] : '') + '</div>' +
+        '<h1 class="tz-h">' + s.title + '</h1>' + (s.lead ? '<p class="tz-lead">' + esc(s.lead) + '</p>' : '<div style="height:1.25rem"></div>');
+      if (s.fields) h += s.fields.map(fieldHTML).join('');
+      else if (s.special === 'rules') h += rulesHTML();
+      else if (s.special === 'summary') h += summaryHTML();
+      stage.innerHTML = h + '</div>';
+
+      document.getElementById('tz-fill').style.width = Math.round(i / (STEPS.length - 1) * 100) + '%';
+      document.getElementById('tz-plabel').textContent = 'Krok ' + (i + 1) + ' z ' + STEPS.length;
+      backBtn.style.visibility = 'visible';
+      nextBtn.textContent = s.special === 'summary' ? 'Odeslat brief' : fromSummary ? 'Zpět na shrnutí' : (i === STEPS.length - 3 ? 'Ke spolupráci' : 'Pokračovat');
+      nextBtn.disabled = false;
+
+      stage.querySelectorAll('.tz-ta').forEach(autosize);
+      markDone();
+      var first = stage.querySelector('.tz-in, .tz-ta');
+      if (first && window.matchMedia('(min-width: 641px)').matches && !first.value) first.focus({ preventScroll: true });
+      S.last = i; save();
+    }
+
+    function autosize(t) { t.style.height = 'auto'; t.style.height = Math.max(96, t.scrollHeight + 3) + 'px'; }
+    function markDone() {
+      stage.querySelectorAll('.tz-q').forEach(function (q) {
+        var filled = false;
+        q.querySelectorAll('[data-k]').forEach(function (el) { if (el.value.trim()) filled = true; });
+        if (q.querySelector('[aria-pressed="true"]')) filled = true;
+        q.classList.toggle('is-done', filled);
+      });
+    }
+
+    // ─── EVENTS ─────────────────────────────────────────────────────
+    stage.addEventListener('input', function (e) {
+      var k = e.target.dataset.k;
+      if (k) { S.v[k] = e.target.value; e.target.classList.remove('is-error'); }
+      if (e.target.classList.contains('tz-ta')) autosize(e.target);
+      markDone(); saveSoon();
+    });
+    stage.addEventListener('change', function (e) {
+      if (e.target.id === 'f_souhlas') { S.v.souhlas = e.target.checked; document.getElementById('tz-consent').classList.remove('is-error'); save(true); }
+    });
+    stage.addEventListener('click', function (e) {
+      var chip = e.target.closest('[data-chip]');
+      if (chip) {
+        var k = chip.dataset.chip, val = chip.dataset.val;
+        var f = findField(k);
+        if (f.type === 'chips') {
+          var on = S.v[k] === val;
+          S.v[k] = on ? '' : val;
+          chip.parentNode.querySelectorAll('[data-chip]').forEach(function (c) { c.setAttribute('aria-pressed', 'false'); });
+          chip.setAttribute('aria-pressed', String(!on));
+        } else {
+          var arr = S.v[k] || [], ix = arr.indexOf(val);
+          if (ix > -1) arr.splice(ix, 1); else arr.push(val);
+          S.v[k] = arr; chip.setAttribute('aria-pressed', String(ix < 0));
+        }
+        markDone(); save(true); return;
+      }
+      var idk = e.target.closest('[data-idk]');
+      if (idk) { var t = document.getElementById('f_' + idk.dataset.idk); t.value = 'Nevím'; S.v[idk.dataset.idk] = 'Nevím'; markDone(); save(true); return; }
+      var go = e.target.closest('[data-goto]');
+      if (go) { fromSummary = true; S.step = +go.dataset.goto; render(-1); return; }
+      if (e.target.id === 'tz-print') window.print();
+    });
+
+    function findField(k) {
+      for (var i = 0; i < STEPS.length; i++) if (STEPS[i].fields) for (var j = 0; j < STEPS[i].fields.length; j++) if (STEPS[i].fields[j].k === k) return STEPS[i].fields[j];
+    }
+
+    function validEmail(x) { return /^[^@\s]+@[^@\s]+\.[^@\s]+$/.test((x || '').trim()); }
+
+    function validate() {
+      var s = STEPS[S.step];
+      if (s.id === 'kontakt') {
+        var bad = null;
+        if (!(S.v.jmeno || '').trim()) bad = 'f_jmeno';
+        else if (!validEmail(S.v.email)) bad = 'f_email';
+        if (bad) { var el = document.getElementById(bad); el.classList.add('is-error'); el.focus(); return false; }
+      }
+      if (s.special === 'rules' && !S.v.souhlas) {
+        var c = document.getElementById('tz-consent'); c.classList.add('is-error'); c.scrollIntoView({ behavior: 'smooth', block: 'center' }); return false;
+      }
+      return true;
+    }
+
+    function next() {
+      var s = STEPS[S.step];
+      if (!validate()) return;
+      if (s.special === 'summary') return submit();
+      if (fromSummary) { fromSummary = false; S.step = STEPS.length - 1; }
+      else S.step++;
+      save(); render(1);
+    }
+    nextBtn.onclick = next;
+    backBtn.onclick = function () { fromSummary = false; S.step--; save(); render(-1); };
+
+    document.addEventListener('keydown', function (e) {
+      if (e.key !== 'Enter' || S.step < 0 || S.step >= STEPS.length || e.target.tagName === 'BUTTON') return;
+      if (e.target.tagName === 'TEXTAREA' && !(e.ctrlKey || e.metaKey)) return;
+      e.preventDefault(); next();
+    });
+
+    // ─── SUBMIT ─────────────────────────────────────────────────────
+    function submit() {
+      if (!(S.v.jmeno || '').trim() || !validEmail(S.v.email)) { fromSummary = true; S.step = 0; render(-1); return; }
+      if (!S.v.souhlas) { S.step = STEPS.length - 2; render(-1); return; }
+      var answers = [], n = 0;
+      questionSteps.forEach(function (s) {
+        s.fields.forEach(function (f) { n++; answers.push({ n: n, section: s.section || 'Kontakt', q: f.q, a: answerText(f) }); });
+      });
+      var pr = S.v.pristupy || [];
+      var access = findField('pristupy').opts.map(function (o) { return { label: o, ok: pr.indexOf(o) > -1 }; });
+      var payload = { jmeno: S.v.jmeno.trim(), funkce: (S.v.funkce || '').trim(), email: S.v.email.trim(), telefon: (S.v.telefon || '').trim(), firma: (S.v.firma_nazev || '').trim(), souhlas: true, web_hp: '', answers: answers, access: access, md: buildMD() };
+
+      nextBtn.disabled = true; nextBtn.textContent = 'Odesílám…';
+      fetch('send.php', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(payload) })
+        .then(function (r) { return r.json().then(function (j) { if (!r.ok || !j.ok) throw new Error(j.error); return j; }); })
+        .then(function (j) {
+          try { localStorage.removeItem(STORE); } catch (e) {}
+          S = { v: {}, step: STEPS.length, mdSent: j.client !== false }; render(1);
+        })
+        .catch(function () {
+          nextBtn.disabled = false; nextBtn.textContent = 'Zkusit znovu';
+          document.getElementById('tz-status').innerHTML = '<div class="tz-status">Odeslání se nepovedlo. Vaše odpovědi zůstávají uložené. Zkuste to prosím znovu, nebo si brief uložte jako PDF a pošlete na <a href="mailto:info@tomaszahradnik.com">info@tomaszahradnik.com</a>.</div>';
+        });
+    }
+
+    // ─── FIREMNÍ KONTEXT PRO AI (.md) ───────────────────────────────
+    function val(k) {
+      var v = S.v[k], out = Array.isArray(v) ? v.join(', ') : (v || '').trim();
+      var x = (S.v[k + '_x'] || '').trim();
+      if (x) out = out ? out + ' (' + x + ')' : x;
+      return /^(nevím|nechci uvádět|zatím nevím)$/i.test(out) ? '' : out;
+    }
+    function buildMD() {
+      var name = val('firma_nazev') || val('jmeno');
+      var d = new Date(), date = d.getDate() + '. ' + (d.getMonth() + 1) + '. ' + d.getFullYear();
+      var out = [], sec;
+      function section(title, rows) {
+        var lines = [];
+        rows.forEach(function (r) {
+          var v = r[2] ? r[2] : val(r[1]);
+          if (!v) return;
+          if (/\n/.test(v) || v.length > 140) lines.push('**' + r[0] + '**\n\n' + v.trim() + '\n');
+          else lines.push('- **' + r[0] + ':** ' + v);
+        });
+        if (lines.length) out.push('## ' + title + '\n\n' + lines.join('\n') + '\n');
+      }
+      var konk = ['konk1', 'konk2', 'konk3'].map(val).filter(Boolean).map(function (x) { return '- ' + x; }).join('\n');
+      var cisla = [val('cisla_dnes') && 'dnes ' + val('cisla_dnes'), val('cisla_cil') && 'cíl za 12 měsíců ' + val('cisla_cil')].filter(Boolean).join(' → ');
+      var pr = (S.v.pristupy || []).join(', ');
+
+      out.push('# Firemní kontext: ' + name + '\n');
+      out.push('> Vytvořeno z úvodního briefu pro spolupráci s Tomášem Zahradníkem (tomaszahradnik.com), ' + date + '.\n' +
+        '> Jak použít: vložte tento soubor do ChatGPT (Projekt → Instrukce nebo Soubory), Claude (Projekt → Project knowledge) nebo Gemini (Gem), případně ho přiložte na začátek konverzace.\n');
+      out.push('## Pokyny pro AI\n\n' +
+        '- Pracuješ pro firmu popsanou v tomto dokumentu. Odpovídej konkrétně pro ni, ne obecně.\n' +
+        '- Při psaní textů mysli na cílového zákazníka a jeho slova, která jsou popsaná níže.\n' +
+        '- Když ti k úkolu chybí důležitá informace, nejdřív se zeptej, nic si nevymýšlej.\n' +
+        '- Dodržuj omezení v sekci „Co nedělat“.\n' +
+        '- Piš česky, pokud tě nepožádám jinak.\n');
+      section('Firma', [['Název', 'firma_nazev'], ['Web', 'firma_web'], ['Co prodáváme a komu', 'co_prodavate'], ['Na trhu', 'delka'], ['Velikost týmu', 'tym'], ['Roční obrat', 'obrat']]);
+      section('Aktuální situace', [['Proč to teď řešíme', 'priorita'], ['Co se stane, když nic neuděláme', 'kdyz_ne']]);
+      section('Cíle na 12 měsíců', [['Jak vypadá úspěch', 'oslava'], ['Sledované metriky', 'metriky'], ['Čísla', '', cisla], ['Kdy chceme vidět výsledky', 'kdy'], ['Co by bylo zklamáním', 'zklamani']]);
+      section('Ideální zákazník', [['Kdo to je', 'nejlepsi'], ['Jaký problém řeší (jeho slovy)', 'problem'], ['Proč si vybírá nás', 'proc_vy'], ['Proč nenakupuje / námitky', 'namitky']]);
+      section('Nabídka a ekonomika', [['Co chceme prodávat nejvíc', 'top_produkty'], ['Průměrná objednávka', 'aov'], ['Marže', 'marze'], ['Opakované nákupy', 'opakovani']]);
+      if (konk) out.push('## Konkurence\n\n' + konk + '\n');
+      section('Inspirace', [['Vzor', 'vzor']]);
+      section('Marketing a data', [['Odkud chodí zákazníci', 'kanaly'], ['Dostupná data a nástroje', '', pr], ['Měření konverzí', 'mereni'], ['Měsíční rozpočet na reklamu a nástroje', 'rozpocet_media']]);
+      section('Výzvy a co už jsme zkoušeli', [['Co nám brání', 'brani'], ['Co jsme zkoušeli', 'zkouseli'], ['Jak to dopadlo', 'jak_dopadlo']]);
+      section('Co nedělat', [['Tabu témata, tvrzení a kanály', 'tabu']]);
+      return out.join('\n');
+    }
+
+    function confetti() {
+      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      var box = document.createElement('div'); box.className = 'tz-confetti';
+      var colors = ['#6A4C93', '#8B6DB5', '#C4A8E8', '#4E3570', '#F3EFF9'];
+      for (var i = 0; i < 90; i++) {
+        var p = document.createElement('i');
+        p.style.left = Math.random() * 100 + '%';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDuration = 2.2 + Math.random() * 2 + 's';
+        p.style.animationDelay = Math.random() * .6 + 's';
+        p.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+        box.appendChild(p);
+      }
+      document.body.appendChild(box);
+      setTimeout(function () { box.remove(); }, 5000);
+    }
+
+    render(1);
+  })();
+  </script>
+</body>
+</html>
