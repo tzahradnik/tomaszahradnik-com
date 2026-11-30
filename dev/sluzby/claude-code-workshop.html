@@ -1,0 +1,414 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="theme-color" content="#FAFAF8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Claude Code workshop 1:1 pro majitele firem a manažery | Tomáš Zahradník</title>
+  <meta name="description" content="Individuální workshop, na kterém vám nastavím Claude Code na míru vaší firmě. Prezentace, landing page, zadání pro vývoj i vlastní aplikace hotové jako soubory, ne jako text v chatu.">
+  <link rel="canonical" href="https://tomaszahradnik.com/sluzby/claude-code-workshop/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Playfair+Display:ital,wght@0,400;0,600;1,400;1,600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+  <script type="application/ld+json">
+  {"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Tomáš Zahradník","item":"https://tomaszahradnik.com/"},{"@type":"ListItem","position":2,"name":"Služby","item":"https://tomaszahradnik.com/sluzby/"},{"@type":"ListItem","position":3,"name":"Claude Code workshop","item":"https://tomaszahradnik.com/sluzby/claude-code-workshop/"}]},{"@type":"Service","name":"Claude Code workshop 1:1 pro majitele firem a manažery","description":"Individuální workshop: dotazník, analytický rozhovor a společné nastavení Claude Code na míru firmě. Prezentace, landing page, zadání pro vývoj, MVP aplikace, práce s e-mailem, daty a dokumenty.","provider":{"@type":"Person","name":"Tomáš Zahradník","url":"https://tomaszahradnik.com"},"areaServed":"CZ","serviceType":"AI školení a workshop"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Musím umět programovat?","acceptedAnswer":{"@type":"Answer","text":"Ne. Claude Code ovládáte běžnou češtinou. Instalaci a nastavení uděláme společně na workshopu a vy odcházíte s nástrojem, který rovnou používáte."}},{"@type":"Question","name":"Jaký je rozdíl mezi Claude Code a ChatGPT?","acceptedAnswer":{"@type":"Answer","text":"Chat odpovídá textem, který kopírujete. Claude Code pracuje přímo s vašimi soubory a napojenými nástroji, pamatuje si kontext firmy a odevzdává hotové výstupy: prezentace, weby, dokumenty nebo funkční aplikace."}},{"@type":"Question","name":"Jsou firemní data v bezpečí?","acceptedAnswer":{"@type":"Answer","text":"Na workshopu nastavíme, k čemu má Claude přístup a co smí dělat bez vašeho potvrzení. Citlivé akce jako odeslání e-mailu nebo smazání souboru vždy potvrzujete vy. Projdeme i nastavení ochrany dat u vašeho předplatného."}}]}]}
+  </script>
+</head>
+<body>
+<a class="tz-skip" href="#obsah">Přeskočit na obsah</a>
+<nav class="tz-nav" id="tz-nav">
+  <div class="tz-nav-inner">
+    <a href="../index.html" class="tz-nav-logo">Tomáš <em>Zahradník</em></a>
+    <ul class="tz-nav-links">
+      <li><a href="../o-mne/index.html">O mně</a></li>
+      <li><a href="./index.html" style="color:var(--primary);">Služby</a></li>
+      <li class="tz-nav-hide-sm"><a href="../index.html#reference">Reference</a></li>
+      <li><a href="../index.html#konzultace" class="tz-btn tz-btn-primary tz-btn-sm">Konzultace zdarma</a></li>
+    </ul>
+  </div>
+</nav>
+
+<section id="obsah" class="tz-page-hero">
+  <div class="tz-container tz-page-hero-inner">
+    <nav class="tz-breadcrumb" aria-label="Breadcrumb">
+      <a href="../index.html">Tomáš Zahradník</a><span class="tz-breadcrumb-sep">›</span>
+      <a href="./index.html">Služby</a><span class="tz-breadcrumb-sep">›</span>
+      <span class="tz-breadcrumb-current">Claude Code workshop</span>
+    </nav>
+    <h1>AI asistent, který zná <br><em>vaši firmu</em></h1>
+    <p class="tz-hero-sub">Za pár hodin vám nastavím Claude Code tak, aby znal vaši firmu, váš tón a vaše procesy. Místo odpovědí v chatu dostanete hotovou práci: prezentace, landing page, zadání pro vývojáře i funkční aplikace.</p>
+    <div class="tz-hero-checks">
+      <div class="tz-hero-check">Individuálně, jeden na jednoho, nastaveno na vaši firmu</div>
+      <div class="tz-hero-check">Bez programování, ovládáte ho česky</div>
+      <div class="tz-hero-check">Odcházíte s nástrojem, který už v ten den pracuje za vás</div>
+    </div>
+    <div class="tz-hero-actions">
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">Chci workshop <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="#vyuziti" class="tz-btn tz-btn-outline">Co všechno to umí</a>
+    </div>
+  </div>
+</section>
+
+<div class="tz-specialist-bar">
+  <div class="tz-specialist-bar-inner">
+    <img src="../foto/omne.jpg" width="44" height="44" class="tz-specialist-photo" alt="Tomáš Zahradník, Interim CMO">
+    <div>
+      <span class="tz-specialist-name">Tomáš Zahradník</span>
+      <span class="tz-specialist-role">Interim CMO, s Claude Code pracuji denně na marketingu, webech i interních nástrojích</span>
+    </div>
+  </div>
+</div>
+
+<!-- SELF-CHECK -->
+<section class="tz-problems">
+  <div class="tz-container" style="max-width:820px;">
+    <h2>Poznáváte se <em>alespoň ve dvou bodech?</em></h2>
+    <p class="tz-problems-lead">Pak AI zatím používáte hlavně jako chytřejší vyhledávač a většinu práce pořád děláte sami.</p>
+    <div class="tz-problems-list">
+      <div class="tz-problem"><div class="tz-problem-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M1 4v6h6M23 20v-6h-6"/><path d="M20.49 9A9 9 0 005.64 5.64L1 10m22 4l-4.64 4.36A9 9 0 013.51 15"/></svg></div><div><h3>Pokaždé AI znovu vysvětlujete, kdo jste a co děláte</h3><p>Každý nový chat začíná od nuly. Firmu, zákazníky a tón popisujete pořád dokola, nebo to vynecháte a dostanete obecný výsledek.</p></div></div>
+      <div class="tz-problem"><div class="tz-problem-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 01-2-2V4a2 2 0 012-2h9a2 2 0 012 2v1"/></svg></div><div><h3>Kopírujete text z chatu do Wordu, PowerPointu a e-mailu</h3><p>AI vymyslí obsah, ale formátování, grafiku a finální podobu pořád děláte ručně. Nejpomalejší část práce zůstala na vás.</p></div></div>
+      <div class="tz-problem"><div class="tz-problem-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div><h3>Prezentace a podklady pro vedení vám berou večery</h3><p>Data máte, ale převést je do přehledné a reprezentativní prezentace trvá hodiny. Nebo to delegujete a čekáte dny.</p></div></div>
+      <div class="tz-problem"><div class="tz-problem-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div><div><h3>Nápad na aplikaci nebo web stojí na tom, že nemáte vývojáře</h3><p>Interní nástroj, kalkulačka pro obchodníky, nová landing page. Než se to dostane k programátorům, uplynou týdny.</p></div></div>
+      <div class="tz-problem"><div class="tz-problem-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--primary)" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></div><div><h3>Ráno začínáte hodinou v e-mailu a kalendáři</h3><p>Třídění, odpovědi, dohledávání podkladů ke schůzkám. Práce, kterou zvládne asistent, ale vy ho nemáte.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- COMPARE -->
+<section class="tz-compare">
+  <div class="tz-container">
+    <h2>Claude Code úkol <em>dotáhne do konce</em></h2>
+    <p class="tz-compare-lead">Běžný chat vám napíše text a zbytek je na vás. Claude Code má přístup k vašim souborům a nástrojům, takže odevzdá hotový soubor, který rovnou použijete.</p>
+    <div class="tz-compare-table">
+      <div class="tz-compare-row tz-compare-head"><div></div><div>Běžný AI chat</div><div>Claude Code nastavený na míru</div></div>
+      <div class="tz-compare-row"><div>Znalost firmy</div><div>Každý chat začíná od nuly</div><div>Pamatuje si firmu, produkty, zákazníky, tón i vaše pravidla</div></div>
+      <div class="tz-compare-row"><div>Výstup</div><div>Text, který kopírujete a dál upravujete</div><div>Hotový soubor: prezentace, web, dokument, tabulka, aplikace</div></div>
+      <div class="tz-compare-row"><div>Práce s daty</div><div>Jen to, co ručně vložíte</div><div>Čte soubory v počítači a napojené nástroje (e-mail, kalendář, disk, CRM)</div></div>
+      <div class="tz-compare-row"><div>Opakované úkoly</div><div>Pokaždé znovu píšete zadání</div><div>Připravené postupy na jeden příkaz, nebo naplánované, ať běží samy</div></div>
+      <div class="tz-compare-row"><div>Kontrola</div><div>Nemáte přehled, co se s výstupem děje</div><div>Před každou citlivou akcí se zeptá a čeká na vaše potvrzení</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- USE CASES -->
+<section class="tz-features" id="vyuziti">
+  <div class="tz-container">
+    <div class="tz-features-head">
+      <h2>Co za vás bude Claude Code <em>dělat</em></h2>
+      <p>Osm oblastí, kde Claude Code majitelům firem a manažerům ušetří nejvíc práce. U každé je příklad zadání tak, jak ho napíšete vy.</p>
+    </div>
+    <div class="tz-features-grid">
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/></svg></div>
+        <h3>Prezentace, za které se nestydíte</h3>
+        <p>Z tabulky s výsledky, poznámek ze schůzky nebo starého decku vznikne čistá prezentace s grafy ve firemních barvách. Ke stažení jako PowerPoint nebo PDF.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Z tabulky vysledky-Q3.xlsx udělej prezentaci pro představenstvo, 10 slidů, ve firemním stylu. Na závěr tři doporučení na Q4.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>z půl dne na 20 minut</strong> včetně vašich úprav</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/></svg></div>
+        <h3>Landing page a weby</h3>
+        <p>Nová služba, kampaň, nábor. Claude Code napíše texty i kód, ukáže náhled v prohlížeči a upraví ho podle vašich připomínek. Výsledek nasadíte nebo předáte agentuře.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Udělej landing page pro naši novou službu pro HR manažery. Hlavní argument je úspora času. Přidej formulář a FAQ.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>funkční návrh za hodinu</strong> místo týdnů s agenturou</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8M10 9H8"/></svg></div>
+        <h3>Zadání pro vývojáře a management</h3>
+        <p>Z vašeho nadiktovaného nápadu vznikne strukturované zadání: cíle, uživatelské scénáře, priority, rozpočtové otázky. Vývojáři i vedení pochopí napoprvé, co chcete.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Tady je moje nahrávka z auta o novém zákaznickém portálu. Udělej z toho zadání pro dodavatele a seznam otázek, které musím vyjasnit.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>méně kol připomínek</strong> a přesnější cenové nabídky</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 18l6-6-6-6M8 6l-6 6 6 6"/></svg></div>
+        <h3>Vlastní aplikace a MVP</h3>
+        <p>Kalkulačka nabídek pro obchodníky, evidence zakázek, dashboard pro tým. Postavíte si funkční prototyp, otestujete ho s lidmi a programátory platíte, až když nápad obstojí.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Postav jednoduchou aplikaci, kde obchodník vybere produkty, zadá množství a slevu a dostane PDF nabídku s naším logem.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>ověříte nápad za den</strong>, ne za kvartál</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><path d="M22 6l-10 7L2 6"/></svg></div>
+        <h3>E-mail, kalendář a příprava na schůzky</h3>
+        <p>Po napojení na e-mail, kalendář a disk vám Claude ráno shrne, co hoří, připraví koncepty odpovědí a k dnešním schůzkám dohledá podklady. Odesílá až po vašem souhlasu.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Co mě dnes čeká? Shrň nepřečtené e-maily podle důležitosti a ke schůzce ve 14:00 připrav jednostránkový podklad.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>ranní hodina v inboxu zkrácená na 15 minut</strong></div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 20V10M12 20V4M6 20v-6"/></svg></div>
+        <h3>Analýza dat a reporty</h3>
+        <p>Export z účetnictví, e-shopu, CRM nebo Google Analytics. Claude najde trendy, anomálie a souvislosti, vykreslí grafy a napíše, co z toho plyne pro rozhodování.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Tady jsou prodeje za dva roky. Kteří zákazníci nakupují méně než loni a co mají společného?“</div>
+        <div class="tz-usecase-result">Typicky: <strong>odpověď za minuty</strong>, bez čekání na analytika</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 20h9M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg></div>
+        <h3>Nabídky, smlouvy a firemní dokumenty</h3>
+        <p>Nabídka z poznámek po schůzce, směrnice pro nové zaměstnance, kontrola smlouvy na neobvyklá ujednání před tím, než ji pošlete právníkovi. Vždy ve vašem stylu.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Projdi tuhle smlouvu od dodavatele a vypiš body, které jsou pro nás nevýhodné nebo neobvyklé, s návrhem úpravy.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>kratší a levnější práce právníka</strong>, který dostane hotový seznam</div>
+      </div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/></svg></div>
+        <h3>Průzkum trhu a konkurence</h3>
+        <p>Claude projde weby konkurence, ceníky a recenze a připraví srovnání. Ideální před strategickou poradou, vstupem na nový trh nebo změnou cen.</p>
+        <div class="tz-usecase-prompt"><span>Zadání</span>„Porovnej nás s pěti největšími konkurenty: ceny, nabídka, jak se prezentují a co jim zákazníci vytýkají v recenzích.“</div>
+        <div class="tz-usecase-result">Typicky: <strong>přehled za odpoledne</strong> místo zakázky pro agenturu</div>
+      </div>
+    </div>
+    <div class="tz-didyouknow">
+      <svg aria-hidden="true" focusable="false" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+      <div>
+        <strong>Věděli jste, že…</strong>
+        <p>Opakované úlohy si v Claude Code uložíte jako vlastní postup? Například „týdenní report“ nebo „příprava na schůzku“. Příště stačí napsat jedno slovo a Claude postupuje přesně tak, jak jste si to nastavili. Některé úlohy můžete i naplánovat, aby proběhly samy, třeba každé pondělí ráno.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ROI -->
+<section class="tz-roi">
+  <div class="tz-container">
+    <h2>Spočítejte si, kolik stojí <em>váš čas bez AI</em></h2>
+    <p class="tz-roi-lead">Když přenecháte AI rutinní práci, uvolníte si čas na obchod, lidi a rozhodování. Tedy na práci, kterou za vás nikdo jiný neudělá.</p>
+    <div class="tz-roi-box">
+      <div>
+        <div class="tz-roi-field">
+          <label for="roi-rate">Hodnota vaší hodiny <output id="roi-rate-out" for="roi-rate">1 500 Kč</output></label>
+          <input type="range" id="roi-rate" min="500" max="5000" step="100" value="1500">
+          <p class="tz-roi-hint">Kolik vydělá hodina vaší práce, nebo kolik byste zaplatili za někoho, kdo ji udělá za vás.</p>
+        </div>
+        <div class="tz-roi-field">
+          <label for="roi-hours">Ušetřené hodiny týdně <output id="roi-hours-out" for="roi-hours">5 h</output></label>
+          <input type="range" id="roi-hours" min="1" max="20" step="1" value="5">
+          <p class="tz-roi-hint">Prezentace, e-maily, podklady, reporty, dokumenty. Spočítejte jen to, co dnes děláte ručně.</p>
+        </div>
+        <div class="tz-roi-field">
+          <label for="roi-people">Kolik lidí bude Claude Code používat <output id="roi-people-out" for="roi-people">1</output></label>
+          <input type="range" id="roi-people" min="1" max="10" step="1" value="1">
+        </div>
+      </div>
+      <div class="tz-roi-result" aria-live="polite">
+        <div class="tz-stat"><div class="tz-stat-num" id="roi-month">32 500 Kč</div><div class="tz-stat-label">hodnota ušetřeného času měsíčně</div></div>
+        <div class="tz-stat"><div class="tz-stat-num" id="roi-year">360 000 Kč</div><div class="tz-stat-label">za rok (48 pracovních týdnů)</div></div>
+        <div class="tz-stat"><div class="tz-stat-num" id="roi-days">30 dní</div><div class="tz-stat-label">pracovních dní ročně, které získáte zpět</div></div>
+        <p class="tz-roi-note">Orientační výpočet podle vašich hodnot. Kolik hodin se dá u vás reálně ušetřit, zjistíme v úvodním rozhovoru.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PROCESS -->
+<section class="tz-process">
+  <div class="tz-container" style="max-width:760px;">
+    <h2>Začínáme analýzou <br><em>vaší práce</em></h2>
+    <p class="tz-process-sub">Asistenta nastavujeme na vaši konkrétní práci, proto první dva kroky patří dotazníku a rozhovoru. Instalace přijde až potom.</p>
+    <div class="tz-process-steps">
+      <div class="tz-step"><div class="tz-step-num">1.</div><div><div class="tz-step-label">15 minut, online</div><h3>Dotazník</h3><p>Co děláte, které úkoly vás nejvíc zdržují, s jakými nástroji a daty pracujete a jaké máte zkušenosti s AI. Na to navazuje rozhovor.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">2.</div><div><div class="tz-step-label">60 minut, online</div><h3>Analytický rozhovor</h3><p>Projdeme váš běžný týden a najdeme místa, kde vám Claude Code ušetří nejvíc času nebo přinese nejvíc peněz. Z toho připravím plán workshopu na míru.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">3.</div><div><div class="tz-step-label">Pár hodin, jeden na jednoho</div><h3>Workshop: společné nastavení</h3><p>Nainstalujeme Claude Code, uložíme do něj kontext vaší firmy, napojíme nástroje, které používáte, a připravíme vlastní postupy pro vaše opakované úlohy. Celou dobu přitom pracujeme na vašich skutečných úkolech.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">4.</div><div><div class="tz-step-label">Hned po workshopu</div><h3>Pracujete sami</h3><p>Asistent je nastavený a odzkoušený na vašich úlohách. Víte, jak mu zadávat práci, jak výstupy kontrolovat a jak ho dál rozšiřovat.</p></div></div>
+    </div>
+    <h3 style="margin-top:3rem;font-family:'Playfair Display',serif;font-size:1.5rem;">Co si z workshopu odnesete</h3>
+    <ul class="tz-deliver">
+      <li><span><strong>Funkční Claude Code</strong> na vašem počítači, nastavený a vyzkoušený</span></li>
+      <li><span><strong>Firemní kontext</strong>, takže AI zná vaši firmu, produkty, zákazníky a tón</span></li>
+      <li><span><strong>Vlastní postupy</strong> pro úlohy, které děláte každý týden</span></li>
+      <li><span><strong>Napojené nástroje</strong>, například e-mail, kalendář, disk nebo projektový nástroj</span></li>
+      <li><span><strong>První hotové výstupy</strong>, které vzniknou přímo na workshopu</span></li>
+      <li><span><strong>Bezpečnostní pravidla</strong>: co smí Claude dělat sám a co jen s vaším souhlasem</span></li>
+    </ul>
+  </div>
+</section>
+
+<!-- FIT -->
+<section class="tz-forwhom">
+  <div class="tz-container">
+    <h2>Pro koho workshop <em>je a není</em></h2>
+    <div class="tz-fit">
+      <div class="tz-fit-col">
+        <h3>Vyplatí se vám, pokud</h3>
+        <ul>
+          <li>Vedete firmu nebo tým a nejdražší zdroj ve firmě je váš čas</li>
+          <li>AI už zkoušíte, ale výsledky jsou obecné a pořád hodně děláte ručně</li>
+          <li>Máte nápady na nástroje, weby nebo procesy, které čekají na vývojáře</li>
+          <li>Chcete AI používat sami a hned, bez čekání na celofiremní projekt</li>
+          <li>Chcete později zapojit i tým a potřebujete vědět, jak na to</li>
+        </ul>
+      </div>
+      <div class="tz-fit-col tz-fit-no">
+        <h3>Nebude pro vás, pokud</h3>
+        <ul>
+          <li>Hledáte obecný kurz o umělé inteligenci pro celou firmu najednou</li>
+          <li>Čekáte, že AI bude rozhodovat za vás. Rozhodnutí zůstávají na vás</li>
+          <li>Nechcete věnovat pár hodin vlastního času nastavení</li>
+          <li>Potřebujete velký systém napojený na firemní IT. Tam začneme spíš <a href="ai-automatizace.html">AI automatizací</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- KNOW-HOW -->
+<section class="tz-knowhow">
+  <div class="tz-container">
+    <div class="tz-knowhow-head">
+      <h2>8 tipů, které zlepší <em>vaši práci s AI ještě dnes</em></h2>
+      <p>Fungují v Claude, ChatGPT i Gemini. Každý zvládnete za pár minut. Prompty si můžete rovnou zkopírovat.</p>
+    </div>
+    <div class="tz-knowhow-grid">
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">1</div>
+        <div>
+          <h3>Začněte rolí, cílem a publikem</h3>
+          <p>Častá chyba je zadání o jedné větě. Řekněte AI, kým má být, co přesně potřebujete a pro koho to je.</p>
+          <div class="tz-prompt"><button type="button" class="tz-prompt-copy">Kopírovat</button>Jsi zkušený obchodní ředitel. Napiš e-mail pro stávající zákazníky, kteří nenakoupili 6 měsíců. Cíl: domluvit krátký hovor. Tón: osobní, žádný marketing.</div>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">2</div>
+        <div>
+          <h3>Nechte AI, ať se nejdřív ptá</h3>
+          <p>Místo dlouhého vymýšlení zadání přidejte jednu větu na konec. AI si samo řekne, co mu chybí.</p>
+          <div class="tz-prompt"><button type="button" class="tz-prompt-copy">Kopírovat</button>Než začneš, polož mi 5 otázek, jejichž odpovědi potřebuješ, aby byl výsledek co nejlepší. Ptej se po jedné.</div>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">3</div>
+        <div>
+          <h3>Ukažte vzor, nepopisujte ho</h3>
+          <p>Popsat „náš styl“ je těžké. Vložte e-mail, nabídku nebo příspěvek, který se vám povedl, a napište: „Napiš to ve stejném stylu a délce.“ Výsledek bude mnohem blíž tomu, co chcete.</p>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">4</div>
+        <div>
+          <h3>Chtějte varianty, ne jednu odpověď</h3>
+          <p>První odpověď bývá ta nejprůměrnější. Požádejte o tři odlišné přístupy a pak řekněte, co z kterého vzít.</p>
+          <div class="tz-prompt"><button type="button" class="tz-prompt-copy">Kopírovat</button>Navrhni 3 výrazně odlišné varianty: jednu odvážnou, jednu konzervativní a jednu, kterou bych nečekal. U každé napiš, pro koho se hodí.</div>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">5</div>
+        <div>
+          <h3>Nechte výstup zkritizovat</h3>
+          <p>AI je ochotná souhlasit. Když jí ale dáte roli kritika, najde slabiny ve vaší nabídce, plánu i prezentaci dřív než zákazník.</p>
+          <div class="tz-prompt"><button type="button" class="tz-prompt-copy">Kopírovat</button>Teď se na to podívej jako skeptický zákazník, který má na stole tři konkurenční nabídky. Najdi 3 největší slabiny a navrhni, jak je opravit.</div>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">6</div>
+        <div>
+          <h3>Diktujte místo psaní</h3>
+          <p>Mluvíte zhruba třikrát rychleji, než píšete, a přirozeně řeknete víc kontextu. Na Macu dvakrát stiskněte klávesu Fn, ve Windows Win + H. Klidně mluvte neuspořádaně, AI si to srovná.</p>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">7</div>
+        <div>
+          <h3>Mějte jednu stránku „Kontext firmy“</h3>
+          <p>Sepište na jednu stranu, co děláte, kdo jsou vaši zákazníci, jak mluvíte a co nikdy nechcete. Vložte ji na začátek důležitých chatů. Claude Code tohle dělá automaticky a trvale, to je jeden ze základů workshopu.</p>
+        </div>
+      </div>
+      <div class="tz-knowhow-tip">
+        <div class="tz-knowhow-num">8</div>
+        <div>
+          <h3>Čísla a fakta si nechte ověřit</h3>
+          <p>AI umí přesvědčivě napsat i nepravdu. U všeho, co jde ven nebo na poradu vedení, chtějte zdroje a nejisté body.</p>
+          <div class="tz-prompt"><button type="button" class="tz-prompt-copy">Kopírovat</button>Označ v textu všechna tvrzení, u kterých si nejsi jistý, a ke každému faktu uveď zdroj. Nic si nedomýšlej.</div>
+        </div>
+      </div>
+    </div>
+    <div class="tz-knowhow-nocap">
+      <div class="tz-knowhow-nocap-text">
+        <strong>Dobrý prompt zlepší jednu odpověď</strong>
+        <p>Claude Code nastavený na vaši firmu si pamatuje kontext i vaše postupy. Práci mu rovnou předáváte a nemusíte pokaždé vysvětlovat, jak ji má udělat.</p>
+      </div>
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary" style="flex-shrink:0;">Domluvit úvodní hovor <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="tz-faq">
+  <div class="tz-container" style="max-width:760px;">
+    <h2>Co vás <em>zajímá</em></h2>
+    <div class="tz-faq-list">
+      <details class="tz-faq-item"><summary>Musím umět programovat?</summary><div class="tz-faq-answer"><p>Ne. Claude Code ovládáte běžnou češtinou, stejně jako byste zadávali práci asistentovi. Instalaci a nastavení uděláme společně a vy odcházíte s nástrojem, který rovnou používáte. Aplikace a weby za vás napíše Claude, vy jen říkáte, co chcete změnit.</p></div></details>
+      <details class="tz-faq-item"><summary>Jaký je rozdíl oproti ChatGPT nebo běžnému chatu s Claude?</summary><div class="tz-faq-answer"><p>Chat odpovídá textem, který kopírujete. Claude Code pracuje přímo s vašimi soubory a napojenými nástroji, pamatuje si kontext firmy a odevzdává hotové výstupy: prezentace, weby, dokumenty nebo funkční aplikace.</p></div></details>
+      <details class="tz-faq-item"><summary>Jsou firemní data v bezpečí?</summary><div class="tz-faq-answer"><p>Na workshopu společně nastavíme, k jakým složkám a nástrojům má Claude přístup a co smí dělat bez vašeho potvrzení. Citlivé akce, jako je odeslání e-mailu nebo smazání souboru, vždy schvalujete vy. Projdeme i nastavení ochrany dat u vašeho předplatného, aby odpovídalo vašim firemním pravidlům.</p></div></details>
+      <details class="tz-faq-item"><summary>Co potřebuji mít připravené?</summary><div class="tz-faq-answer"><p>Počítač s macOS nebo Windows a předplatné Claude (doporučím vhodný tarif podle toho, jak intenzivně budete nástroj používat). Na workshop si připravte 2 až 3 skutečné úkoly, které vás tento týden čekají. Na nich se naučíte nejvíc.</p></div></details>
+      <details class="tz-faq-item"><summary>Jaké jsou průběžné náklady?</summary><div class="tz-faq-answer"><p>Jen předplatné Claude, které platíte přímo společnosti Anthropic. Základní tarif stojí zhruba 20 USD měsíčně, pro intenzivní každodenní práci se vyplatí vyšší tarif. Konkrétní doporučení dostanete po úvodním rozhovoru.</p></div></details>
+      <details class="tz-faq-item"><summary>Proč individuálně a ne kurz pro skupinu?</summary><div class="tz-faq-answer"><p>Protože hodnota Claude Code je v nastavení na vaši firmu. Skupinový kurz učí obecné principy na cvičných příkladech. Individuálně pracujeme s vašimi daty, nástroji a úkoly, takže to, co si nastavíme, použijete hned další den.</p></div></details>
+      <details class="tz-faq-item"><summary>Můžu pak naučit i svůj tým?</summary><div class="tz-faq-answer"><p>Ano. Postupy a firemní kontext, které na workshopu vzniknou, se dají sdílet. Pokud chcete zapojit víc lidí, probereme v úvodním rozhovoru, jak to nastavit, aby každý měl asistenta pro svou práci.</p></div></details>
+    </div>
+  </div>
+</section>
+
+<section class="tz-cta-section">
+  <div class="tz-container"><div class="tz-cta-box">
+    <h2>Za pár hodin <em>asistent, který pracuje za vás</em></h2>
+    <p>30 minut zdarma. Zjistíme, kde vám Claude Code ušetří nejvíc času, a jestli má workshop pro vás smysl.</p>
+    <div class="tz-cta-perks">
+      <span class="tz-cta-perk">Jeden na jednoho</span>
+      <span class="tz-cta-perk">Na míru vaší firmě</span>
+      <span class="tz-cta-perk">Bez programování</span>
+      <span class="tz-cta-perk">Výsledky už na workshopu</span>
+    </div>
+    <div class="tz-cta-actions">
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">Domluvit konzultaci</a>
+      <a href="./index.html" class="tz-btn tz-btn-outline">Zpět na přehled</a>
+    </div>
+  </div></div>
+</section>
+
+<section class="tz-related">
+  <div class="tz-container">
+    <h2>Co s workshopem <em>funguje lépe</em></h2>
+    <div class="tz-related-grid">
+      <a href="ai-automatizace.html" class="tz-related-card"><div class="tz-related-card-label">AI & technologie</div><h3>AI automatizace</h3><p>Když chcete jít dál než osobní asistent: automatizace reportů, napojení nástrojů a interní chatboty pro celý tým.</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+      <a href="interim-cmo.html" class="tz-related-card"><div class="tz-related-card-label">Řízení</div><h3>Interim CMO</h3><p>AI zrychlí práci, ale někdo musí vědět, kam má marketing směřovat. Strategické vedení marketingu na částečný úvazek.</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+      <a href="projektove-rizeni.html" class="tz-related-card"><div class="tz-related-card-label">PM</div><h3>Projektové řízení</h3><p>Claude Code se napojí na ClickUp nebo Asanu. S dobře nastaveným projektovým nástrojem za vás zvládne ještě víc.</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+    </div>
+  </div>
+</section>
+
+<footer class="tz-footer">
+  <div class="tz-footer-inner">
+    <div><a href="../index.html" class="tz-footer-brand">Tomáš <em>Zahradník</em></a><p class="tz-footer-desc">Interim CMO · marketingový stratég · UX</p></div>
+    <div class="tz-footer-links"><a href="mailto:info@tomaszahradnik.com">info@tomaszahradnik.com</a><a href="tel:+420774587771">+420 774 587 771</a><a href="https://www.linkedin.com/in/tomaszahradnik" target="_blank" rel="noopener">LinkedIn</a></div>
+  </div>
+  <div class="tz-footer-bottom"><span>© 1994–2026 Tomáš Zahradník</span><span>Fyzická osoba (neplátce DPH) · IČ:&nbsp;00731447</span></div>
+</footer>
+<script src="../assets/main.js"></script>
+<script>
+(function () {
+  const fmt = n => Math.round(n).toLocaleString('cs-CZ') + ' Kč';
+  const $ = id => document.getElementById(id);
+  const rate = $('roi-rate'), hours = $('roi-hours'), people = $('roi-people');
+  function calc() {
+    const r = +rate.value, h = +hours.value, p = +people.value;
+    $('roi-rate-out').textContent = fmt(r);
+    $('roi-hours-out').textContent = h + ' h';
+    $('roi-people-out').textContent = p;
+    const weekly = r * h * p;
+    $('roi-month').textContent = fmt(weekly * 48 / 12);
+    $('roi-year').textContent = fmt(weekly * 48);
+    $('roi-days').textContent = Math.round(h * p * 48 / 8) + ' dní';
+  }
+  [rate, hours, people].forEach(el => el.addEventListener('input', calc));
+  calc();
+
+  document.querySelectorAll('.tz-prompt-copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const text = btn.parentElement.textContent.replace(btn.textContent, '').trim();
+      navigator.clipboard.writeText(text).then(() => {
+        btn.textContent = 'Zkopírováno';
+        setTimeout(() => { btn.textContent = 'Kopírovat'; }, 1800);
+      });
+    });
+  });
+})();
+</script>
+</body>
+</html>

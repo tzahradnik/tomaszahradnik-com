@@ -2,9 +2,10 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#FAFAF8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>O mně, Tomáš Zahradník, Interim CMO & marketingový stratég</title>
-  <meta name="description" content="Tomáš Zahradník, marketingový stratég a external CMO s 15 lety praxe. 4 roky CMO pro Labona.cz, 5 trhů EU, vícemilionové rozpočty. Nejsem agentura. Jsem součást týmu.">
+  <meta name="description" content="Tomáš Zahradník, marketingový stratég a externí CMO s 15 lety praxe. 4 roky CMO pro Labona.cz, 5 trhů EU, vícemilionové rozpočty. Nejsem agentura. Jsem součást týmu.">
   <link rel="canonical" href="https://tomaszahradnik.com/o-mne/">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -118,7 +119,7 @@
       text-transform: uppercase;
       padding-top: .15rem;
     }
-    .tz-bio-event-content h4 {
+    .tz-bio-event-content h3 {
       font-size: .97rem;
       font-weight: 600;
       color: var(--text-primary);
@@ -152,13 +153,13 @@
       position: relative;
     }
     .tz-ref-quote::before {
-      content: '"';
+      content: '„';
       font-family: 'Playfair Display', serif;
       font-size: 3.5rem;
       color: var(--primary);
       opacity: .25;
       position: absolute;
-      top: -.8rem;
+      top: -2rem;
       left: -.3rem;
       line-height: 1;
     }
@@ -205,11 +206,6 @@
       border-radius: var(--radius);
       padding: 1.75rem;
       background: var(--surface);
-      transition: border-color .25s, box-shadow .25s;
-    }
-    .tz-project-card:hover {
-      border-color: var(--primary);
-      box-shadow: 0 4px 20px rgba(106,76,147,.1);
     }
     .tz-project-year {
       font-size: .75rem;
@@ -275,10 +271,6 @@
       color: rgba(255,255,255,.65);
       margin: 0;
     }
-    .tz-value-icon {
-      font-size: 1.6rem;
-      margin-bottom: .9rem;
-    }
 
     /* ---- Honest section ---- */
     .tz-honest-grid {
@@ -341,9 +333,20 @@
       .tz-about-stats { grid-template-columns: 1fr 1fr; }
       .tz-bio-event { grid-template-columns: 80px 1fr; gap: .8rem; }
     }
+    .tz-footer .tz-container.tz-footer-inner { grid-template-columns: 1.6fr 1fr 1fr 1fr; padding-left: 2rem; padding-right: 2rem; }
+    .tz-footer-logo { font-family: 'Playfair Display', serif; font-size: 1.25rem; font-weight: 600; color: #fff; display: block; margin-bottom: .4rem; transition: color .2s; }
+    .tz-footer-logo:hover { color: var(--accent); }
+    .tz-footer-logo em { color: var(--accent); font-style: italic; }
+    .tz-footer-brand p { font-family: 'Inter Tight', sans-serif; font-size: .86rem; font-weight: 400; color: rgba(255,255,255,.62); line-height: 1.6; }
+    .tz-footer-heading { font-size: .75rem; font-weight: 700; text-transform: uppercase; letter-spacing: .1em; color: rgba(255,255,255,.62); margin-bottom: .7rem; }
+    ul.tz-footer-links { list-style: none; align-items: flex-start; padding: 0; }
+    @media (max-width: 800px) { .tz-footer .tz-container.tz-footer-inner { grid-template-columns: 1fr 1fr; } }
       .tz-btn:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
     a:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 2px; }
     details summary:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; }
+    .tz-values-dark h2 em { color: inherit; }
+    .tz-project-year, .tz-bio-event-year, .tz-footer-heading { text-transform: none; letter-spacing: .01em; font-size: .84rem; }
+    .tz-about-stat-num { font-variant-numeric: tabular-nums; }
   </style>
   <script type="application/ld+json">
   {
@@ -369,6 +372,7 @@
   </script>
 </head>
 <body>
+<a class="tz-skip" href="#obsah">Přeskočit na obsah</a>
 
 <nav class="tz-nav" id="tz-nav">
   <div class="tz-nav-inner">
@@ -376,36 +380,35 @@
     <ul class="tz-nav-links">
       <li><a href="./index.html" style="color:var(--primary);">O&nbsp;mně</a></li>
       <li><a href="../sluzby/index.html">Služby</a></li>
-      <li><a href="../index.html#reference">Reference</a></li>
+      <li class="tz-nav-hide-sm"><a href="../index.html#reference">Reference</a></li>
       <li><a href="../index.html#konzultace" class="tz-btn tz-btn-primary tz-btn-sm">Konzultace zdarma</a></li>
     </ul>
   </div>
 </nav>
 
 <!-- HERO -->
-<section class="tz-page-hero" style="padding-bottom: 6rem;">
+<section id="obsah" class="tz-page-hero" style="padding-bottom: 6rem;">
   <div class="tz-container">
     <nav class="tz-breadcrumb" aria-label="Breadcrumb">
       <a href="../index.html">Tomáš Zahradník</a>
       <span class="tz-breadcrumb-sep">›</span>
-      <span class="tz-breadcrumb-current">O mně</span>
+      <span class="tz-breadcrumb-current">O mně</span>
     </nav>
     <div class="tz-about-hero-grid">
       <div>
-        <div class="tz-label">O mně</div>
         <h1>Za každým číslem<br>jsou <em>lidi</em></h1>
-        <p class="tz-hero-sub">Marketingový stratég a external CMO s 15 lety praxe. Nejsem agentura. Nastoupím, zorientuji&nbsp;se a&nbsp;zapojím se&nbsp;do týmu. Marketing stavím na&nbsp;datech, ale vím, že nejsme roboti.</p>
+        <p class="tz-hero-sub">Marketingový stratég a externí CMO s 15 lety praxe. Nejsem agentura. Nastoupím, zorientuji&nbsp;se a&nbsp;zapojím se&nbsp;do týmu. Marketing stavím na&nbsp;datech, ale vím, že nejsme roboti.</p>
         <div class="tz-avail"><span class="tz-avail-dot"></span>Zbývá mi kapacita pro 1 až 2 klienty</div>
         <div class="tz-hero-actions" style="margin-top: 2rem;">
-          <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">30 min konzultace zdarma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+          <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">30 min konzultace zdarma <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
           <a href="../sluzby/index.html" class="tz-btn tz-btn-outline">Co dělám</a>
         </div>
       </div>
       <div>
         <div class="tz-about-hero-photo-wrap">
           <div class="tz-photo-swap">
-            <img src="../foto/SK-104.jpg" alt="Tomáš Zahradník, Interim CMO" class="tz-photo-primary" loading="eager">
-            <img src="../foto/SK-94.jpg" alt="Tomáš Zahradník" class="tz-photo-hover" loading="lazy">
+            <img src="../foto/SK-104-web.jpg" width="1000" height="1500" alt="Tomáš Zahradník, Interim CMO" class="tz-photo-primary" loading="eager" fetchpriority="high">
+            <img src="../foto/SK-94-web.jpg" width="1000" height="1500" alt="Tomáš Zahradník" class="tz-photo-hover" loading="lazy">
           </div>
         </div>
       </div>
@@ -437,36 +440,35 @@
 <section class="tz-section" style="background: #fff;">
   <div class="tz-container">
     <div class="tz-bio-grid">
-      <div class="tz-bio-photo tz-reveal">
-        <img src="../foto/SK-96.jpg" alt="Tomáš Zahradník" loading="lazy">
+      <div class="tz-bio-photo">
+        <img src="../foto/SK-96-web.jpg" width="1500" height="1000" alt="Tomáš Zahradník" loading="lazy">
       </div>
-      <div class="tz-bio-text tz-reveal" style="transition-delay:.1s;">
-        <div class="tz-label">Příběh</div>
+      <div class="tz-bio-text">
         <h2>Odkud jsem přišel<br>a&nbsp;co to&nbsp;dalo <em>smysl</em></h2>
         <p>Marketingu se věnuji přes 15 let. Začínal jsem v&nbsp;UX designu a&nbsp;UX výzkumu, kde jsem se naučil nejdůležitější věc: <strong>ptát se před tím, než navrhneme řešení.</strong> Tahle zvyklost ze mě nevymizela.</p>
-        <p>V&nbsp;roce 2018 jsem nastoupil jako CMO do <strong>Labona.cz</strong>, výrobce stínicí techniky na&nbsp;míru. Čtyři roky, pět trhů EU, dvojciferný růst obratu, vícemilionové rozpočty. Naučil jsem se, co to&nbsp;znamená řídit marketing jako byznys, ne jako kreativu.</p>
-        <p>Pak jsem přišel do <strong>Skinners</strong> jako Head of Marketing. Barefoot boty s globálním publikem, desítky kampaní, migrace e-shopu z&nbsp;Prestshopu na&nbsp;Shopify, vedení MKT a&nbsp;IT týmu.</p>
-        <p>Dneska pracuji jako external CMO a&nbsp;marketingový stratég. Přicházím do firem jako součást týmu, ne jako dodavatel výstupů. Nastoupím, rychle se&nbsp;zorientuji a&nbsp;zapojím se&nbsp;do práce.</p>
+        <p>V&nbsp;roce 2018 jsem nastoupil jako CMO do <strong>Labona.cz</strong>, výrobce stínicí techniky na&nbsp;míru. Čtyři roky, pět trhů EU, dvojciferný růst obratu, vícemilionové rozpočty. Tam jsem se naučil řídit marketing jako byznys.</p>
+        <p>Pak jsem přišel do <strong>Skinners</strong> jako Head of Marketing. Barefoot boty s globálním publikem, desítky kampaní, migrace e-shopu z PrestaShopu na Shopify a vedení marketingového a IT týmu.</p>
+        <p>Dnes pracuji jako externí CMO a marketingový stratég. Do firem přicházím jako součást týmu: nastoupím, rychle se zorientuji a zapojím se do práce.</p>
         <div class="tz-bio-timeline">
-          <div class="tz-bio-event tz-reveal">
+          <div class="tz-bio-event">
             <div class="tz-bio-event-year">2018–2023</div>
             <div class="tz-bio-event-content">
-              <h4>CMO, Labona.cz</h4>
+              <h3>CMO, Labona.cz</h3>
               <p>Stínicí technika na&nbsp;míru. 5 trhů EU, dvojciferný růst obratu, vícemilionové rozpočty. Konverzní redesign webu, nižší CPA.</p>
             </div>
           </div>
-          <div class="tz-bio-event tz-reveal">
+          <div class="tz-bio-event">
             <div class="tz-bio-event-year">2023–2024</div>
             <div class="tz-bio-event-content">
-              <h4>Head of Marketing, Skinners</h4>
-              <p>Barefoot boty s&nbsp;globálním publikem. Desítky kampaní, Asana implementace, migrace na&nbsp;Shopify, vedení MKT&nbsp;+&nbsp;IT týmu.</p>
+              <h3>Head of Marketing, Skinners</h3>
+              <p>Barefoot boty s&nbsp;globálním publikem. Desítky kampaní, implementace Asany, migrace na Shopify, vedení marketingového a IT týmu.</p>
             </div>
           </div>
-          <div class="tz-bio-event tz-reveal">
+          <div class="tz-bio-event">
             <div class="tz-bio-event-year">2024–dnes</div>
             <div class="tz-bio-event-content">
-              <h4>External CMO & stratég</h4>
-              <p>Pomáhám majitelům firem řídit marketing. Weekly spolupráce, jasné dohody, měřitelné výsledky.</p>
+              <h3>Externí CMO a stratég</h3>
+              <p>Pomáhám majitelům firem řídit marketing. Pravidelná týdenní spolupráce, jasné dohody a měřitelné výsledky.</p>
             </div>
           </div>
         </div>
@@ -478,13 +480,12 @@
 <!-- REFERENCE -->
 <section class="tz-section" style="background: var(--surface-alt);">
   <div class="tz-container">
-    <div class="tz-features-head tz-reveal">
-      <div class="tz-label">Co říkají klienti</div>
-      <h2>Výsledky mluví <em>samy za sebe</em></h2>
+    <div class="tz-features-head">
+      <h2>Reference a <em>výsledky</em></h2>
     </div>
     <div class="tz-refs-grid" style="margin-top: 3rem;">
 
-      <div class="tz-ref-card tz-reveal">
+      <div class="tz-ref-card">
         <div class="tz-ref-quote">
           <div class="tz-ref-quote-text">Získali jsme stabilitu, která nám umožňuje růst bez chaosu. Konečně víme, co děláme, proč to&nbsp;děláme a&nbsp;co to&nbsp;přináší.</div>
         </div>
@@ -497,12 +498,12 @@
         <div class="tz-ref-results">
           <span class="tz-ref-result-pill">P&amp;L systém</span>
           <span class="tz-ref-result-pill">Publikační plán</span>
-          <span class="tz-ref-result-pill">Asana implementace</span>
+          <span class="tz-ref-result-pill">Implementace Asany</span>
           <span class="tz-ref-result-pill">Interim CMO</span>
         </div>
       </div>
 
-      <div class="tz-ref-card tz-reveal" style="transition-delay:.1s;">
+      <div class="tz-ref-card">
         <div class="tz-ref-quote">
           <div class="tz-ref-quote-text">Ušetřil roky práce. Pokrok, který by mi jinak trval roky, vmáčknul do&nbsp;pár měsíců.</div>
         </div>
@@ -518,9 +519,9 @@
         </div>
       </div>
 
-      <div class="tz-ref-card tz-reveal">
+      <div class="tz-ref-card">
         <div class="tz-ref-quote">
-          <div class="tz-ref-quote-text">Čtyři roky CMO pro Labona.cz, dvojciferný růst obratu, expanze do&nbsp;5 zemí EU, nižší CPA. Marketing přestal být náklad a&nbsp;stal se motorem růstu.</div>
+          <div class="tz-ref-quote-text">Čtyři roky jako CMO: dvojciferný růst obratu, expanze do 5 zemí EU a nižší cena za získání zákazníka (CPA).</div>
         </div>
         <div class="tz-ref-author">
           <div class="tz-ref-author-info">
@@ -536,19 +537,19 @@
         </div>
       </div>
 
-      <div class="tz-ref-card tz-reveal" style="transition-delay:.1s;">
+      <div class="tz-ref-card">
         <div class="tz-ref-quote">
-          <div class="tz-ref-quote-text">Metriky a&nbsp;postupy pro systematické řízení marketingu. Konečně víme, co měřit a&nbsp;jak vyhodnocovat efektivitu kampaní.</div>
+          <div class="tz-ref-quote-text">Co neměříš, to neřídíš. Tomáš pomáhá našemu trochu punkovému marketingovému oddělení zavádět zásady, metriky a postupy, díky kterým konečně dokážeme marketing, rozpočty a cíle řídit systematicky.</div>
         </div>
         <div class="tz-ref-author">
           <div class="tz-ref-author-info">
-            <strong>Czech Virus</strong>
-            <span>Sportovní výživa</span>
+            <strong>Ondrej Dlugoš</strong>
+            <span>CEO, Czech Virus</span>
           </div>
         </div>
         <div class="tz-ref-results">
           <span class="tz-ref-result-pill">Konzultant</span>
-          <span class="tz-ref-result-pill">KPIs a&nbsp;metriky</span>
+          <span class="tz-ref-result-pill">KPI a metriky</span>
           <span class="tz-ref-result-pill">Marketing reporting</span>
         </div>
       </div>
@@ -560,35 +561,34 @@
 <!-- VLASTNÍ PROJEKTY -->
 <section class="tz-section" style="background: #fff;">
   <div class="tz-container">
-    <div class="tz-features-head tz-reveal">
-      <div class="tz-label">Vlastní projekty</div>
+    <div class="tz-features-head">
       <h2>Věci, které jsem vybudoval <em>od nuly</em></h2>
       <p>Marketing bez vlastního rizika chápu jako teorii. Proto mám za sebou tři projekty, kde jsem byl na&nbsp;druhé straně tabulky.</p>
     </div>
     <div class="tz-projects-grid" style="margin-top: 3rem;">
 
-      <div class="tz-project-card tz-reveal">
+      <div class="tz-project-card">
         <div class="tz-project-year">2022</div>
         <h3>Tozame.cz</h3>
         <div class="tz-project-niche">Japonská keramika</div>
-        <p>E-shop s&nbsp;japonskou keramikou a&nbsp;potřebami na&nbsp;čajový ceremonál. Postavil jsem ho od&nbsp;nuly: produkty, marketing, logistiku. Prvních 6 měsíců přineslo 600+ objednávek a&nbsp;850 tis. Kč obratu.</p>
+        <p>E-shop s japonskou keramikou a potřebami na čajový ceremoniál. Postavil jsem ho od&nbsp;nuly: produkty, marketing, logistiku. Prvních 6 měsíců přineslo 600+ objednávek a&nbsp;850 tis. Kč obratu.</p>
         <div class="tz-project-metric">850 tis. Kč za 6 měsíců · 600+ objednávek</div>
       </div>
 
-      <div class="tz-project-card tz-reveal" style="transition-delay:.1s;">
+      <div class="tz-project-card">
         <div class="tz-project-year">2016–2021</div>
         <h3>DietSystem</h3>
-        <div class="tz-project-niche">Aplikace pro nutričními terapeuty</div>
-        <p>Webová aplikace pro nutriční terapeuty a&nbsp;jejich klienty. Stovky aktivních uživatelů po&nbsp;celé ČR, nasazená ve&nbsp;školách. Tohle je ten typ projektu, kde se naučíte, že produkt a&nbsp;marketing jsou jedno.</p>
+        <div class="tz-project-niche">Aplikace pro nutriční terapeuty</div>
+        <p>Webová aplikace pro nutriční terapeuty a&nbsp;jejich klienty. Stovky aktivních uživatelů po&nbsp;celé ČR, nasazená ve&nbsp;školách. Na něm jsem se naučil, že produkt a marketing nejde oddělit.</p>
         <div class="tz-project-metric">Stovky uživatelů · školy v&nbsp;ČR</div>
       </div>
 
-      <div class="tz-project-card tz-reveal" style="transition-delay:.2s;">
+      <div class="tz-project-card">
         <div class="tz-project-year">2012–dnes</div>
         <h3>Jugglequip</h3>
         <div class="tz-project-niche">Žonglérské vybavení</div>
-        <p>E-shop se žonglérským vybavením, který jsem v&nbsp;roce 2022 předal světovému žonglérovi. Stále aktivní. Důkaz, že e-shop jde provozovat i&nbsp;mimo mainstream a&nbsp;s nulou reklamy, jen na&nbsp;komunitě.</p>
-        <div class="tz-project-metric">Aktivní dodnes · předáno top světovému žonglérovi</div>
+        <p>E-shop se žonglérským vybavením, který jsem v&nbsp;roce 2022 předal světovému žonglérovi. Stále aktivní. E-shop běží mimo mainstream a bez placené reklamy, jen díky komunitě.</p>
+        <div class="tz-project-metric">Aktivní dodnes · předáno špičkovému světovému žonglérovi</div>
       </div>
 
     </div>
@@ -598,32 +598,27 @@
 <!-- HODNOTY -->
 <section class="tz-values-dark">
   <div class="tz-container">
-    <div class="tz-features-head tz-reveal" style="text-align:left; max-width:580px;">
-      <div class="tz-label">Jak pracuji</div>
+    <div class="tz-features-head" style="text-align:left; max-width:580px;">
       <h2>To, na&nbsp;čem mi <em>záleží</em></h2>
     </div>
     <div class="tz-values-grid" style="margin-top: 3rem;">
 
-      <div class="tz-value-card tz-reveal">
-        <div class="tz-value-icon">🤝</div>
+      <div class="tz-value-card">
         <h3>Osobní přístup</h3>
-        <p>Rozpočty nejsou čísla. Jsou to&nbsp;reální peníze lidí, kteří makají, aby firma fungovala. K&nbsp;tomu přistupuji s&nbsp;respektem a&nbsp;zodpovědností.</p>
+        <p>Za každým rozpočtem jsou skutečné peníze lidí, kteří makají, aby firma fungovala. Podle toho s nimi zacházím.</p>
       </div>
 
-      <div class="tz-value-card tz-reveal" style="transition-delay:.1s;">
-        <div class="tz-value-icon">💬</div>
+      <div class="tz-value-card">
         <h3>Transparentní komunikace</h3>
         <p>Jasné dohody, žádná překvapení. Vím, v&nbsp;čem jsem dobrý a&nbsp;v&nbsp;čem ne. Říkám to&nbsp;nahlas, protože falešná skromnost nikomu nepomůže.</p>
       </div>
 
-      <div class="tz-value-card tz-reveal" style="transition-delay:.2s;">
-        <div class="tz-value-icon">🧭</div>
+      <div class="tz-value-card">
         <h3>Silný morální kompas</h3>
         <p>Záleží mi na&nbsp;lidech v&nbsp;týmu i&nbsp;na druhé straně obrazovky. Nepracuji na&nbsp;projektech, které poškozují lidi, zvířata nebo přírodu.</p>
       </div>
 
-      <div class="tz-value-card tz-reveal" style="transition-delay:.3s;">
-        <div class="tz-value-icon">🔀</div>
+      <div class="tz-value-card">
         <h3>Přesahový pohled</h3>
         <p>UX, grafika, design, PPC, webdesign, AI automatizace. Vidím věci, které specializovaný marketér nevidí, protože jsem byl na&nbsp;všech těch místech.</p>
       </div>
@@ -635,14 +630,13 @@
 <!-- CO DĚLÁM A CO NE -->
 <section class="tz-section" style="background: #fff;">
   <div class="tz-container">
-    <div class="tz-features-head tz-reveal">
-      <div class="tz-label">Hranice spolupráce</div>
+    <div class="tz-features-head">
       <h2>Co dělám rád a&nbsp;co <em>nedělám</em></h2>
-      <p>Tohle nemám rád obcházet. Raději to říct rovnou.</p>
+      <p>Raději to řeknu rovnou, ať víte, co ode mě čekat.</p>
     </div>
     <div class="tz-honest-grid" style="margin-top: 3rem;">
 
-      <div class="tz-honest-block tz-honest-yes tz-reveal">
+      <div class="tz-honest-block tz-honest-yes">
         <h3>Rád to dělám</h3>
         <ul class="tz-honest-list">
           <li>
@@ -663,12 +657,12 @@
           </li>
           <li>
             <span class="tz-honest-icon">✓</span>
-            <span>Spolupracuji long-term: weekly nebo bi-weekly, přes celý marketingový ekosystém</span>
+            <span>Spolupracuji dlouhodobě, každý týden nebo jednou za dva týdny, napříč celým marketingem</span>
           </li>
         </ul>
       </div>
 
-      <div class="tz-honest-block tz-honest-no tz-reveal" style="transition-delay:.1s;">
+      <div class="tz-honest-block tz-honest-no">
         <h3>Tohle nedělám</h3>
         <ul class="tz-honest-list">
           <li>
@@ -696,28 +690,27 @@
 
 <!-- PHOTO SECTION -->
 <div style="height: 480px; overflow: hidden; position: relative;">
-  <img src="../foto/SK-90.jpg" alt="Tomáš Zahradník" loading="lazy" style="width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:brightness(.88) saturate(.9);">
+  <img src="../foto/SK-90-web.jpg" width="1600" height="2400" alt="Tomáš Zahradník" loading="lazy" style="width:100%; height:100%; object-fit:cover; object-position:center 30%; filter:brightness(.88) saturate(.9);">
   <div style="position:absolute; inset:0; background:linear-gradient(to bottom, rgba(26,21,35,.0) 30%, rgba(26,21,35,.85)); display:flex; align-items:flex-end; padding:3rem 0;">
     <div class="tz-container">
-      <p style="font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic; color:#fff; max-width:680px; line-height:1.5; margin:0;">„Marketing stavím na&nbsp;strategii a&nbsp;datech, ale vím, že za&nbsp;každým číslem jsou lidi."</p>
+      <p style="font-family:'Playfair Display',serif; font-size:1.6rem; font-style:italic; color:#fff; max-width:680px; line-height:1.5; margin:0;">„Marketing stavím na&nbsp;strategii a&nbsp;datech, ale vím, že za každým číslem jsou lidi.“</p>
     </div>
   </div>
 </div>
 
 <!-- CTA -->
 <section class="tz-cta-dark" id="konzultace">
-  <div class="tz-container tz-cta-dark-inner tz-reveal">
+  <div class="tz-container tz-cta-dark-inner">
     <div>
-      <div class="tz-label" style="color:rgba(255,255,255,.5);">Pojďme se potkat</div>
-      <h2 style="color:#fff; margin-bottom:.75rem;">30 minut, zdarma,<br>bez <em>závazku</em></h2>
-      <p style="color:rgba(255,255,255,.65); font-size:1rem; line-height:1.7; max-width:480px;">Popíšete situaci a&nbsp;co vás trápí. Já sdělím, jestli a&nbsp;jak mohu pomoci. Pokud si nesedneme, žádná škoda. Popovídáme si a&nbsp;rozejdeme se s&nbsp;jasnem.</p>
+      <h2 style="color:#fff; margin-bottom:.75rem;">30 minut zdarma<br>a bez <em>závazku</em></h2>
+      <p style="color:rgba(255,255,255,.65); font-size:1rem; line-height:1.7; max-width:480px;">Popíšete situaci a co vás trápí. Řeknu vám, jestli a jak můžu pomoct. Pokud si nesedneme, žádná škoda: oba budeme vědět, na čem jsme.</p>
     </div>
     <div style="text-align:right;">
       <a href="../index.html#konzultace" class="tz-btn tz-btn-cta" style="font-size:1.08rem; padding:1rem 2.2rem; display:inline-flex; align-items:center; gap:.6rem;">
         Rezervovat konzultaci
-        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
+        <svg aria-hidden="true" focusable="false" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg>
       </a>
-      <div style="margin-top:.9rem; font-size:.82rem; color:rgba(255,255,255,.45);">1 750 Kč/hod · nebo projektem</div>
+      <div style="margin-top:.9rem; font-size:.82rem; color:rgba(255,255,255,.62);">1 750 Kč/hod · nebo projektem</div>
     </div>
   </div>
 </section>
@@ -731,7 +724,7 @@
     <div>
       <div class="tz-footer-heading">Stránky</div>
       <ul class="tz-footer-links">
-        <li><a href="./index.html">O mně</a></li>
+        <li><a href="./index.html">O mně</a></li>
         <li><a href="../sluzby/index.html">Služby</a></li>
         <li><a href="../index.html#reference">Reference</a></li>
         <li><a href="../index.html#konzultace">Konzultace zdarma</a></li>

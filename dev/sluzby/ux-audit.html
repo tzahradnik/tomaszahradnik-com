@@ -2,6 +2,7 @@
 <html lang="cs">
 <head>
   <meta charset="UTF-8">
+  <meta name="theme-color" content="#FAFAF8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>UX audit webu, vidím váš e-shop poprvé a říkám to nahlas | Tomáš Zahradník</title>
   <meta name="description" content="Živé nahrávání první návštěvy vašeho webu s hlasovým komentářem. Zjistíte přesně, proč zákazníci odcházejí. Konkrétní, okamžitě akciovatelná doporučení.">
@@ -15,35 +16,35 @@
   </script>
 </head>
 <body>
+<a class="tz-skip" href="#obsah">Přeskočit na obsah</a>
 <nav class="tz-nav" id="tz-nav">
   <div class="tz-nav-inner">
     <a href="../index.html" class="tz-nav-logo">Tomáš <em>Zahradník</em></a>
     <ul class="tz-nav-links">
-      <li><a href="../o-mne/index.html">O mně</a></li>
+      <li><a href="../o-mne/index.html">O mně</a></li>
       <li><a href="./index.html" style="color:var(--primary);">Služby</a></li>
-      <li><a href="../index.html#reference">Reference</a></li>
+      <li class="tz-nav-hide-sm"><a href="../index.html#reference">Reference</a></li>
       <li><a href="../index.html#konzultace" class="tz-btn tz-btn-primary tz-btn-sm">Konzultace zdarma</a></li>
     </ul>
   </div>
 </nav>
 
-<section class="tz-page-hero">
+<section id="obsah" class="tz-page-hero">
   <div class="tz-container tz-page-hero-inner">
     <nav class="tz-breadcrumb" aria-label="Breadcrumb">
       <a href="../index.html">Tomáš Zahradník</a><span class="tz-breadcrumb-sep">›</span>
       <a href="./index.html">Služby</a><span class="tz-breadcrumb-sep">›</span>
       <span class="tz-breadcrumb-current">UX audit</span>
     </nav>
-    <div class="tz-label">UX</div>
-    <h1>Vidím váš web poprvé <br>a říkám to <em>nahlas</em></h1>
-    <p class="tz-hero-sub">Živě nahrávám svou první návštěvu vašeho webu nebo e-shopu. S mikrofonem. Říkám přesně, co vidím, co mi chybí a proč bych jako zákazník odešel.</p>
+    <h1>Vidím váš web poprvé <br>a říkám to <em>nahlas</em></h1>
+    <p class="tz-hero-sub">Živě nahrávám svou první návštěvu vašeho webu nebo e-shopu. S mikrofonem. Říkám přesně, co vidím, co mi chybí a proč bych jako zákazník odešel.</p>
     <div class="tz-hero-checks">
       <div class="tz-hero-check">30–60 minut živé nahrávky s hlasovým komentářem</div>
       <div class="tz-hero-check">Prioritizovaný seznam doporučení, co opravit jako první</div>
-      <div class="tz-hero-check">Reálný pohled nováčka, ne obecné "best practices"</div>
+      <div class="tz-hero-check">Pohled nového zákazníka místo obecných rad</div>
     </div>
     <div class="tz-hero-actions">
-      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">Objednat audit <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary">Objednat audit <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
       <a href="./index.html" class="tz-btn tz-btn-outline">Všechny služby</a>
     </div>
   </div>
@@ -61,24 +62,23 @@
 
 <section class="tz-forwhom tz-section-sm">
   <div class="tz-container">
-    <div class="tz-label">Pro koho</div>
     <h2>Kdy UX audit <em>potřebujete</em></h2>
-    <p class="tz-mb-md">Analytics vám říkají kde zákazníci odcházejí. Ale proč, to nevíte.</p>
+    <p class="tz-mb-md">Analytics vám ukáže, kde zákazníci odcházejí, ale ne proč.</p>
     <div class="tz-forwhom-grid">
-      <div class="tz-forwhom-card tz-reveal">
-        <div class="tz-forwhom-card-icon">📉</div>
+      <div class="tz-forwhom-card">
+        
         <h3>Nízká konverze</h3>
-        <p>Návštěvníci přicházejí, ale nenakupují. Nebo nakupují méně, než by mohli. Důvod není vždy v reklamě.</p>
+        <p>Návštěvníci přicházejí, ale nenakupují. Nebo nakupují méně, než by mohli. Důvod nemusí být v reklamě.</p>
       </div>
-      <div class="tz-forwhom-card tz-reveal">
-        <div class="tz-forwhom-card-icon">🚪</div>
+      <div class="tz-forwhom-card">
+        
         <h3>Vysoký bounce rate</h3>
         <p>Zákazníci odcházejí hned nebo krátce po příchodu. Problém je v prvním dojmu, a ten je těžké vidět zevnitř.</p>
       </div>
-      <div class="tz-forwhom-card tz-reveal">
-        <div class="tz-forwhom-card-icon">🔄</div>
+      <div class="tz-forwhom-card">
+        
         <h3>Redesign nebo nový web</h3>
-        <p>Než investujete do redesignu, zjistěte, co konkrétně nefunguje. Jinak jen přemalujete problémy.</p>
+        <p>Než investujete do redesignu, zjistěte, co konkrétně nefunguje, ať problémy jen nepřemalujete.</p>
       </div>
     </div>
   </div>
@@ -87,23 +87,22 @@
 <section class="tz-problems tz-section-sm">
   <div class="tz-container tz-2col">
     <div>
-      <div class="tz-label">Proč to funguje</div>
-      <h2>Analytics říkají <em>kde</em>.<br>Já říkám proč.</h2>
-      <p class="tz-problems-lead">Google Analytics je skvělý nástroj. Ale čísla nikdy neřeknou, proč zákazník na košíku zaváhal. Nebo proč přestal číst text. Nebo proč nedůvěřoval platební bráně. To odhalí jen skutečná první návštěva, s člověkem u klávesnice.</p>
+      <h2>Analytics ukáže kde, <br>audit vysvětlí <em>proč</em></h2>
+      <p class="tz-problems-lead">Z čísel v Google Analytics nezjistíte, proč zákazník v košíku zaváhal, proč přestal číst text nebo proč nedůvěřoval platební bráně. To ukáže až skutečná první návštěva s člověkem u klávesnice.</p>
     </div>
     <div class="tz-problems-list">
-      <div class="tz-problem tz-reveal">
-        <div class="tz-problem-icon">🕵️</div>
+      <div class="tz-problem">
+        
         <div>
           <h3>Slepota zasvěcených</h3>
-          <p>Vy svůj web znáte dokonale, víte kde co je. Zákazník neví nic. Já přijdu jako zákazník a zaznamenám vše, co mi přijde matoucí nebo chybějící.</p>
+          <p>Vy svůj web znáte dokonale a víte, kde co je. Zákazník neví nic. Já přijdu jako zákazník a zaznamenám vše, co mi přijde matoucí nebo chybějící.</p>
         </div>
       </div>
-      <div class="tz-problem tz-reveal">
-        <div class="tz-problem-icon">🎯</div>
+      <div class="tz-problem">
+        
         <div>
           <h3>Obecné tipy nestačí</h3>
-          <p>„Přidejte CTA" nebo „zlepšete rychlost" jsou rady z internetu. Já se dívám přímo na váš web a říkám konkrétně, co a kde.</p>
+          <p>„Přidejte CTA“ nebo „zlepšete rychlost“ najdete v každém článku. Já se dívám přímo na váš web a říkám konkrétně, co a kde opravit.</p>
         </div>
       </div>
     </div>
@@ -112,28 +111,27 @@
 
 <section class="tz-features">
   <div class="tz-container">
-    <div class="tz-features-head tz-reveal">
-      <div class="tz-label">Co dostanete</div>
+    <div class="tz-features-head">
       <h2>Výstupy UX <em>auditu</em></h2>
     </div>
     <div class="tz-features-grid">
-      <div class="tz-feature tz-reveal">
-        <div class="tz-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16 10,8"/></svg></div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polygon points="10,8 16,12 10,16 10,8"/></svg></div>
         <h3>Video nahrávka s komentářem</h3>
         <p>30–60 minut živé prohlídky vašeho webu nebo e-shopu. Vidíte přesně, jak vypadá první návštěva ze zákazníkova pohledu.</p>
       </div>
-      <div class="tz-feature tz-reveal">
-        <div class="tz-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg></div>
         <h3>Prioritizovaný seznam doporučení</h3>
-        <p>Písemný přehled toho, co opravit jako první, co jako druhé a co je jen "pěkné mít". Žádné obecné tipy, konkrétní akce.</p>
+        <p>Písemný přehled toho, co opravit jako první, co jako druhé a co je jen „pěkné mít“. Ke každé položce konkrétní krok.</p>
       </div>
-      <div class="tz-feature tz-reveal">
-        <div class="tz-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
-        <h3>Q &amp; A hovor po auditu</h3>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 01-2 2H7l-4 4V5a2 2 0 012-2h14a2 2 0 012 2z"/></svg></div>
+        <h3>Q &amp; A hovor po auditu</h3>
         <p>30minutový hovor, kde si projdeme výsledky, odpovím na otázky a pomůžu s prioritizací oprav.</p>
       </div>
-      <div class="tz-feature tz-reveal">
-        <div class="tz-feature-icon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
+      <div class="tz-feature">
+        <div class="tz-feature-icon"><svg aria-hidden="true" focusable="false" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V9z"/><polyline points="13 2 13 9 20 9"/></svg></div>
         <h3>Přehled v PDF / Notion</h3>
         <p>Přehledný dokument s nalezenými problémy, screenshoty a konkrétním popisem. Pošlete vývojáři nebo agentuře.</p>
       </div>
@@ -143,28 +141,26 @@
 
 <section class="tz-process">
   <div class="tz-container" style="max-width:720px;">
-    <div class="tz-label">Jak to probíhá</div>
     <h2>Od objednávky<br>po výsledky za <em>48 hodin</em></h2>
-    <p class="tz-process-sub">Rychlá služba s rychlými výsledky.</p>
+    <p class="tz-process-sub">Výsledky máte do tří pracovních dnů.</p>
     <div class="tz-process-steps">
-      <div class="tz-step tz-reveal"><div class="tz-step-num">1.</div><div><div class="tz-step-label">30 min · zdarma</div><h3>Úvodní hovor</h3><p>Řeknete mi kontext, kdo jsou zákazníci, co se daří, co ne. Pošlete mi URL webu nebo e-shopu.</p></div></div>
-      <div class="tz-step tz-reveal"><div class="tz-step-num">2.</div><div><div class="tz-step-label">Do 48 hodin</div><h3>Živá prohlídka a nahrávání</h3><p>Procházím web jako nový zákazník. Komentáři pokrývám vše, první dojem, navigaci, produktové stránky, košík, checkout.</p></div></div>
-      <div class="tz-step tz-reveal"><div class="tz-step-num">3.</div><div><div class="tz-step-label">Do 72 hodin</div><h3>Přehled doporučení</h3><p>Pošlu vám video + prioritizovaný seznam nálezů v dokumentu. Každá položka má popis problému a navrhované řešení.</p></div></div>
-      <div class="tz-step tz-reveal"><div class="tz-step-num">4.</div><div><div class="tz-step-label">Volitelné</div><h3>Q &amp; A hovor</h3><p>Projdeme výsledky společně. Odpovím na otázky, pomůžu určit pořadí oprav.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">1.</div><div><div class="tz-step-label">30 min · zdarma</div><h3>Úvodní hovor</h3><p>Řeknete mi kontext, kdo jsou zákazníci, co se daří, co ne. Pošlete mi URL webu nebo e-shopu.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">2.</div><div><div class="tz-step-label">Do 48 hodin</div><h3>Živá prohlídka a nahrávání</h3><p>Procházím web jako nový zákazník. Komentuji všechno: první dojem, navigaci, produktové stránky, košík a pokladnu.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">3.</div><div><div class="tz-step-label">Do 72 hodin</div><h3>Přehled doporučení</h3><p>Pošlu vám video a seřazený seznam nálezů v dokumentu. Každá položka má popis problému a navrhované řešení.</p></div></div>
+      <div class="tz-step"><div class="tz-step-num">4.</div><div><div class="tz-step-label">Volitelné</div><h3>Q &amp; A hovor</h3><p>Projdeme výsledky společně. Odpovím na otázky, pomůžu určit pořadí oprav.</p></div></div>
     </div>
   </div>
 </section>
 
 <section class="tz-faq">
   <div class="tz-container" style="max-width:760px;">
-    <div class="tz-label">Časté otázky</div>
     <h2>Co vás <em>zajímá</em></h2>
     <p class="tz-faq-sub">Něco chybí? <a href="../index.html#konzultace">Napište mi.</a></p>
     <div class="tz-faq-list">
-      <details class="tz-faq-item tz-reveal"><summary>Co je UX audit na první dobrou a jak vznikl?</summary><div class="tz-faq-answer"><p>Je to moje varianta heuristické evaluace webu. Místo formálních checklistů přicházím jako první návštěvník, bez přípravy a bez znalosti webu, a říkám nahlas, co zažívám. Výhoda: je to rychlé, konkrétní a dostanete pohled skutečného člověka, ne AI nebo šablony.</p></div></details>
-      <details class="tz-faq-item tz-reveal"><summary>Proč je to jiné než Google Analytics nebo Hotjar?</summary><div class="tz-faq-answer"><p>Analytics a heatmapy říkají kde zákazníci odcházejí nebo klikají. Já říkám proč. Reálná prohlídka s komentářem odhalí věci, které data nikdy nepokryjí, matoucí navigaci, chybějící důvěru, špatně napsané texty, problematický checkout.</p></div></details>
-      <details class="tz-faq-item tz-reveal"><summary>Pro jaké weby to dělám?</summary><div class="tz-faq-answer"><p>Primárně e-shopy a B2C weby. Ale dělám to i pro SaaS landing pages, portfolia a firemní weby. Pokud chcete vědět, jak web působí na nového návštěvníka, audit dává smysl.</p></div></details>
-      <details class="tz-faq-item tz-reveal"><summary>Co audit nenahrazuje?</summary><div class="tz-faq-answer"><p>Neprovádím technický audit rychlosti ani SEO. Nesoustředím se na A/B testování. Pokud chcete hlubší pochopení zákazníků a jejich motivací, doporučuji navázat <a href="ux-vyzkum.html">UX výzkumem</a>.</p></div></details>
+      <details class="tz-faq-item"><summary>Co je UX audit na první dobrou a jak vznikl?</summary><div class="tz-faq-answer"><p>Je to moje varianta heuristické evaluace webu. Místo formálních checklistů přicházím jako první návštěvník, bez přípravy a bez znalosti webu, a říkám nahlas, co zažívám. Je to rychlé, konkrétní a dostanete pohled skutečného člověka.</p></div></details>
+      <details class="tz-faq-item"><summary>Proč je to jiné než Google Analytics nebo Hotjar?</summary><div class="tz-faq-answer"><p>Analytics a heatmapy ukážou, kde zákazníci odcházejí nebo klikají. Audit vysvětlí proč. Prohlídka s komentářem odhalí věci, které data nezachytí: matoucí navigaci, chybějící důvěru, špatně napsané texty, problematický checkout.</p></div></details>
+      <details class="tz-faq-item"><summary>Pro jaké weby to dělám?</summary><div class="tz-faq-answer"><p>Hlavně e-shopy a B2C weby, ale také landing pages SaaS produktů, portfolia a firemní weby. Pokud chcete vědět, jak web působí na nového návštěvníka, audit dává smysl.</p></div></details>
+      <details class="tz-faq-item"><summary>Co audit nenahrazuje?</summary><div class="tz-faq-answer"><p>Neprovádím technický audit rychlosti ani SEO. Nesoustředím se na A/B testování. Pokud chcete hlubší pochopení zákazníků a jejich motivací, doporučuji navázat <a href="ux-vyzkum.html">UX výzkumem</a>.</p></div></details>
     </div>
   </div>
 </section>
@@ -172,61 +168,59 @@
 <!-- KNOW-HOW -->
 <section class="tz-knowhow">
   <div class="tz-container">
-    <div class="tz-knowhow-head tz-reveal">
-      <div class="tz-label">Praktické know-how</div>
+    <div class="tz-knowhow-head">
       <h2>5 věcí ke kontrole <em>hned teď</em></h2>
-      <p>Bez nástroje, bez agentury. Funguje na každém e-shopu.</p>
+      <p>Bez nástrojů a bez agentury. Funguje na každém e-shopu.</p>
     </div>
     <div class="tz-knowhow-grid">
-      <div class="tz-knowhow-tip tz-reveal">
+      <div class="tz-knowhow-tip">
         <div class="tz-knowhow-num">1</div>
         <div>
-          <h3>Poproš kamoše, aby nakoupil</h3>
-          <p>Nechej ho projít celý nákup sám. Jen sleduj, nesměruj. 10 minut takhle ti dá víc poznatků než měsíc Analytics dat.</p>
+          <h3>Požádejte známého, ať u vás nakoupí</h3>
+          <p>Nechte ho projít celý nákup samotného. Jen se dívejte a neraďte. Za 10 minut zjistíte víc než z měsíce dat v Analytics.</p>
         </div>
       </div>
-      <div class="tz-knowhow-tip tz-reveal">
+      <div class="tz-knowhow-tip">
         <div class="tz-knowhow-num">2</div>
         <div>
-          <h3>Projdi checkout na mobilu celý sám</h3>
-          <p>Jako zákazník, ne jako majitel. Kde zaváháš? Kde čteš dvakrát? Kde hledáš tlačítko? Každé takové místo ztrácí objednávky.</p>
+          <h3>Projděte celou pokladnu na mobilu</h3>
+          <p>Dívejte se očima zákazníka. Všímejte si, kde zaváháte, co čtete dvakrát a kde hledáte tlačítko. Na každém takovém místě přicházíte o objednávky.</p>
         </div>
       </div>
-      <div class="tz-knowhow-tip tz-reveal" style="transition-delay:.16s;">
+      <div class="tz-knowhow-tip">
         <div class="tz-knowhow-num">3</div>
         <div>
-          <h3>Přečti nahlas svůj H1</h3>
-          <p>Hlavní nadpis na homepage. Má zákazník za 5 vteřin jasno, co prodáváš a pro koho? Pokud ne, přichází o tebe každý nový návštěvník.</p>
+          <h3>Přečtěte nahlas hlavní nadpis</h3>
+          <p>Pozná zákazník z nadpisu na homepage do 5 vteřin, co prodáváte a komu? Pokud ne, ztrácíte nové návštěvníky.</p>
         </div>
       </div>
-      <div class="tz-knowhow-tip tz-reveal" style="transition-delay:.24s;">
+      <div class="tz-knowhow-tip">
         <div class="tz-knowhow-num">4</div>
         <div>
-          <h3>Spočtej kliknutí od homepage k objednávce</h3>
-          <p>Každé zbytečné kliknutí odchází procentem zákazníků. Průměr dobrého e-shopu jsou 3 až 4 kroky. Kolik máš ty?</p>
+          <h3>Spočítejte kliknutí od homepage k objednávce</h3>
+          <p>S každým zbytečným kliknutím část zákazníků odpadne. Dobrý e-shop zvládne nákup na 3 až 4 kroky. Kolik jich máte vy?</p>
         </div>
       </div>
-      <div class="tz-knowhow-tip tz-reveal" style="transition-delay:.32s;">
+      <div class="tz-knowhow-tip">
         <div class="tz-knowhow-num">5</div>
         <div>
-          <h3>Exit pages v GA4 na mobilu</h3>
-          <p>Podívej se kde na mobilu zákazníci opouštějí. Pak si otevři ty stránky na telefonu. Uvidíš co oni vidí.</p>
+          <h3>Exit pages v GA4 na mobilu</h3>
+          <p>Podívejte se, na kterých stránkách zákazníci na mobilu odcházejí. Pak si je otevřete na telefonu a uvidíte, co oni.</p>
         </div>
       </div>
     </div>
-    <div class="tz-knowhow-nocap tz-reveal">
+    <div class="tz-knowhow-nocap">
       <div class="tz-knowhow-nocap-text">
-        <strong>Nemáš na to kapacitu?</strong>
-        <p>UX audit na první dobrou jde hloubeji: celá nahrávka s komentářem, prioritizovaná doporučení, konkrétní návrhy. Zavolejme a domluvme rozsah.</p>
+        <strong>Nemáte na to kapacitu?</strong>
+        <p>UX audit na první dobrou jde hlouběji: celá nahrávka s komentářem, seřazená doporučení a konkrétní návrhy. Zavolejte mi a domluvíme rozsah.</p>
       </div>
-      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary" style="flex-shrink:0;">30 min konzultace zdarma <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
+      <a href="../index.html#konzultace" class="tz-btn tz-btn-primary" style="flex-shrink:0;">30 min konzultace zdarma <svg aria-hidden="true" focusable="false" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M12 5l7 7-7 7"/></svg></a>
     </div>
   </div>
 </section>
 
 <section class="tz-cta-section">
-  <div class="tz-container"><div class="tz-cta-box tz-reveal">
-    <div class="tz-label" style="justify-content:center;">Objednat audit</div>
+  <div class="tz-container"><div class="tz-cta-box">
     <h2>Vidím váš web<br>očima <em>zákazníka</em></h2>
     <p>Napište mi přes formulář nebo zarezervujte konzultaci. Domluvíme rozsah, já nasednu na váš web a do 72 hodin máte výsledky.</p>
     <div class="tz-cta-perks">
@@ -243,13 +237,12 @@
 
 <section class="tz-related">
   <div class="tz-container">
-    <div class="tz-label">Navazující služby</div>
     <h2>Co dělat <em>po auditu</em></h2>
-    <p class="tz-related-sub">Audit odhalí problémy, tyhle služby je pomáhají řešit.</p>
+    <p class="tz-related-sub">Audit odhalí problémy, tyto služby pomohou s jejich řešením.</p>
     <div class="tz-related-grid">
-      <a href="ux-vyzkum.html" class="tz-related-card tz-reveal"><div class="tz-related-card-label">UX výzkum</div><h3>UX výzkum</h3><p>Hloubkové rozhovory odhalí motivace a bariéry zákazníků. Audit ukáže co, výzkum vysvětlí proč.</p><div class="tz-related-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
-      <a href="komunikacni-strategie.html" class="tz-related-card tz-reveal"><div class="tz-related-card-label">Strategie</div><h3>Komunikační strategie</h3><p>Pokud audit odhalí problém s texty a sdělením, strategie ho řeší od základů.</p><div class="tz-related-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
-      <a href="interim-cmo.html" class="tz-related-card tz-reveal"><div class="tz-related-card-label">Interim CMO</div><h3>Řízení marketingu</h3><p>Chcete, aby někdo implementoval doporučení a hlídal výsledky průběžně?</p><div class="tz-related-card-arrow"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+      <a href="ux-vyzkum.html" class="tz-related-card"><div class="tz-related-card-label">UX výzkum</div><h3>UX výzkum</h3><p>Hloubkové rozhovory odhalí motivace a bariéry zákazníků. Výzkum vysvětlí, proč zákazníci jednají tak, jak audit ukázal.</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+      <a href="komunikacni-strategie.html" class="tz-related-card"><div class="tz-related-card-label">Strategie</div><h3>Komunikační strategie</h3><p>Pokud audit odhalí problém s texty a sdělením, strategie ho řeší od základů.</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
+      <a href="interim-cmo.html" class="tz-related-card"><div class="tz-related-card-label">Interim CMO</div><h3>Řízení marketingu</h3><p>Chcete, aby někdo implementoval doporučení a hlídal výsledky průběžně?</p><div class="tz-related-card-arrow"><svg aria-hidden="true" focusable="false" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M5 12h14M12 5l7 7-7 7"/></svg></div></a>
     </div>
   </div>
 </section>
