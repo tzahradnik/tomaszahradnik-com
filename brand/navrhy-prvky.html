@@ -1,0 +1,269 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Návrhy prvků TZ</title>
+<meta name="description" content="Návrhy rozlišovacích prvků, detailů, animací a CTA barvy pro vizuální identitu Tomáše Zahradníka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Restart Ginger"; src: url("fonts/RestartGinger-SuperVariable_Trial.woff2") format("woff2"); font-weight: 100 900; font-style: oblique 0deg 10deg; font-display: swap; }
+:root {
+  --p50:#F7F5F9; --p100:#EDE9F2; --p200:#D8CFE2; --p300:#BCACCD; --p400:#9D86B7; --p500:#745399; --p600:#5D427A; --p700:#493460; --p800:#352645; --p950:#140E1A;
+  --paper:#FAFAF8; --paper-alt:#F3F0F6; --line:#E4DEEA; --text-2:#554D61; --ink:#1A1520;
+  --ff: "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
+  --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+* { box-sizing: border-box; }
+p, li, dd, td { text-wrap: pretty; }
+h1, h2, h3, .g { text-wrap: balance; }
+
+body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 24px; }
+@media (max-width: 600px) { .wrap { padding: 0 16px; } }
+.g, h1, h2, h3 { font-family: "Restart Ginger", "Geist", sans-serif; font-feature-settings: var(--ff); letter-spacing: -0.03em; line-height: 1.05; margin: 0; }
+h1 { font-weight: 500; font-size: clamp(44px, 8vw, 96px); margin: 16px 0 20px; }
+h2 { font-weight: 500; font-size: clamp(32px, 5vw, 52px); margin-bottom: 12px; }
+h3 { font-weight: 600; font-size: 26px; margin: 0 0 8px; }
+.eyebrow { font: 500 13px/1 "Geist"; letter-spacing: .08em; text-transform: uppercase; color: var(--text-2); }
+.lead { font-size: 20px; color: var(--text-2); max-width: 680px; }
+header { padding: 64px 0 40px; border-bottom: 1px solid var(--line); }
+section { padding: 72px 0; border-bottom: 1px solid var(--line); }
+.num { font: 500 14px "Geist"; color: var(--p500); display: block; margin-bottom: 8px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 32px; }
+@media (max-width: 800px) { .grid2 { grid-template-columns: 1fr; } }
+.opt { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; display: flex; flex-direction: column; }
+.stage { min-height: 280px; display: grid; place-items: center; padding: 32px; position: relative; overflow: hidden; }
+.opt .txt { padding: 24px; border-top: 1px solid var(--line); }
+.opt .txt p { color: var(--text-2); font-size: 15px; margin: 0 0 8px; }
+.opt .txt ul { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 15px; }
+.badge { display: inline-block; font: 600 12px "Geist"; padding: 3px 10px; border-radius: 99px; background: var(--p100); color: var(--p700); margin-bottom: 10px; }
+.badge.rec { background: var(--p500); color: #fff; }
+.note { background: var(--paper-alt); border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px; color: var(--text-2); font-size: 15px; }
+button.replay { font: 500 13px "Geist"; border: 1px solid var(--line); background: #fff; border-radius: 99px; padding: 6px 12px; cursor: pointer; position: absolute; right: 12px; top: 12px; color: var(--ink); }
+
+/* 1 Kruh */
+.kruh { width: 200px; height: 200px; }
+.kruh circle { transform-box: fill-box; transform-origin: center; }
+.play .kruh .d { animation: pop .5s cubic-bezier(.3,1.6,.5,1) both; animation-delay: calc(var(--i) * 70ms); }
+@keyframes pop { from { opacity: 0; transform: scale(0); } }
+
+/* 2 Tečka */
+.tecka { font-weight: 500; font-size: clamp(36px, 5vw, 52px); }
+.tecka .dot { color: var(--p500); display: inline-block; }
+.play .tecka .dot { animation: drop .7s cubic-bezier(.3,1.5,.5,1) .3s both; }
+@keyframes drop { from { opacity: 0; transform: translateY(-40px); } }
+
+/* 3 Zlom */
+.zlom { --c: 28px; clip-path: polygon(0 0, calc(100% - var(--c)) 0, 100% var(--c), 100% 100%, 0 100%); }
+.zlom-card { width: 240px; height: 170px; background: var(--p500); color: #fff; padding: 20px; display: flex; flex-direction: column; justify-content: flex-end; font-weight: 600; font-size: 24px; }
+.zlom-photo { width: 150px; height: 190px; background: url("../foto/SK-101.jpg") center/cover, var(--p200); }
+.zlom-btn { --c: 10px; background: var(--p500); color: #fff; font: 500 15px "Geist"; padding: 12px 22px; border: 0; }
+
+/* 4 Záhon */
+.zahon { width: 260px; height: 160px; }
+.play .zahon .d { animation: grow .5s cubic-bezier(.3,1.5,.5,1) both; animation-delay: calc(var(--i) * 40ms); }
+@keyframes grow { from { transform: scale(0); } }
+.zahon circle { transform-box: fill-box; transform-origin: center bottom; }
+
+/* Detaily */
+.edo { background: var(--grain), radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, var(--p500) 40%, var(--p700) 100%); background-blend-mode: soft-light, normal; color: #fff; }
+.edo-light { background: var(--grain), radial-gradient(100% 80% at 85% 0%, var(--p100) 0%, var(--paper) 60%); background-blend-mode: soft-light, normal; }
+.marker { position: relative; z-index: 0; white-space: nowrap; }
+.marker::after { content: ""; position: absolute; left: -2%; right: -2%; bottom: .06em; height: .28em; background: var(--p200); z-index: -1; border-radius: 2px; transform-origin: left; transform: scaleX(1) rotate(-1deg); }
+.play .marker::after { animation: swipe .6s cubic-bezier(.6,0,.2,1) .2s both; }
+@keyframes swipe { from { transform: scaleX(0) rotate(-1deg); } }
+.one { width: 100%; display: grid; gap: 10px; }
+.one div { height: 18px; border-radius: 4px; background: var(--line); }
+.one div.on { background: var(--p500); width: 40%; }
+.split .line { display: block; }
+.play .split .line { animation: rise .6s cubic-bezier(.2,.8,.2,1) both; animation-delay: calc(var(--i) * 140ms); }
+@keyframes rise { from { opacity: 0; transform: translateY(14px); } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; } }
+
+/* CTA */
+.cta-grid { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; margin-top: 32px; }
+@media (max-width: 800px) { .cta-grid { grid-template-columns: 1fr; } }
+.cta { border: 1px solid var(--line); border-radius: 20px; overflow: hidden; background: #fff; }
+.cta .row { display: grid; grid-template-columns: 1fr 1fr; }
+.cta .row > div { padding: 28px 20px; display: grid; place-items: center; gap: 8px; }
+.cta .b { font: 600 16px "Geist"; padding: 14px 24px; border-radius: 10px; border: 0; cursor: pointer; }
+.cta .sw { height: 64px; display: flex; align-items: flex-end; padding: 10px 16px; font: 500 13px "Geist"; }
+.cta .txt { padding: 20px 24px; border-top: 1px solid var(--line); }
+.cta .txt p { color: var(--text-2); font-size: 15px; margin: 0 0 6px; }
+.cta small { font-size: 12px; color: var(--text-2); }
+.cta .dark small { color: #E9E3F0; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px; }
+td { padding: 4px 0; border-bottom: 1px solid var(--line); color: var(--text-2); }
+td:last-child { text-align: right; font-variant-numeric: tabular-nums; color: var(--ink); }
+
+/* Spojení */
+.combo { border-radius: 24px; overflow: hidden; display: grid; grid-template-columns: 1.2fr 1fr; margin-top: 32px; border: 1px solid var(--line); }
+@media (max-width: 800px) { .combo { grid-template-columns: 1fr; } }
+.combo .l { padding: clamp(24px, 5vw, 56px); background: var(--paper); }
+.combo .r { min-height: 360px; display: grid; place-items: center; position: relative; }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <span class="eyebrow">Brand manuál · návrhy k výběru · 2. 12. 2026</span>
+    <h1>Prvky, detaily<br>a CTA barva.</h1>
+    <p class="lead">Návrhy podle tvého zadání. U každého je důvod, proč dává smysl právě pro tebe. Vyber, co se ti líbí, a já to zapracuji do manuálu. Klikni na stránku a animace se přehrají znovu.</p>
+  </div>
+</header>
+
+<main>
+<section>
+  <div class="wrap">
+    <span class="num">A</span>
+    <h2>Rozlišovací symbol: kruh jinak</h2>
+    <p class="lead">Pravidelný kruh stejných teček vypadá jako načítání. Tyhle varianty si ponechávají myšlenku kruhu lidí, ale jsou statické, nepravidelné nebo průhledné, takže je s načítacím kolečkem nikdo nesplete.</p>
+    <div class="grid2">
+      <div class="opt"><div class="stage" style="background:var(--paper)"><svg viewBox="0 0 200 200" width="210" height="210" aria-label="Průniky"><g id="v-pruniky"></g></svg></div>
+        <div class="txt"><span class="badge rec">Doporučuji</span><h3>1 · Průniky</h3>
+          <p>Pět průhledných fialových kruhů, které se v kruhu překrývají. Kde se dva lidé potkají, barva zesílí, uprostřed je nejtmavší. Průhlednost = transparentní komunikace, průnik = spolupráce. Připomíná i květ (Zahradník), ale nikoli načítání.</p>
+          <ul><li>Funguje v jedné barvě, i když jen fialová (překryvy dělá průhlednost).</li><li>Avatar, favicon, razítko PDF, velký ořezaný motiv na slidech.</li></ul></div></div>
+
+      <div class="opt"><div class="stage" style="background:var(--paper)"><svg viewBox="0 0 200 200" width="210" height="210" aria-label="Kruh kolem středu"><g id="v-stred"></g></svg></div>
+        <div class="txt"><span class="badge">Varianta</span><h3>2 · Kruh kolem středu</h3>
+          <p>Lidé (šedé tečky různé velikosti) sedí v kruhu, uprostřed je fialová tečka: to, na čem záleží. Při kruhové komunikaci je uprostřed téma, ne vedoucí. Různé velikosti a nepravidelné rozestupy dělají z teček lidi, ne indikátor.</p>
+          <ul><li>Silný příběh, dobře se vysvětluje.</li><li>V malé velikosti (favicon) se tečky slévají.</li></ul></div></div>
+
+      <div class="opt"><div class="stage" style="background:var(--paper)"><svg viewBox="0 0 200 200" width="210" height="210" aria-label="Lidé v kruhu"><g id="v-lide"></g></svg></div>
+        <div class="txt"><span class="badge">Varianta</span><h3>3 · Lidé v kruhu</h3>
+          <p>Původní kruh, ale každá tečka má jinou velikost a mírně jiné místo, jako skutečné hlavy kolem stolu. Jedna je fialová. Nejbližší tomu, co se ti líbilo, jen bez mechanické pravidelnosti.</p>
+          <ul><li>Nikdy se neotáčí ani neanimuje dokola.</li><li>Riziko: pořád nejblíž načítání ze všech tří.</li></ul></div></div>
+
+      <div class="opt"><div class="stage edo"><svg viewBox="0 0 200 200" width="210" height="210" aria-label="Průniky na edo gradientu"><g id="v-pruniky2"></g></svg></div>
+        <div class="txt"><span class="badge">Ukázka</span><h3>Průniky na edo gradientu</h3>
+          <p>Bílá průhledná verze na fialové ploše. Překryvy se zesvětlují, stejný princip v inverzi.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="num">B</span>
+    <h2>Detaily, animace, gradient, principy</h2>
+    <div class="grid2">
+      <div class="opt">
+        <div class="stage edo"><div class="g" style="font-weight:600;font-size:40px;text-align:left;width:100%">Za každým číslem<br>jsou lidi.</div></div>
+        <div class="txt"><span class="badge rec">Doporučuji</span><h3>1 · Edo gradient se zrnem papíru</h3>
+          <p>Jemný radiální přechod v rámci edo murasaki (400 → 500 → 700) s texturou zrna jako japonský papír washi. Nikdy duhový přechod, vždy jen tóny jedné barvy.</p>
+          <ul><li>Celoplošné slidy, IG karusely, hero, obálky PDF.</li><li>Světlá varianta: papír s jemnou fialovou září v rohu.</li></ul></div>
+      </div>
+      <div class="opt">
+        <div class="stage edo-light"><div class="g" style="font-weight:500;font-size:40px;width:100%">Marketing<br>bez <span class="marker">chaosu</span>.</div></div>
+        <div class="txt"><span class="badge rec">Doporučuji</span><h3>2 · Zvýrazňovač</h3>
+          <p>Klíčové slovo podtržené světle fialovým pruhem, lehce nakloněným, jako zvýrazňovačem na papíře. Lidský, ruční detail k jinak přesné typografii. Při načtení se pruh „natáhne“.</p>
+          <ul><li>Jedno slovo na nadpis, nikdy víc.</li><li>Na fialovém pozadí místo pruhu bílé slovo.</li></ul></div>
+      </div>
+      <div class="opt">
+        <div class="stage" style="background:var(--paper)"><div class="g split" style="font-weight:500;font-size:40px;width:100%"><span class="line" style="--i:0">Řídím marketing.</span><span class="line" style="--i:1">S lidmi.</span><span class="line" style="--i:2;color:var(--p500)">Ne jen s čísly.</span></div><button class="replay" type="button" data-replay>Přehrát</button></div>
+        <div class="txt"><span class="badge">Animace</span><h3>3 · Věta po větě</h3>
+          <p>Nadpisy se objevují po větách, každá zvlášť zespodu. Navazuje na pravidlo „věta na nový řádek“ a čte se to jako mluvená řeč, ne jako blok textu. Krátké (0,6 s), bez poskakování.</p>
+          <ul><li>Web (hero, sekce při scrollu), Reels, prezentace.</li><li>Kruh se při načtení skládá tečka po tečce (vidíš nahoře).</li></ul></div>
+      </div>
+      <div class="opt">
+        <div class="stage" style="background:var(--paper)"><div style="width:100%;max-width:320px"><div class="one"><div style="width:90%"></div><div style="width:70%"></div><div class="on"></div><div style="width:80%"></div><div style="width:55%"></div></div></div></div>
+        <div class="txt"><span class="badge rec">Princip</span><h3>4 · Jedna fialová věc</h3>
+          <p>Na každé ploše (obrazovka, slide, stránka PDF) je fialově jen jedna věc: slovo, tlačítko, nebo tečka v kruhu. Odpovídá tomu, co děláš pro klienty: prioritizuješ a ukazuješ, na co se soustředit.</p>
+          <ul><li>Výjimka: plně fialové slidy, tam je fialová plocha a bílý text.</li><li>Díky tomu je fialová vzácná, a proto rozpoznatelná.</li></ul></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="num">C</span>
+    <h2>CTA barva</h2>
+    <p class="lead">Barva jen pro hlavní akci (napsat, objednat, stáhnout). Všechny návrhy jsou tradiční japonské barvy, aby měly stejný původ jako edo murasaki. Text na tlačítku vždy inkoustový #1A1520, ne bílý.</p>
+    <div class="cta-grid" id="cta"></div>
+    <p class="note" style="margin-top:24px"><strong>Vybráno: Jamabuki #F8B500.</strong> Původně jsem doporučoval Šu (朱) #EB6101. Teplá oranžová je doplňkem k modravé fialové, takže tlačítko na webu vyskočí, i když je kolem hodně fialové. Jako jediná splní kontrast s pozadím (3,2 : 1) i s textem (5,3 : 1). Jamabuki je hezčí na fialových slidech, ale na světlém webu splývá s pozadím.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <span class="num">D</span>
+    <h2>Jak to vypadá dohromady</h2>
+    <p class="lead">Průniky + zvýrazňovač + edo gradient + CTA Jamabuki. Fialově jen jedna věc (zvýraznění), symbol žije na vlastní ploše.</p>
+    <div class="combo">
+      <div class="l">
+        <span class="eyebrow">Externí CMO · konzultant · stratég</span>
+        <div class="g" style="font-weight:500;font-size:clamp(36px,5vw,60px);margin:16px 0 20px">Řídím marketing.<br>S <span class="marker">lidmi</span>, ne jen s čísly.</div>
+        <p style="color:var(--text-2);max-width:44ch">Pro e-shopy a B2C firmy, které chtějí jasno v tom, co dělat, co nechat a kolik to stojí.</p>
+        <button type="button" style="margin-top:20px;font:600 16px Geist;padding:14px 24px;border-radius:10px;border:0;background:#F8B500;color:#1A1520;cursor:pointer">Napsat mi</button>
+      </div>
+      <div class="r edo"><svg viewBox="0 0 200 200" width="240" height="240" aria-hidden="true"><g id="v-pruniky3"></g></svg></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="wrap" style="padding:40px 24px 80px;color:var(--text-2);font-size:14px">Návrhy k brand manuálu · Restart Ginger je trial, jen interní náhled.</footer>
+
+<script>
+(function () {
+  function kruh(id, light) {
+    var g = document.getElementById(id), n = 9, out = '';
+    for (var i = 0; i < n; i++) {
+      var a = -Math.PI / 2 + i * 2 * Math.PI / n, x = 100 + 72 * Math.cos(a), y = 100 + 72 * Math.sin(a);
+      var on = i === 0;
+      var fill = light ? (on ? '#FFFFFF' : 'rgba(255,255,255,.35)') : (on ? '#745399' : '#D8CFE2');
+      out += '<circle class="d" style="--i:' + i + '" cx="' + x.toFixed(1) + '" cy="' + y.toFixed(1) + '" r="' + (on ? 15 : 12) + '" fill="' + fill + '"/>';
+    }
+    g.innerHTML = out;
+  }
+  function pruniky(id, light) {
+    var g = document.getElementById(id); if (!g) return; var o = '';
+    for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5;
+      o += '<circle cx="' + (100 + 34 * Math.cos(a)).toFixed(1) + '" cy="' + (100 + 34 * Math.sin(a)).toFixed(1) + '" r="46" fill="' + (light ? '#FFFFFF' : '#745399') + '" fill-opacity="' + (light ? .22 : .28) + '"/>'; }
+    g.innerHTML = o; }
+  pruniky('v-pruniky'); pruniky('v-pruniky2', true); pruniky('v-pruniky3', true);
+  var stred = [[100,22,13],[160,48,9],[176,108,15],[140,164,11],[78,176,14],[30,138,10],[26,72,12],[64,30,8]];
+  document.getElementById('v-stred').innerHTML = stred.map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="#D8CFE2"/>'; }).join('') + '<circle cx="100" cy="100" r="18" fill="#745399"/>';
+  var lide = [[100,26,14,1],[156,50,10],[178,104,13],[150,160,9],[96,178,15],[42,156,11],[22,98,12],[48,44,9]];
+  document.getElementById('v-lide').innerHTML = lide.map(function (d) { return '<circle cx="' + d[0] + '" cy="' + d[1] + '" r="' + d[2] + '" fill="' + (d[3] ? '#745399' : '#D8CFE2') + '"/>'; }).join('');
+
+  var z = document.getElementById('zahon-g') || document.createElement('g'), zo = '', k = 0;
+  for (var r = 0; r < 4; r++) for (var c = 0; c < 8; c++) {
+    var rad = 3 + c * 1.6, on = (r === 1 && c === 6);
+    zo += '<circle class="d" style="--i:' + (k++) + '" cx="' + (18 + c * 32) + '" cy="' + (26 + r * 36) + '" r="' + rad.toFixed(1) + '" fill="' + (on ? '#745399' : '#D8CFE2') + '"/>';
+  }
+  z.innerHTML = zo;
+
+  var ctas = [
+    { n: 'Šu 朱 · rumělka', hex: '#EB6101', why: 'Barva japonských bran torii. Teplá doplňková barva k fialové, energická, ale ne agresivní jako čistá červená.', ink: '5,3', paper: '3,2', purple: '1,8' },
+    { n: 'Jamabuki 山吹 · zlatožlutá', hex: '#F8B500', rec: true, why: 'Přesný doplněk k fialové na barevném kole, nejveselejší. Vynikne na fialových slidech, na světlém webu ale potřebuje inkoustový rámeček.', ink: '9,9', paper: '1,7', purple: '3,4' },
+    { n: 'Kaki 柿 · tomel', hex: '#ED6D3D', why: 'Měkčí a teplejší než šu, víc „lidská“. Méně výrazná, k fialové se hodí jemněji.', ink: '5,9', paper: '2,9', purple: '2,0' },
+    { n: 'Tokiwa 常磐 · stálezelená', hex: '#007B43', why: 'Klidná „jdi dál“ barva, důvěryhodná, šetrná k přírodě (sedí k tvým hodnotám). Proti: s fialovou má malý kontrast jasu, působí vážněji. Text bílý.', ink: '3,3', paper: '5,1', purple: '1,1', white: true }
+  ];
+  document.getElementById('cta').innerHTML = ctas.map(function (c) {
+    var fg = c.white ? '#FFFFFF' : '#1A1520';
+    return '<div class="cta"><div class="sw" style="background:' + c.hex + ';color:' + fg + '">' + c.hex + '</div>' +
+      '<div class="row"><div style="background:#FAFAF8"><button class="b" type="button" style="background:' + c.hex + ';color:' + fg + '">Napsat mi</button><small>na papíru</small></div>' +
+      '<div class="dark" style="background:#745399"><button class="b" type="button" style="background:' + c.hex + ';color:' + fg + '">Napsat mi</button><small>na fialové</small></div></div>' +
+      '<div class="txt">' + (c.rec ? '<span class="badge rec">Vybráno</span>' : '') + '<h3>' + c.n + '</h3><p>' + c.why + '</p>' +
+      '<table><tr><td>Text na tlačítku (' + (c.white ? 'bílý' : 'inkoust') + ')</td><td>' + (c.white ? '5,4' : c.ink) + ' : 1</td></tr><tr><td>Tlačítko vs. papír #FAFAF8</td><td>' + c.paper + ' : 1</td></tr><tr><td>Tlačítko vs. fialová #745399</td><td>' + c.purple + ' : 1</td></tr></table></div></div>';
+  }).join('');
+
+  function play() { document.body.classList.remove('play'); void document.body.offsetWidth; document.body.classList.add('play'); }
+  play();
+  document.addEventListener('click', function (e) { if (e.target.closest('[data-replay]') || !e.target.closest('button')) play(); });
+})();
+</script>
+<script>
+/* Nedopalky: jednopísmenná slova (a, i, k, o, s, u, v, z) a čísla s jednotkou se nesmí rozdělit na konci řádku */
+(function () {
+  var re1 = /(^|[\s\u00A0(„])([AaIiKkOoSsUuVvZz])\s+/g, re2 = /(\d)\s+(?=(Kč|%|h|min|mil\.|tis\.|px|mm|let)\b)/g;
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /^(SCRIPT|STYLE|PRE|CODE)$/.test(n.parentNode.nodeName) ? 2 : 1; } });
+  var n; while ((n = w.nextNode())) { var t = n.nodeValue.replace(re1, '$1$2\u00A0').replace(re1, '$1$2\u00A0').replace(re2, '$1\u00A0'); if (t !== n.nodeValue) n.nodeValue = t; }
+})();
+</script>
+</body>
+</html>
