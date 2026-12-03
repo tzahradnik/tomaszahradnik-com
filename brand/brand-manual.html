@@ -7,8 +7,7 @@
 <meta name="description" content="Vizuální identita a brand manuál Tomáše Zahradníka: logotyp, barvy edo murasaki, typografie Restart Ginger, tón komunikace.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Hanken+Grotesk:ital,wght@0,100..900;1,100..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
-<link href="https://api.fontshare.com/v2/css?f[]=general-sans@200,300,400,500,600,700&f[]=satoshi@300,400,500,700,900&f[]=switzer@100,200,300,400,500,600,700,800,900&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Yuji+Syuku&display=swap" rel="stylesheet">
 <style>
 /* Restart Ginger — TRIAL, jen pro interní náhled. Po koupi licence nahradit plnou verzí. */
 @font-face {
@@ -33,12 +32,12 @@
   --tz-purple-900: #21172B;
   --tz-purple-950: #140E1A;
 
-  --tz-paper: #FAFAF8;
-  --tz-paper-alt: #F3F0F6;
+  --tz-bg: #FAFAF8;
+  --tz-surface-alt: #F3F0F6;
   --tz-line: #E4DEEA;
-  --tz-muted: #857D90;
+  --tz-text-3: #857D90;
   --tz-text-2: #554D61;
-  --tz-ink: #1A1520;
+  --tz-text: #1A1520;
 
   --tz-primary: var(--tz-purple-500);
   --tz-primary-strong: var(--tz-purple-600);
@@ -47,18 +46,18 @@
   --tz-stroke: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-4%25' y='-30%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .25' numOctaves='2' seed='59' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='3.6' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.007 1.10' numOctaves='3' seed='17' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -.8 1.4' result='a'/%3E%3CfeComposite in='d' in2='a' operator='in'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' fill='white' d='M7.1 3.2C1.4 8.7 2.6 13.0 5.1 17.1C5.9 18.6 12.0 19.0 14.9 17.8C56.0 21.7 93.1 20.8 139.6 19.8S200.6 19.4 220.3 18.9L234.9 15.2L223.1 15.0L234.7 14.2L222.5 13.2L233.6 12.4L223.3 12.2L235.7 12.0L222.7 9.0L232.2 7.5L225.1 5.4C186.4 4.2 154.6 5.0 107.4 3.8S38.8 3.1 7.1 3.2Z'/%3E%3C/svg%3E");
   --tz-grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
 
-  --bg: var(--tz-paper);
-  --bg-alt: var(--tz-paper-alt);
-  --fg: var(--tz-ink);
+  --bg: var(--tz-bg);
+  --bg-alt: var(--tz-surface-alt);
+  --fg: var(--tz-text);
   --fg-2: var(--tz-text-2);
-  --fg-3: var(--tz-muted);
+  --fg-3: var(--tz-text-3);
   --line: var(--tz-line);
   --accent: var(--tz-primary);
 
   --font-display: "Restart Ginger", "Geist", system-ui, sans-serif;
   --font-text: "Geist", system-ui, sans-serif;
   /* Restart Ginger: vždy všechny alternativní znaky */
-  --tz-ginger-ff: "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
+  --tz-ginger-ff: "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
@@ -86,9 +85,10 @@ header.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.05; margin: 0; }
 h1 { font-weight: 500; font-size: clamp(48px, 9vw, 112px); margin: 16px 0 24px; }
 h2 { font-weight: 500; font-size: clamp(34px, 5vw, 56px); margin-bottom: 16px; }
-h3 { font-weight: 600; font-size: 24px; margin: 32px 0 8px; letter-spacing: -0.015em; }
+h3 { font-weight: 500; font-size: 24px; margin: 32px 0 8px; letter-spacing: -0.015em; }
 .lead { font-size: 21px; color: var(--fg-2); max-width: 680px; }
-.note { background: var(--bg-alt); border: 1px solid var(--line); padding: 12px 16px; border-radius: 10px; color: var(--fg-2); font-size: 15px; }
+/* Bloky: 1 linkový blok (.card), 2 plocha (.demo, .logo-tile, .mock), 3 poznámka (.note). Viz UI kit. */
+.note { background: var(--bg-alt); border: 0; padding: 14px 18px; border-radius: 10px; color: var(--fg-2); font-size: 15px; }
 
 nav.toc { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 88%, transparent); backdrop-filter: blur(8px); border-bottom: 1px solid var(--line); }
 nav.toc .wrap { display: flex; gap: 20px; overflow-x: auto; padding-top: 12px; padding-bottom: 12px; font-size: 14px; white-space: nowrap; }
@@ -97,12 +97,13 @@ nav.toc a:hover { color: var(--accent); }
 
 section { padding: 80px 0; border-bottom: 1px solid var(--line); }
 .num { font: 500 14px var(--font-text); color: var(--accent); margin-bottom: 8px; display: block; }
-.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 24px; }
-.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 24px; }
+.grid2 { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 32px 28px; }
+.grid3 { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 32px 28px; }
+h3 + .grid2, h3 + .grid3, h3 + .dodont { margin-top: 20px; }
 @media (max-width: 800px) { .grid2, .grid3 { grid-template-columns: 1fr; } }
-.card { background: var(--bg-alt); border: 1px solid var(--line); border-radius: 16px; padding: 24px; }
+.card { background: none; border: 0; border-top: 2px solid var(--fg); border-radius: 0; padding: 16px 0 0; }
 .card h4 { margin: 0 0 6px; font: 600 16px var(--font-text); }
-.card p, .card li { color: var(--fg-2); font-size: 15px; margin: 0; }
+.card p, .card li { color: var(--fg-2); font-size: 16px; margin: 0; }
 ul.clean { padding-left: 18px; margin: 8px 0 0; }
 .tag { display: inline-block; font: 500 12px var(--font-text); padding: 3px 10px; border-radius: 99px; background: var(--tz-purple-100); color: var(--tz-purple-700); }
 .tag.rec { background: var(--tz-purple-500); color: #fff; }
@@ -117,7 +118,7 @@ ul.clean { padding-left: 18px; margin: 8px 0 0; }
 @media (max-width: 800px) { .logo-stage { grid-template-columns: 1fr; } }
 .logo-tile { border-radius: 16px; min-height: 180px; display: grid; place-items: center; padding: 24px; font-family: "Restart Ginger"; font-weight: 500; letter-spacing: -0.03em; font-size: 36px; text-align: center; line-height: 1; }
 .logo-tile small { display: block; font: 400 12px var(--font-text); letter-spacing: 0; margin-top: 12px; }
-.mono { font-family: "Restart Ginger"; font-weight: 600; letter-spacing: -0.06em; }
+.mono { font-family: "Restart Ginger"; font-weight: 500; letter-spacing: -0.06em; }
 .ctrl { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; margin: 16px 0; font-size: 14px; color: var(--fg-2); }
 .ctrl input[type=range] { width: 200px; accent-color: var(--tz-purple-500); }
 .ctrl output { font-variant-numeric: tabular-nums; min-width: 3ch; }
@@ -145,14 +146,14 @@ td code, p code { font-size: 13px; background: var(--bg-alt); padding: 1px 6px; 
 /* Typografie */
 .specimen { font-family: "Restart Ginger"; font-size: clamp(64px, 14vw, 180px); font-weight: 500; letter-spacing: -0.04em; line-height: .95; margin: 16px 0; }
 .ss-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 12px; margin-top: 16px; }
-.ss-cell { border: 1px solid var(--line); border-radius: 12px; padding: 12px; text-align: center; background: var(--bg); }
+.ss-cell { border: 1px solid var(--line); border-radius: 16px; padding: 12px; text-align: center; background: var(--bg); }
 .ss-cell .g { font-family: "Restart Ginger"; font-size: 44px; font-weight: 500; line-height: 1.1; }
 .ss-cell .g .on { color: var(--accent); }
 .ss-cell small { color: var(--fg-3); font-size: 12px; }
 .pick { display: flex; flex-wrap: wrap; gap: 8px; margin: 16px 0 24px; }
 .pick button { font: 500 14px var(--font-text); padding: 8px 14px; border-radius: 99px; border: 1px solid var(--line); background: var(--bg); color: var(--fg); cursor: pointer; }
 .pick button[aria-pressed="true"] { background: var(--tz-purple-500); border-color: var(--tz-purple-500); color: #fff; }
-.pair { border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 48px); background: var(--bg-alt); }
+.pair { border: 1px solid var(--line); border-radius: 20px; padding: clamp(20px, 4vw, 48px); background: var(--bg); }
 .pair h3 { font-size: clamp(32px, 5vw, 56px); font-weight: 500; letter-spacing: -0.03em; margin: 0 0 16px; }
 .pair .body { font-family: var(--pair-font, var(--font-text)); }
 .pair .body p { max-width: 62ch; color: var(--fg-2); }
@@ -167,13 +168,25 @@ td code, p code { font-size: 13px; background: var(--bg-alt); padding: 1px 6px; 
 .btn.is-hover { background: var(--tz-cta-hover); }
 .btn:not(.ghost):active, .btn.is-press { background: #C99200; transform: scale(.97); }
 .btn:not(.ghost):active .tz-rose circle, .btn.is-press .tz-rose circle { transform: translate(calc(var(--dx) * 2.2), calc(var(--dy) * 2.2)); transition-duration: 120ms; }
+.act { display: inline-flex; align-items: center; min-height: 44px; padding: 0 4px; border: 0; background: none; color: inherit; font: 500 16px/1.2 var(--font-text); cursor: pointer; transition: transform 120ms cubic-bezier(.23,1,.32,1); }
+.act > span { position: relative; z-index: 0; }
+.act > span::after { content: ""; position: absolute; z-index: -1; left: -.16em; right: -.16em; bottom: -.1em; height: .28em; background: var(--tz-purple-200); -webkit-mask: var(--tz-stroke) center / 100% 100% no-repeat; mask: var(--tz-stroke) center / 100% 100% no-repeat; transform: rotate(-1deg); transition: height 180ms cubic-bezier(.23,1,.32,1), bottom 180ms cubic-bezier(.23,1,.32,1); }
+@media (hover: hover) and (pointer: fine) { .act:hover > span::after { height: 1em; bottom: -.18em; } }
+.act:focus-visible > span::after, .act.is-hover > span::after { height: 1em; bottom: -.18em; }
+.act:active, .act.is-press { transform: scale(.97); }
+.act:active > span::after, .act.is-press > span::after { height: 1em; bottom: -.18em; background: var(--tz-purple-300) !important; }
+:root[data-theme="dark"] .act > span::after, :root[data-theme="dark"] .act > span::before { background: #4A3866; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .act > span::after, :root:not([data-theme="light"]) .act > span::before { background: #4A3866; } }
+.mock-web .act > span::after, .cta-states .doc-l .act > span::after { background: var(--tz-purple-200); }
+.btn:not(.ghost), .act { align-self: center; flex: none; }
 .btn.ghost { font: 500 15px var(--font-text); padding: 12px 20px; border-radius: 999px; cursor: pointer; }
 .cta-states { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 16px; }
 @media (max-width: 760px) { .cta-states { grid-template-columns: 1fr; } }
 .cta-states > div { border-radius: 16px; padding: 24px; display: grid; gap: 14px; }
+.cta-states > div:first-child .act > span::after { background: #D8CFE2; } .cta-states > div:first-child .act > span::before { background: #C6B8D8; } .cta-states > div:last-child .act > span::before { background: #5E4A7C !important; } .cta-states > div:last-child .act > span::after, .cta-states > div:last-child .act > span::before { background: #4A3866; } .cta-states .act.is-press > span::before { background: var(--tz-purple-300) !important; }
 .cta-states .st { display: grid; grid-template-columns: 80px 1fr; align-items: center; gap: 12px; font-size: 13px; }
 .edo { background: var(--tz-grain), radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, var(--tz-purple-500) 40%, var(--tz-purple-700) 100%); background-blend-mode: soft-light, normal; color: #fff; }
-.edo-light { background: var(--tz-grain), radial-gradient(100% 80% at 85% 0%, var(--tz-purple-100) 0%, var(--tz-paper) 60%); background-blend-mode: soft-light, normal; color: var(--tz-ink); }
+.edo-light { background: var(--tz-grain), radial-gradient(100% 80% at 85% 0%, var(--tz-purple-100) 0%, var(--tz-bg) 60%); background-blend-mode: soft-light, normal; color: var(--tz-text); }
 .marker { position: relative; z-index: 0; white-space: nowrap; }
 .marker::after { content: ""; position: absolute; left: -.16em; right: -.16em; bottom: -.08em; height: .7em; background: var(--tz-purple-200); -webkit-mask: var(--tz-stroke) center / 100% 100% no-repeat; mask: var(--tz-stroke) center / 100% 100% no-repeat; z-index: -1; transform: rotate(-1deg); transform-origin: left; }
 .demo { border-radius: 20px; min-height: 240px; padding: 32px; display: flex; align-items: center; border: 1px solid var(--line); }
@@ -193,44 +206,102 @@ td code, p code { font-size: 13px; background: var(--bg-alt); padding: 1px 6px; 
 /* Tón */
 .dodont { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 @media (max-width: 700px) { .dodont { grid-template-columns: 1fr; } }
-.do, .dont { border-radius: 16px; padding: 20px; }
-.do { background: var(--tz-purple-50); border: 1px solid var(--tz-purple-200); color: var(--tz-ink); }
-.dont { background: transparent; border: 1px dashed var(--line); color: var(--fg-2); }
+.do, .dont { border-radius: 0; padding: 16px 0 0; background: none !important; border: 0 !important; }
+.do { border-top: 2px solid #1E7A4C !important; color: var(--fg); }
+.dont { border-top: 2px solid #B7282E !important; color: var(--fg-2); }
 .do h4, .dont h4 { margin: 0 0 8px; font: 600 15px var(--font-text); }
 .quote { font-family: "Restart Ginger"; font-weight: 400; font-size: clamp(28px, 4vw, 44px); letter-spacing: -0.02em; line-height: 1.15; margin: 24px 0; max-width: 20ch; }
 
 /* Ukázky */
 .mock { border-radius: 20px; overflow: hidden; border: 1px solid var(--line); }
-.mock-web { background: var(--tz-paper); color: var(--tz-ink); padding: clamp(24px, 5vw, 56px); }
+.mock-web { background: var(--tz-bg); color: var(--tz-text); padding: clamp(24px, 5vw, 56px); }
 .mock-web .bar { display: flex; justify-content: space-between; align-items: center; font-size: 14px; margin-bottom: 56px; color: var(--tz-text-2); gap: 12px; flex-wrap: wrap; }
-.mock-web .bar b { font-family: "Restart Ginger"; font-weight: 500; font-size: 20px; letter-spacing: -0.03em; color: var(--tz-ink); }
+.mock-web .bar b { font-family: "Restart Ginger"; font-weight: 500; font-size: 20px; letter-spacing: -0.03em; color: var(--tz-text); }
 .mock-web h3 { font-size: clamp(36px, 6vw, 72px); font-weight: 500; letter-spacing: -0.035em; max-width: 14ch; margin: 0 0 20px; }
 .mock-web h3 em { font-style: oblique 10deg; color: var(--tz-purple-500); }
 .mock-web p { color: var(--tz-text-2); max-width: 52ch; }
+.mhero { display: grid; grid-template-columns: 1.25fr 1fr; gap: clamp(24px, 5vw, 64px); align-items: center; }
+@media (max-width: 800px) { .mhero { grid-template-columns: 1fr; } }
+.mnav { display: flex; gap: 22px; font-size: 15px; color: #554D61; flex-wrap: wrap; }
+.mnav .mk-on { color: #1A1520; position: relative; z-index: 0; }
+.mnav .mk-on::after { content: ""; position: absolute; left: -.16em; right: -.16em; bottom: -.08em; height: .7em; background: #D8CFE2; -webkit-mask: var(--tz-stroke) center / 100% 100% no-repeat; mask: var(--tz-stroke) center / 100% 100% no-repeat; z-index: -1; transform: rotate(-1deg); }
+.mphoto { position: relative; margin: 0; }
+.mphoto img { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px; display: block; background: #F3F0F6; }
+.mphoto figcaption { margin-top: 10px; font-size: 13px; color: #554D61; }
+.mphoto .mrose { position: absolute; left: -60px; bottom: 20px; pointer-events: none; }
+.pdf { position: relative; overflow: hidden; }
+.pdf .prose-bg { position: absolute; right: -70px; bottom: -40px; pointer-events: none; }
+.ig { background: var(--tz-grain), radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, #745399 40%, #493460 100%) !important; background-blend-mode: soft-light, normal; }
 .mock-row { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-top: 24px; }
 @media (max-width: 800px) { .mock-row { grid-template-columns: 1fr; } }
 .ig { aspect-ratio: 4/5; background: var(--tz-purple-500); color: #fff; padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; }
-.ig .t { font-family: "Restart Ginger"; font-weight: 600; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.02; }
+.ig .t { text-wrap: balance; font-family: "Restart Ginger"; font-weight: 500; font-size: clamp(26px, 3.4vw, 40px); letter-spacing: -0.03em; line-height: 1.02; }
 .ig .f { display: flex; justify-content: space-between; font-size: 13px; opacity: .85; }
-.pdf { aspect-ratio: 1/1.414; background: var(--tz-paper); color: var(--tz-ink); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; border: 1px solid var(--line); }
+.pdf { aspect-ratio: 1/1.414; background: var(--tz-bg); color: var(--tz-text); padding: 32px; display: flex; flex-direction: column; justify-content: space-between; border-radius: 20px; border: 1px solid var(--line); }
 .pdf .t { font-family: "Restart Ginger"; font-weight: 500; font-size: clamp(30px, 4vw, 44px); letter-spacing: -0.03em; line-height: 1.02; }
-.pdf .k { font-size: 12px; letter-spacing: .08em; text-transform: uppercase; color: var(--tz-purple-500); font-weight: 600; }
+.pdf .k { font: 600 15px var(--font-text); color: var(--tz-purple-500); }
 .pdf .line { height: 16px; width: 112px; background: var(--tz-purple-500); -webkit-mask: var(--tz-stroke) center / 100% 100% no-repeat; mask: var(--tz-stroke) center / 100% 100% no-repeat; transform: rotate(-1.5deg); margin-left: -4px; }
 .photo { border-radius: 20px; overflow: hidden; aspect-ratio: 4/5; background: var(--bg-alt); }
 .photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
 
 pre { background: var(--tz-purple-950); color: #E9E3F0; padding: 20px; border-radius: 16px; overflow-x: auto; font-size: 13px; line-height: 1.55; }
+.theme-sw { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--bg); border: 1px solid var(--line); box-shadow: 0 8px 24px -8px rgba(0,0,0,.25); }
+.theme-sw button { border: 0; background: none; color: var(--fg-2); border-radius: 999px; padding: 8px 14px; min-height: 36px; font: 500 13px var(--font-text); cursor: pointer; }
+.theme-sw button[aria-pressed="true"] { background: var(--tz-purple-500); color: #fff; }
 footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
+.tone { position: relative; overflow: hidden; }
+.tone img { filter: grayscale(1) brightness(1.25) contrast(1.05); }
+.tone::after { content: ""; position: absolute; inset: 0; background: #745399; mix-blend-mode: color; opacity: .55; pointer-events: none; border-radius: inherit; }
+.mphoto.tone::after { bottom: auto; aspect-ratio: 4/5; width: 100%; }
+.egg { position: relative; display: inline-grid; }
+.egg button { all: unset; cursor: pointer; border-radius: 50%; }
+.egg button:focus-visible { outline: 2px solid var(--brand, #745399); outline-offset: 4px; }
+.egg svg { width: 88px; height: 88px; display: block; transition: transform .2s cubic-bezier(.23,1,.32,1); }
+@media (hover:hover) and (pointer:fine) { .egg button:hover svg { transform: rotate(-8deg) scale(1.06); } }
+.egg button:active svg { transform: scale(.97); }
+.egg .tip { position: absolute; left: 50%; bottom: calc(100% + 12px); width: 260px; transform: translate(-50%,4px); opacity: 0; pointer-events: none; background: #1A1520; color: #F3F0F6; border-radius: 12px; padding: 14px 16px; font-size: 14px; line-height: 1.5; transition: opacity .18s cubic-bezier(.23,1,.32,1), transform .18s cubic-bezier(.23,1,.32,1); z-index: 5; text-align: left; }
+.egg .tip b { font-family: "Yuji Syuku", serif; font-weight: 400; font-size: 28px; color: #BCACCD; display: block; line-height: 1; margin-bottom: 6px; }
+.egg .tip i { font-style: normal; color: #A79CB3; display: block; margin-top: 6px; }
+@media (hover:hover) { .egg:hover .tip { opacity: 1; transform: translate(-50%,0); } }
+.egg.open .tip, .egg:focus-within .tip { opacity: 1; transform: translate(-50%,0); }
+.eggs { display: grid; gap: 28px 20px; grid-template-columns: repeat(auto-fill, minmax(150px,1fr)); margin-top: 140px; }
+.eggs .pg { font-weight: 600; font-size: 15px; margin-top: 8px; }
+.eggs .pg span { display: block; font-weight: 400; color: var(--text-3, #6E6478); }
+.prov-foot { background: #1A1520; color: #F3F0F6; border-radius: 16px; padding: 32px; display: flex; gap: 24px; align-items: center; }
+.prov-foot .jp { font-family: "Yuji Syuku", serif; font-size: 40px; line-height: 1; color: #BCACCD; }
+.prov-foot .cz { font-family: "Restart Ginger"; font-weight: 500; font-size: 22px; letter-spacing: -0.02em; margin-top: 10px; }
+.prov-foot .ro { font-size: 13px; color: #A79CB3; margin-top: 4px; }
+.prov-seal { background: var(--bg-alt, #F7F5F9); border-radius: 16px; padding: 32px; }
+.prov-seal blockquote { font-family: "Restart Ginger"; font-weight: 500; font-size: 24px; line-height: 1.25; margin: 0 0 20px; }
+.prov-seal .row { display: flex; align-items: center; gap: 14px; font-size: 14px; color: var(--text-3, #6E6478); }
+.hanko { width: 52px; height: 52px; border: 2px solid #745399; border-radius: 6px; display: grid; place-items: center; font-family: "Yuji Syuku", serif; font-size: 30px; color: #745399; transform: rotate(-3deg); flex: none; }
+.sig { background: #fff; border: 1px solid #E6E0EC; border-radius: 12px; padding: 24px; font: 14px/1.5 Helvetica, Arial, sans-serif; color: #1A1520; display: flex; gap: 14px; align-items: center; }
+.sig img { width: 64px; height: 64px; border-radius: 50%; }
+.sig a { color: #745399; }
+.sig .n { font-weight: 700; font-size: 16px; }
+.sig .r { color: #6E6478; }
+.sig .s { width: 22px; vertical-align: -5px; }
+.jp-list { width: 100%; border-collapse: collapse; margin-top: 24px; font-size: 15px; }
+.jp-list td { padding: 12px 12px 12px 0; border-top: 1px solid var(--line, #E6E0EC); vertical-align: top; }
+.jp-list td:first-child { font-family: "Yuji Syuku", serif; font-size: 22px; color: #745399; white-space: nowrap; }
+.doc-switch { display: flex; justify-content: center; gap: 4px; padding: 10px 16px; background: #1A1520; font: 500 14px/1 "Geist", system-ui, sans-serif; position: relative; z-index: 300; }
+.doc-switch a { color: #C9C0D3; text-decoration: none; padding: 9px 16px; border-radius: 999px; min-height: 36px; display: inline-flex; align-items: center; transition: background-color .15s, color .15s; }
+.doc-switch a:hover { color: #FFFFFF; }
+.doc-switch a[aria-current="page"] { background: #F3F0F6; color: #1A1520; }
+.doc-switch a:focus-visible { outline: 2px solid #BCACCD; outline-offset: 2px; }
 </style>
 </head>
 <body>
+<nav class="doc-switch" aria-label="Brand dokumentace"><a href="brand-manual.html" aria-current="page">Vizuální identita</a><a href="ui-kit.html">UI kit</a></nav>
+
+<div class="theme-sw" role="group" aria-label="Režim zobrazení"><button type="button" data-t="light" aria-pressed="false">Světlý</button><button type="button" data-t="dark" aria-pressed="false">Tmavý</button><button type="button" data-t="auto" aria-pressed="true">Systém</button></div>
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Vizuální identita · verze 1.1 · prosinec 2026</span>
+    <span class="eyebrow">Vizuální identita · verze 1.0 finální · prosinec 2026</span>
     <h1>Tomáš Zahradník</h1>
     <p class="lead">Brand manuál pro lidi i pro nástroje. Řídím marketing pro firmy i jednotlivce: externí CMO, konzultant, stratég. Za každým číslem jsou lidi, a tak má působit i vizuální styl: jasně, lidsky, s chutí experimentovat.</p>
-    <p class="note">Komponenty, stavy, tmavý režim, ikony a pohyb pro web jsou v <a href="ui-kit.html">UI kitu</a>. Restart Ginger je zatím ve zkušební (trial) verzi a slouží jen k internímu rozhodnutí. Stránku nepublikovat, dokud nebude koupená licence. Verze pro LLM je v souboru <code>brand-manual.md</code>.</p>
+    <p class="note">Komponenty, stavy, tmavý režim, ikony (Phosphor Duotone) a pohyb pro web jsou v <a href="ui-kit.html">UI kitu</a>. Restart Ginger je zatím ve zkušební (trial) verzi a slouží jen k internímu rozhodnutí. Stránku nepublikovat, dokud nebude koupená licence. Verze pro LLM je v souboru <code>brand-manual.md</code>.</p>
   </div>
 </header>
 
@@ -240,12 +311,13 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <a href="#logotyp">02 Logotyp</a>
     <a href="#barvy">03 Barvy</a>
     <a href="#pismo">04 Písmo</a>
-    <a href="#vedlejsi">05 Vedlejší písmo</a>
+    <a href="#vedlejsi">05 Geist</a>
     <a href="#ton">06 Tón</a>
     <a href="#foto">07 Fotky</a>
     <a href="#ukazky">08 Ukázky</a>
     <a href="#prvky">09 Prvky</a>
-    <a href="#tokeny">10 Tokeny</a>
+    <a href="#japonsko">10 Japonsko</a>
+    <a href="#tokeny">11 Tokeny</a>
     <a href="ui-kit.html">UI kit →</a>
   </div>
 </nav>
@@ -286,7 +358,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <div class="ctrl">
       <label for="wm-w">Váha</label><input id="wm-w" type="range" min="100" max="900" step="10" value="500"><output id="wm-wo">500</output>
       <label for="wm-t">Prostrkání</label><input id="wm-t" type="range" min="-60" max="20" step="1" value="-30"><output id="wm-to">-30</output>
-      <label><input id="wm-ss" type="checkbox" checked> Alternativní znaky ss01–ss08</label>
+      <label><input id="wm-ss" type="checkbox" checked> Alternativní znaky ss02–ss08</label>
     </div>
     <div id="wm-live">Tomáš Zahradník</div>
 
@@ -303,7 +375,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
         <li>Ochranná zóna kolem logotypu: výška písmene „T“ ze všech stran.</li>
         <li>Minimální velikost: 16 px výšky písma na obrazovce, 6 mm v tisku. Pod tím používat monogram „tz“.</li>
         <li>Prostrkání −0,03 em (−30 v tabulce), u monogramu −0,06 em.</li>
-        <li>Vždy se zapnutými alternativními znaky ss01–ss08 (ss09 nikdy).</li>
+        <li>Vždy se zapnutými alternativními znaky ss02–ss08. „a“ vždy klasické (ss01 a ss09 nikdy).</li>
         <li>Barvy jen: inkoust #1A1520, edo murasaki #745399, bílá.</li>
       </ul></div>
       <div class="card"><h4>Nedělat</h4><ul class="clean">
@@ -359,31 +431,32 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 
     <h3>CTA: Rozeta v Jamabuki 山吹</h3>
     <div class="grid2">
-      <div class="card" style="display:grid;gap:16px">
+      <div class="card" style="display:grid;gap:16px;align-content:start">
         <div style="height:96px;border-radius:12px;background:#F8B500;display:flex;align-items:flex-end;padding:12px;font-size:13px;color:#1A1520"><b>Jamabuki · #F8B500</b>&nbsp;· hover #E0A300</div>
-        <div style="display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="button">Napsat mi</button><span style="background:#745399;padding:10px;border-radius:12px;display:inline-flex"><button class="btn" type="button">Napsat mi</button></span></div>
+        <div style="display:flex;gap:22px;flex-wrap:wrap;align-items:center"><button class="btn" type="button">Napsat mi</button><button class="act" type="button"><span>Jak spolupracuji</span></button></div>
       </div>
       <div class="card"><h4>Pravidla</h4><ul class="clean">
         <li>Tlačítko „Rozeta“: žlutá pilulka, před textem symbol Průniky. Žádná šipka. Jen pro hlavní akci, jedna na obrazovku.</li>
         <li>Najetí: tmavší žlutá, kruhy symbolu se stáhnou k sobě (lidé se sejdou). Stisk: kruhy se téměř spojí, tlačítko se nepatrně zmenší.</li>
+        <li><b>Sekundární akce</b> nejsou tlačítka: text se zvýrazňovačem. V klidu tenký tah pod slovem, při najetí zesílí, při stisku ztmavne. Žádné rámečky ani šipky.</li>
         <li>Text na tlačítku vždy inkoust #1A1520 (9,9 : 1), nikdy bílý.</li>
         <li>Na fialové ploše vynikne nejvíc (3,4 : 1). Na papíru #FAFAF8 je kontrast plochy jen 1,7 : 1, tlačítko nese tmavý text a výrazná sytost. Nikdy na bílé bez dalšího odlišení.</li>
         <li>Nepoužívat jako barvu textu, ikon ani podkladu ploch.</li>
       </ul></div>
     </div>
 
-    <h4 style="margin:24px 0 0;font:600 16px var(--font-text)">Tři stavy na světlém a tmavém podkladu</h4>
-    <div class="cta-states"><div style="background:#FAFAF8;color:#1A1520;border:1px solid #E4DEEA"><div class="st"><span>Výchozí</span><span><button class="btn" type="button" tabindex="-1">Napsat mi</button></span></div><div class="st"><span>Najetí</span><span><button class="btn is-hover" type="button" tabindex="-1">Napsat mi</button></span></div><div class="st"><span>Stisk</span><span><button class="btn is-press" type="button" tabindex="-1">Napsat mi</button></span></div></div><div style="background:#140E1A;color:#F3F0F6;"><div class="st"><span>Výchozí</span><span><button class="btn" type="button" tabindex="-1">Napsat mi</button></span></div><div class="st"><span>Najetí</span><span><button class="btn is-hover" type="button" tabindex="-1">Napsat mi</button></span></div><div class="st"><span>Stisk</span><span><button class="btn is-press" type="button" tabindex="-1">Napsat mi</button></span></div></div></div>
+    <h4 style="margin:24px 0 0;font:600 16px var(--font-text)">Tři stavy na světlém a tmavém podkladu: CTA Rozeta a sekundární akce</h4>
+    <div class="cta-states"><div style="background:#FAFAF8;color:#1A1520;border:1px solid #E4DEEA"><div class="st"><span>Výchozí</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" tabindex="-1">Napsat mi</button><button class="act" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div><div class="st"><span>Najetí</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn is-hover" type="button" tabindex="-1">Napsat mi</button><button class="act is-hover" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div><div class="st"><span>Stisk</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn is-press" type="button" tabindex="-1">Napsat mi</button><button class="act is-press" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div></div><div style="background:#140E1A;color:#F3F0F6;"><div class="st"><span>Výchozí</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn" type="button" tabindex="-1">Napsat mi</button><button class="act" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div><div class="st"><span>Najetí</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn is-hover" type="button" tabindex="-1">Napsat mi</button><button class="act is-hover" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div><div class="st"><span>Stisk</span><span style="display:flex;gap:22px;align-items:center;flex-wrap:wrap"><button class="btn is-press" type="button" tabindex="-1">Napsat mi</button><button class="act is-press" type="button" tabindex="-1"><span>Jak spolupracuji</span></button></span></div></div></div>
 
     <h3>Kdy kterou</h3>
     <div class="table-scroll"><table>
       <tr><th>Token</th><th>Hodnota</th><th>Použití</th></tr>
-      <tr><td><code>tz-paper</code></td><td>#FAFAF8</td><td>Pozadí stránek a dokumentů</td></tr>
-      <tr><td><code>tz-paper-alt</code></td><td>#F3F0F6</td><td>Karty, sekce, boxy</td></tr>
+      <tr><td><code>tz-bg</code></td><td>#FAFAF8</td><td>Pozadí stránek a dokumentů</td></tr>
+      <tr><td><code>tz-surface-alt</code></td><td>#F3F0F6</td><td>Karty, sekce, boxy</td></tr>
       <tr><td><code>tz-line</code></td><td>#E4DEEA</td><td>Linky, rámečky</td></tr>
-      <tr><td><code>tz-muted</code></td><td>#857D90</td><td>Popisky, metadata (jen 13 px a víc, kontrast 3,9 : 1, tedy ne pro běžný text)</td></tr>
+      <tr><td><code>tz-text-3</code></td><td>#857D90</td><td>Popisky, metadata (jen 13 px a víc, kontrast 3,9 : 1, tedy ne pro běžný text)</td></tr>
       <tr><td><code>tz-text-2</code></td><td>#554D61</td><td>Běžný text, perex</td></tr>
-      <tr><td><code>tz-ink</code></td><td>#1A1520</td><td>Nadpisy, logo</td></tr>
+      <tr><td><code>tz-text</code></td><td>#1A1520</td><td>Nadpisy, logo</td></tr>
       <tr><td><code>tz-purple-500</code></td><td>#745399</td><td>Barva značky, tlačítka, odkazy</td></tr>
       <tr><td><code>tz-purple-600</code></td><td>#5D427A</td><td>Hover, fialový text na světlém</td></tr>
       <tr><td><code>tz-cta</code></td><td>#F8B500</td><td>Jen hlavní tlačítko (CTA), text inkoust; hover #E0A300</td></tr>
@@ -400,7 +473,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <div class="specimen">Ag Řž 26</div>
 
     <h3>Stylistické sady</h3>
-    <p>Ginger má 9 stylistických sad. Černě výchozí tvar, fialově alternativa. <strong>Pravidlo: všude, kde je Restart Ginger (včetně loga), jsou zapnuté sady ss01–ss08. Sada ss09 (ozdobné tečky) se nepoužívá nikde.</strong> V CSS proměnná <code>--tz-ginger-ff</code>, ve Figmě a Keynote zapnout v OpenType vlastnostech.</p>
+    <p>Ginger má 9 stylistických sad. Černě výchozí tvar, fialově alternativa. <strong>Pravidlo: všude, kde je Restart Ginger (včetně loga), jsou zapnuté sady ss02–ss08. Sady ss01 (jednopatrové „ɑ“) a ss09 (ozdobné tečky) se nepoužívají nikde.</strong> V CSS proměnná <code>--tz-ginger-ff</code>, ve Figmě a Keynote zapnout v OpenType vlastnostech.</p>
     <div class="ss-grid" id="ss-grid"></div>
 
     <h3>Které řezy koupit</h3>
@@ -435,29 +508,28 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 <section id="vedlejsi">
   <div class="wrap">
     <span class="num">05</span>
-    <h2>Vedlejší písmo</h2>
-    <p class="lead">Pro běžný text, tlačítka a tabulky. Klikni a porovnej. Nadpis zůstává v Restart Ginger.</p>
-    <div class="pick" id="pick" role="group" aria-label="Vedlejší písmo"></div>
-    <div class="pair" id="pair">
+    <h2>Vedlejší písmo: Geist</h2>
+    <p class="lead">Pro běžný text, popisky, formuláře a tlačítka. Neutrální a přesné, nechá vyniknout Restart Ginger v nadpisech.</p>
+    <div class="pair" style="margin-top:32px">
       <h3>Marketing bez chaosu.<br>A bez nudy.</h3>
       <div class="body">
         <p>Pomáhám majitelům e-shopů řídit marketing tak, aby dával smysl jim i lidem v týmu. Nastoupím, rychle se zorientuji a zapojím se. Strategii stavím na datech, ale vím, že za každým číslem jsou lidi.</p>
-        <p style="font-size:14px">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 · 1 850 Kč/h · 42 % · CPA ↓ 18 %</p>
-        <div class="ui"><button class="btn" type="button">Napsat mi</button><button class="btn ghost" type="button">Jak spolupracuji</button><span style="font-size:13px;color:var(--fg-3)">Úvodní hovor 30 min zdarma</span></div>
+        <p style="font-size:14px">Příliš žluťoučký kůň úpěl ďábelské ódy. 0123456789 · 1 850 Kč/h · 42 %</p>
+        <div class="ui"><button class="btn" type="button">Napsat mi</button><button class="act" type="button"><span>Jak spolupracuji</span></button></div>
       </div>
     </div>
-
-    <h3>Srovnání</h3>
-    <div class="table-scroll"><table class="cmp-table">
-      <tr><th>Písmo</th><th>Zdroj a licence</th><th>K Restart Ginger</th><th>Pro / proti</th></tr>
-      <tr><td>Geist <span class="tag rec">Schváleno</span></td><td>Google Fonts, OFL zdarma</td><td>Neutrální a technické, Ginger nechá vyniknout</td><td>Variabilní 100–900, výborná čeština, tabulková čísla, Google Docs/Slides. Proti: trochu „chladné“.</td></tr>
-      <tr><td>General Sans</td><td>Fontshare, zdarma (ITF FFL)</td><td>Podobný duch, výraznější detaily</td><td>Pěkný charakter. Proti: soupeří s Gingerem, licence zakazuje redistribuci v produktech.</td></tr>
-      <tr><td>Satoshi</td><td>Fontshare, zdarma</td><td>Geometrický, kulatější</td><td>Přátelský. Proti: geometrie se tluče s neo-groteskem.</td></tr>
-      <tr><td>Switzer</td><td>Fontshare, zdarma</td><td>Neo-grotesk, velmi blízko Gingeru</td><td>Klidný, 9 vah. Proti: málo kontrastu, vypadá jako „Ginger bez vtipu“.</td></tr>
-      <tr><td>Instrument Sans</td><td>Google Fonts, OFL</td><td>Užší, elegantní</td><td>Úsporný v tabulkách. Proti: jen 400–700.</td></tr>
-      <tr><td>Hanken Grotesk</td><td>Google Fonts, OFL</td><td>Teplejší, humanističtější</td><td>Nejlidštější z výběru. Proti: méně výrazný, horší v malém UI.</td></tr>
-    </table></div>
-    <p><strong>Schváleno: Geist.</strong> je zdarma všude (web, Google Docs, Slides, Canva, aplikace i e-booky bez další licence), má nejlepší čitelnost v malých velikostech a vedle Gingeru ustoupí. Výraz nese nadpis, text má být čitelný. Pokud chceš víc tepla, druhá volba je Hanken Grotesk.</p>
+    <div class="grid3" style="margin-top:32px">
+      <div class="card"><h4>Řezy</h4><p>Regular 400 (text), Medium 500 (sekundární akce), SemiBold 600 (popisky, CTA, nadpisy bloků). Variabilní 100–900.</p></div>
+      <div class="card"><h4>Velikosti</h4><p>Text 17/1,6, perex 18–21/1,5, malý text 15, popisek 13. Čísla v cenách a tabulkách tabulkovými číslicemi.</p></div>
+      <div class="card"><h4>Licence a zdroj</h4><p>Google Fonts, licence OFL: zdarma na webu, v dokumentech, prezentacích, e-boocích i aplikacích. Na webu ideálně hostovat lokálně. Pro kód Geist Mono.</p></div>
+    </div>
+    <h3 style="margin-top:56px">Písmo v newsletteru</h3>
+    <p class="lead">E-mailoví klienti webová písma podporují jen zčásti. Apple Mail a iOS je zobrazí, Gmail a Outlook pro Windows ne. Newsletter proto musí vypadat dobře i v záložním písmu.</p>
+    <div class="grid3" style="margin-top:24px">
+      <div class="card"><h4>Nadpisy</h4><p>Geist 700, 26–30 px, řádkování 1,2. Záložní písma: <code>Helvetica, Arial, sans-serif</code>. Restart Ginger jen v logotypu v hlavičce jako PNG (2× velikost, s alt textem) a až z koupené licence. Nadpis jako obrázek nikdy.</p></div>
+      <div class="card"><h4>Text</h4><p>Geist 400 přes Google Fonts <code>&lt;link&gt;</code>. Záložní písma: <code>-apple-system, "Segoe UI", Helvetica, Arial, sans-serif</code>. Velikost 16–17 px, řádkování 1,55, šířka obsahu max. 600 px, zarovnání vlevo, odkazy podtržené.</p></div>
+      <div class="card"><h4>Tlačítko a detaily</h4><p>CTA jako HTML tlačítko (tabulka, ne obrázek): Jamabuki <code>#F8B500</code>, text <code>#1A1520</code>, Geist 600 16 px, výška 48 px. Rozeta jen jako PNG, SVG Gmail nezobrazí. Pro tmavý režim logo PNG ve světlé i tmavé verzi. Japonské přísloví v patičce Geistem, znaky jsou systémové.</p></div>
+    </div>
   </div>
 </section>
 
@@ -498,13 +570,14 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <h2>Fotky</h2>
     <p class="lead">Skutečný člověk v reálném prostředí. Přirozené světlo, klidné pozadí, pohled do kamery nebo do práce.</p>
     <div class="grid3" style="margin-top:32px">
-      <div class="photo"><img src="../foto/SK-101.jpg" alt="Portrét Tomáše Zahradníka" loading="lazy"></div>
-      <div class="photo"><img src="../foto/SK-96.jpg" alt="Tomáš Zahradník při práci" loading="lazy"></div>
+      <div class="photo tone"><img src="../foto/2026/tz-4.jpg" alt="Tomáš Zahradník se směje" loading="lazy" width="1066" height="1600"></div>
+      <div class="photo tone"><img src="../foto/2026/tz-6.jpg" alt="Tomáš Zahradník se založenýma rukama" loading="lazy" width="1066" height="1600"></div>
       <div class="card"><h4>Zásady</h4><ul class="clean">
-        <li>Teplé, přirozené barvy. Žádné filtry s vysokou saturací.</li>
-        <li>Fialová se do fotky nedostává barevným přetónováním. Barvu nese layout kolem.</li>
+        <li>Fotky ze série <code>foto/2026/</code> (tz-1, 3, 4, 6). Tmavé dřevo, přirozené světlo, smích a otevřená gesta.</li>
+        <li>Na webu, v PDF a na sítích vždy filtr <strong>Fialový tón</strong>: černobílá + <code>#745399</code> v režimu color, krytí 55 %.</li>
+        <li>Bez filtru jen fotka v e-mailovém podpisu, tam má být vidět obličej.</li>
         <li>Ořez 4 : 5 (sítě), 3 : 2 (web), 1 : 1 (avatar).</li>
-        <li>Žádné stockové fotky lidí. Pro ilustraci raději typografie nebo screenshot skutečné práce.</li>
+        <li>Žádné stockové fotky lidí.</li>
       </ul></div>
     </div>
   </div>
@@ -514,17 +587,23 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
   <div class="wrap">
     <span class="num">08</span>
     <h2>Ukázky použití</h2>
+    <p class="lead">Úvod webu, slide karuselu a titulka PDF. Každá ukázka používá jen schválené prvky: Ginger, zvýrazňovač, Rozetu, Průniky, edo gradient se zrnem.</p>
     <div class="mock mock-web" style="margin-top:32px">
-      <div class="bar"><b>Tomáš Zahradník</b><span>Služby · Reference · Poznámky · Kontakt</span></div>
-      <span class="eyebrow" style="color:#554D61">Externí CMO · konzultant · stratég</span>
-      <h3>Řídím marketing.<br><em>S lidmi,</em> ne jen s čísly.</h3>
-      <p>Pro e-shopy a B2C firmy, které chtějí jasno v tom, co dělat, co nechat a kolik to stojí.</p>
-      <div style="margin-top:28px;display:flex;gap:12px;flex-wrap:wrap"><button class="btn" type="button">Napsat mi</button><button class="btn ghost" type="button" style="color:#1A1520;border-color:#E4DEEA">Úvodní hovor zdarma</button></div>
+      <div class="bar"><b>Tomáš Zahradník</b><nav class="mnav" aria-label="Ukázka navigace"><span class="mk-on">Služby</span><span>Reference</span><span>Poznámky</span><span>O mně</span></nav></div>
+      <div class="mhero">
+        <div>
+          <h3>Řídím marketing.<br>S <span class="marker">lidmi</span>, ne jen s čísly.</h3>
+          <p>Pro e-shopy a B2C firmy, které chtějí jasno v tom, co dělat, co nechat a kolik to stojí. Externí CMO, konzultant a stratég.</p>
+          <div style="margin-top:28px;display:flex;gap:22px;flex-wrap:wrap;align-items:center"><button class="btn" type="button">Napsat mi</button><button class="act" type="button"><span>Úvodní hovor zdarma</span></button></div>
+        </div>
+        <figure class="mphoto tone"><img src="../foto/2026/tz-3.jpg" style="object-position:55% 30%" alt="Tomáš Zahradník" loading="lazy"><figcaption>Tomáš Zahradník, Rosice u Brna</figcaption><span class="mrose"><svg viewBox="0 0 200 200" width="180" height="180" aria-hidden="true"><circle cx="100.0" cy="66.0" r="46" fill="#745399" fill-opacity=".14"/><circle cx="132.3" cy="89.5" r="46" fill="#745399" fill-opacity=".14"/><circle cx="120.0" cy="127.5" r="46" fill="#745399" fill-opacity=".14"/><circle cx="80.0" cy="127.5" r="46" fill="#745399" fill-opacity=".14"/><circle cx="67.7" cy="89.5" r="46" fill="#745399" fill-opacity=".14"/></svg></span></figure>
+      </div>
     </div>
     <div class="mock-row">
-      <div class="ig"><span style="font-size:13px;opacity:.85">Nepříjemné pravdy · 1/6</span><div class="t">Marketing není garant tržeb.<br>Je to pomocník prodeje.</div><div class="f"><span style="font-family:'Restart Ginger';font-weight:500;letter-spacing:-0.03em">Tomáš Zahradník</span><span>→</span></div></div>
-      <div class="pdf"><div><span class="k">UX audit</span><div class="t" style="margin-top:16px">Kde e-shop ztrácí zákazníky</div><div class="line" style="margin-top:20px"></div></div><div style="display:flex;justify-content:space-between;font-size:13px;color:#554D61"><span style="font-family:'Restart Ginger';font-weight:500;letter-spacing:-0.03em;color:#1A1520">Tomáš Zahradník</span><span>prosinec 2026</span></div></div>
+      <div class="ig"><div class="f" style="opacity:1"><span style="font-weight:600">Nepříjemné pravdy</span><span class="tz-num">1/6</span></div><div class="t">Marketing není garant tržeb.<br>Je to pomocník prodeje.</div><div class="f"><span style="font-family:'Restart Ginger';font-weight:500;letter-spacing:-0.03em;font-size:16px">Tomáš Zahradník</span><svg viewBox="0 0 200 200" width="30" height="30" aria-hidden="true"><circle cx="100.0" cy="66.0" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="132.3" cy="89.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="120.0" cy="127.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="80.0" cy="127.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="67.7" cy="89.5" r="46" fill="#FFFFFF" fill-opacity=".22"/></svg></div></div>
+      <div class="pdf"><div><span class="k">UX audit</span><div class="t" style="margin-top:12px">Kde e-shop ztrácí zákazníky</div><div class="line" style="margin-top:20px"></div></div><span class="prose-bg"><svg viewBox="0 0 200 200" width="260" height="260" aria-hidden="true"><circle cx="100.0" cy="66.0" r="46" fill="#745399" fill-opacity=".1"/><circle cx="132.3" cy="89.5" r="46" fill="#745399" fill-opacity=".1"/><circle cx="120.0" cy="127.5" r="46" fill="#745399" fill-opacity=".1"/><circle cx="80.0" cy="127.5" r="46" fill="#745399" fill-opacity=".1"/><circle cx="67.7" cy="89.5" r="46" fill="#745399" fill-opacity=".1"/></svg></span><div style="display:flex;justify-content:space-between;align-items:flex-end;font-size:13px;color:#554D61;position:relative"><span style="font-family:'Restart Ginger';font-weight:500;letter-spacing:-0.03em;color:#1A1520;font-size:15px">Tomáš Zahradník</span><span>prosinec 2026</span></div></div>
     </div>
+    <p class="note" style="margin-top:24px">Vyhýbat se: verzálkovým štítkům a řetězcům „A · B · C“ nad nadpisy, obarveným slovům místo zvýrazňovače, šipkám, prázdné polovině hero bez člověka, ploché fialové bez zrna.</p>
   </div>
 </section>
 
@@ -536,7 +615,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 
     <h3>Rozlišovací symbol: Průniky</h3>
     <div class="grid2">
-      <div class="demo" style="background:var(--tz-paper);justify-content:center"><svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Symbol Průniky"><circle cx="100.0" cy="66.0" r="46" fill="#745399" fill-opacity=".28"/><circle cx="132.3" cy="89.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="120.0" cy="127.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="80.0" cy="127.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="67.7" cy="89.5" r="46" fill="#745399" fill-opacity=".28"/></svg></div>
+      <div class="demo" style="background:var(--tz-bg);justify-content:center"><svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Symbol Průniky"><circle cx="100.0" cy="66.0" r="46" fill="#745399" fill-opacity=".28"/><circle cx="132.3" cy="89.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="120.0" cy="127.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="80.0" cy="127.5" r="46" fill="#745399" fill-opacity=".28"/><circle cx="67.7" cy="89.5" r="46" fill="#745399" fill-opacity=".28"/></svg></div>
       <div class="demo edo" style="justify-content:center"><svg viewBox="0 0 200 200" width="200" height="200" role="img" aria-label="Symbol Průniky"><circle cx="100.0" cy="66.0" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="132.3" cy="89.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="120.0" cy="127.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="80.0" cy="127.5" r="46" fill="#FFFFFF" fill-opacity=".22"/><circle cx="67.7" cy="89.5" r="46" fill="#FFFFFF" fill-opacity=".22"/></svg></div>
     </div>
     <ul class="clean" style="margin-top:12px">
@@ -567,7 +646,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     </ul>
 
     <h3>Věta po větě</h3>
-    <div class="demo" style="background:var(--tz-paper);color:var(--tz-ink);position:relative"><div class="g split" data-anim><span class="line" style="--i:0">Řídím marketing.</span><span class="line" style="--i:1">S lidmi.</span><span class="line" style="--i:2;color:var(--tz-purple-500)">Ne jen s čísly.</span></div><button class="btn ghost" type="button" data-replay style="position:absolute;right:16px;top:16px;font-size:13px;padding:6px 12px;color:var(--tz-ink)">Přehrát</button></div>
+    <div class="demo" style="background:var(--tz-bg);color:var(--tz-text);position:relative"><div class="g split" data-anim><span class="line" style="--i:0">Řídím marketing.</span><span class="line" style="--i:1">S lidmi.</span><span class="line" style="--i:2;color:var(--tz-purple-500)">Ne jen s čísly.</span></div><button class="act" type="button"><span>Přehrát</span></button></div>
     <ul class="clean" style="margin-top:12px">
       <li>Nadpisy se objevují po větách (každá věta je na svém řádku): posun 14 px zespodu + zprůhlednění, 0,6 s, zpoždění 140 ms mezi větami, křivka cubic-bezier(.2,.8,.2,1).</li>
       <li>Bez poskakování a rotací. Při „omezit pohyb“ v systému se nepřehrává.</li>
@@ -586,14 +665,64 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
       <li>Navazuje na zrno papíru washi: inkoust na papíře. Vyzkoušej v <a href="ui-kit.html">UI kitu</a>, kde funguje na celé stránce.</li>
     </ul>
 
+    <h3>Přechody mezi sekcemi</h3>
+    <div class="grid3">
+      <div class="card"><h4>Základ: tóny</h4><p>Sekce se střídají v pozadí papír a tónovaný papír. Rovná hrana, nebo jemně nerovná „natřená“ hrana. Nikdy dvě tónované za sebou.</p></div>
+      <div class="card"><h4>Do fialové: okraj papíru</h4><p>Vstup do edo gradientu (CTA, patička) vždy nerovným okrajem jako papír washi. Jinde nikdy.</p></div>
+      <div class="card"><h4>Posloupnost: nit</h4><p>U kroků a procesu vede svislý tah štětce z jedné sekce do druhé. Jinde ne.</p></div>
+      <div class="card"><h4>Reference: přesah</h4><p>Jedno číslo nebo citace jako plocha přesahuje přes hranu do další sekce.</p></div>
+      <div class="card"><h4>Jeden výrazný moment</h4><p>Na stránku nejvýš jeden: tah štětce přes hranu, nebo velký světlý Průnik přes hranu (hero).</p></div>
+      <div class="card"><h4>Text jako most</h4><p>Sekce končí větou, která otevírá další. U párových sekcí drobný šev z dvojice kruhů.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">Sekce se nikdy neanimují celé, pohyb je jen na detailu a jednou. Nepoužívat: vykukující obří nadpisy, parallax, opony. Živé ukázky jsou v <a href="prechody.html">prechody.html</a>.</p>
+
+    <h3>Bloky: tři typy ohraničení</h3>
+    <div class="grid3">
+      <div class="card"><h4>1 · Linkový blok</h4><p>Linka nahoře 2 px v barvě textu, bez pozadí. Pro skupiny krátkých informací, výhody, pravidla, pro/proti. Ano/ne s linkou zelenou/červenou. Takhle vypadají bloky v celém tomto manuálu.</p></div>
+      <div class="card"><h4>2 · Plocha</h4><p>Pozadí surface, linka 1 px, zaoblení 16 px (velké 20 px). Jen pro samostatný objekt: formulář, okno, lístek, náhled, ukázka.</p></div>
+      <div class="card"><h4>3 · Poznámka</h4><p>Tónované pozadí, bez rámečku, zaoblení 10 px. Pro upozornění nebo tip uprostřed textu, nejvýš jedna na sekci.</p></div>
+    </div>
+    <p class="note" style="margin-top:20px">Nevnořovat plochu do plochy, nekombinovat rámeček s tónovaným pozadím, žádné stíny ani boční proužky. Ukázky a kód jsou v <a href="ui-kit.html">UI kitu</a> v sekci Bloky.</p>
+
     <h3>Princip: jedna fialová věc</h3>
     <p>Na každé ploše (obrazovka, slide, stránka PDF) je fialově jen jedna věc: slovo, symbol, nebo odkaz. Jamabuki CTA se do toho nepočítá, je to akce. Výjimka: plně fialové plochy, kde je fialová pozadí a text bílý. Díky tomu zůstává fialová vzácná, a proto rozpoznatelná.</p>
   </div>
 </section>
 
-<section id="tokeny">
+<section id="japonsko">
   <div class="wrap">
     <span class="num">10</span>
+    <h2>Japonské prvky</h2>
+    <p class="lead">Edo murasaki je japonská barva. Značka z toho dělá tichou hru: každá stránka má svůj znak v Průnicích a každý podklad své přísloví.</p>
+
+    <h3>Znak podle stránky</h3>
+    <p>Bílý znak štětcovým písmem Yuji Syuku uprostřed symbolu. Po najetí nebo kliknutí vysvětlivka se čtením, významem a příslovím. Stojí nad patičkou vedle přísloví, v PDF na poslední straně. Pod 32 px symbol bez znaku.</p>
+    <div class="eggs" id="eggs"></div>
+
+    <h3 style="margin-top:56px">Přísloví</h3>
+    <p>Vždy japonsky, s výslovností a českým překladem. Na webu a v PDF nad patičkou, v karuselu, newsletteru a podpisu jako pečeť.</p>
+    <div class="grid3" style="grid-template-columns:repeat(auto-fit,minmax(300px,1fr));margin-top:24px">
+      <div class="prov-foot"><div><div class="jp" lang="ja">急がば回れ</div><div class="cz">Když spěcháš, jdi oklikou.</div><div class="ro">Isogaba maware</div></div></div>
+      <div class="prov-seal"><blockquote>Každé setkání je jedinečné.</blockquote><div class="row"><span class="hanko" lang="ja">縁</span><span><span lang="ja">一期一会</span>, Ichi-go ichi-e<br>Japonské přísloví</span></div></div>
+    </div>
+    <table class="jp-list"><tbody>
+      <tr><td lang="ja">一期一会</td><td>Ichi-go ichi-e<br>Každé setkání je jedinečné.</td><td>Úvod, O mně, podpis</td></tr>
+      <tr><td lang="ja">百聞は一見に如かず</td><td>Hyakubun wa ikken ni shikazu<br>Lepší jednou vidět než stokrát slyšet.</td><td>UX audit</td></tr>
+      <tr><td lang="ja">急がば回れ</td><td>Isogaba maware<br>Když spěcháš, jdi oklikou.</td><td>Strategie</td></tr>
+      <tr><td lang="ja">塵も積もれば山となる</td><td>Chiri mo tsumoreba yama to naru<br>I z prachu se nakonec stane hora.</td><td>Výkonnostní marketing, newsletter</td></tr>
+      <tr><td lang="ja">三人寄れば文殊の知恵</td><td>Sannin yoreba Monju no chie<br>Tři hlavy dohromady mají moudrost bódhisattvy.</td><td>Vedení týmu, workshopy</td></tr>
+      <tr><td lang="ja">七転び八起き</td><td>Nana korobi ya oki<br>Sedmkrát upadni, osmkrát vstaň.</td><td>Případové studie, karusel</td></tr>
+    </tbody></table>
+
+    <h3 style="margin-top:56px">E-mailový podpis</h3>
+    <p>Tabulky, systémové písmo, fotka 64 px (soubor 192 px) bez filtru, malý symbol se znakem 縁 jako PNG.</p>
+    <div style="max-width:520px;margin-top:20px"><div class="sig"><img src="../foto/2026/tz-podpis.jpg" alt="Tomáš Zahradník" width="64" height="64"><div><div class="n">Tomáš Zahradník</div><div class="r">Externí marketingový ředitel pro e-shopy</div><div><a href="tel:+420774587771">+420 774 587 771</a> · <a href="https://tomaszahradnik.com">tomaszahradnik.com</a></div><div style="margin-top:4px"><svg class="s" viewBox="0 0 200 200" aria-hidden="true" data-sym="縁"></svg> <a href="#">Rezervovat konzultaci</a></div></div></div></div>
+  </div>
+</section>
+
+<section id="tokeny">
+  <div class="wrap">
+    <span class="num">11</span>
     <h2>Tokeny pro vývoj</h2>
     <p>Nahrazují dosavadní proměnné <code>--primary: #6A4C93</code> a fonty Playfair Display + Inter Tight.</p>
 <pre><code>:root {
@@ -604,13 +733,13 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
   --tz-purple-800: #352645;  --tz-purple-900: #21172B;
   --tz-purple-950: #140E1A;
 
-  --tz-paper: #FAFAF8;  --tz-paper-alt: #F3F0F6;  --tz-line: #E4DEEA;
-  --tz-muted: #857D90;  --tz-text-2: #554D61;     --tz-ink: #1A1520;
+  --tz-bg: #FAFAF8;  --tz-surface-alt: #F3F0F6;  --tz-line: #E4DEEA;
+  --tz-text-3: #857D90;  --tz-text-2: #554D61;     --tz-text: #1A1520;
   --tz-cta: #F8B500;    --tz-cta-hover: #E0A300; /* jamabuki, text vždy ink */
 
   --tz-font-display: "Restart Ginger", "Geist", system-ui, sans-serif;
   --tz-font-text: "Geist", system-ui, sans-serif;
-  --tz-ginger-ff: "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
+  --tz-ginger-ff: "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
 }
 h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.03em; }
 .tz-logo { font-weight: 500; }</code></pre>
@@ -619,7 +748,7 @@ h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.0
 
 </main>
 
-<footer><div class="wrap">Brand manuál Tomáš Zahradník · v1.1 · prosinec 2026 · Restart Ginger © Superior Type (trial pro interní náhled)</div></footer>
+<footer><div class="wrap">Brand manuál Tomáš Zahradník · v1.0 finální · prosinec 2026 · Restart Ginger © Superior Type (trial pro interní náhled)</div></footer>
 
 <script>
 (function () {
@@ -645,10 +774,10 @@ h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.0
     return '<div class="sw" style="background:' + hex + ';color:' + fg + '"><b>' + name + '</b>' + hex + '<br>' + cr(hex,'#FAFAF8') + ' : 1</div>'; }
   var scale = [['50','#F7F5F9'],['100','#EDE9F2'],['200','#D8CFE2'],['300','#BCACCD'],['400','#9D86B7'],['500','#745399'],['600','#5D427A'],['700','#493460'],['800','#352645'],['900','#21172B'],['950','#140E1A']];
   document.getElementById('scale').innerHTML = scale.map(function (s) { return sw(s[0], s[1]); }).join('');
-  var neu = [['paper','#FAFAF8'],['paper-alt','#F3F0F6'],['line','#E4DEEA'],['muted','#857D90'],['text-2','#554D61'],['ink','#1A1520']];
+  var neu = [['bg','#FAFAF8'],['surface-alt','#F3F0F6'],['line','#E4DEEA'],['text-3','#857D90'],['text-2','#554D61'],['text','#1A1520']];
   document.getElementById('neutrals').innerHTML = neu.map(function (s) { return sw(s[0], s[1]); }).join('');
 
-  var sets = [['ss01 · a','a á'],['ss02 · f','f'],['ss03 · g','g'],['ss04 · l','l ľ'],['ss05 · t','t ť'],['ss06 · u','u ů'],['ss07 · 4','4'],['ss08 · &','&amp;'],['ss09 · tečky (nepoužívat)','i. ä:']];
+  var sets = [['ss01 · a (nepoužívat)','a á'],['ss02 · f','f'],['ss03 · g','g'],['ss04 · l','l ľ'],['ss05 · t','t ť'],['ss06 · u','u ů'],['ss07 · 4','4'],['ss08 · &','&amp;'],['ss09 · tečky (nepoužívat)','i. ä:']];
   document.getElementById('ss-grid').innerHTML = sets.map(function (s) {
     return '<div class="ss-cell"><div class="g"><span class="off">' + s[1] + '</span> <span class="on" style="font-feature-settings:\'' + s[0].slice(0,4) + '\' 1">' + s[1] + '</span></div><small>' + s[0] + '</small></div>';
   }).join('');
@@ -667,14 +796,12 @@ h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.0
   var ROSE = '<svg class="tz-rose" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50.0" cy="33.0" r="23" style="--dx:-0.0px;--dy:7.0px"/><circle cx="66.2" cy="44.7" r="23" style="--dx:-6.7px;--dy:2.2px"/><circle cx="60.0" cy="63.8" r="23" style="--dx:-4.1px;--dy:-5.7px"/><circle cx="40.0" cy="63.8" r="23" style="--dx:4.1px;--dy:-5.7px"/><circle cx="33.8" cy="44.7" r="23" style="--dx:6.7px;--dy:2.2px"/></svg>';
   document.querySelectorAll('.btn:not(.ghost)').forEach(function (b) { if (!b.querySelector('.tz-rose')) b.insertAdjacentHTML('afterbegin', ROSE); });
 
-  var fonts = [['Geist','"Geist"'],['General Sans','"General Sans"'],['Satoshi','"Satoshi"'],['Switzer','"Switzer"'],['Instrument Sans','"Instrument Sans"'],['Hanken Grotesk','"Hanken Grotesk"']];
-  var pick = document.getElementById('pick'), pair = document.getElementById('pair');
-  pick.innerHTML = fonts.map(function (f, i) { return '<button type="button" aria-pressed="' + (i === 0) + '" data-f=\'' + f[1] + '\' style="font-family:' + f[1].replace(/"/g, "'") + ', sans-serif">' + f[0] + '</button>'; }).join('');
-  pick.addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b) return;
-    pick.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); });
-    pair.style.setProperty('--pair-font', b.dataset.f + ', system-ui, sans-serif');
-  });
+  var root = document.documentElement;
+  function setTheme(m) { if (m === 'auto') root.removeAttribute('data-theme'); else root.setAttribute('data-theme', m); document.querySelectorAll('.theme-sw button').forEach(function (b) { b.setAttribute('aria-pressed', b.dataset.t === m); }); try { localStorage.setItem('tz-theme', m); } catch (e) {} }
+  var saved = 'auto'; try { saved = localStorage.getItem('tz-theme') || 'auto'; } catch (e) {}
+  setTheme(saved);
+  document.querySelectorAll('.theme-sw button').forEach(function (b) { b.addEventListener('click', function () { setTheme(b.dataset.t); }); });
+
 })();
 </script>
 <script>
@@ -683,6 +810,18 @@ h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.0
   var re1 = /(^|[\s\u00A0(„])([AaIiKkOoSsUuVvZz])\s+/g, re2 = /(\d)\s+(?=(Kč|%|h|min|mil\.|tis\.|px|mm|let)\b)/g;
   var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /^(SCRIPT|STYLE|PRE|CODE)$/.test(n.parentNode.nodeName) ? 2 : 1; } });
   var n; while ((n = w.nextNode())) { var t = n.nodeValue.replace(re1, '$1$2\u00A0').replace(re1, '$1$2\u00A0').replace(re2, '$1\u00A0'); if (t !== n.nodeValue) n.nodeValue = t; }
+})();
+</script>
+<script>
+(function(){
+const C=[[100,66],[132.3,89.5],[120,127.5],[80,127.5],[67.7,89.5]];
+const sym=k=>C.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="46" fill="#745399" fill-opacity=".28"/>`).join('')+(k?`<text x="100" y="117" text-anchor="middle" font-family="Yuji Syuku" font-size="46" fill="#fff">${k}</text>`:'');
+document.querySelectorAll('[data-sym]').forEach(e=>e.innerHTML=sym(e.dataset.sym));
+const E=[['縁','en','vazba, šťastné setkání','Úvod','一期一会 Každé setkání je jedinečné.'],['間','ma','prostor mezi','O mně','Mezi lidmi a čísly je místo, kde vzniká strategie.'],['見','mi','vidět','UX audit','百聞は一見に如かず Lepší jednou vidět než stokrát slyšet.'],['道','michi','cesta','Strategie','急がば回れ Když spěcháš, jdi oklikou.'],['積','tsumu','vršit, střádat','Výkonnostní marketing','塵も積もれば山となる I z prachu se stane hora.'],['和','wa','souhra, harmonie','Vedení týmu','三人寄れば文殊の知恵 Tři hlavy mají moudrost bódhisattvy.'],['起','oki','vstát','Případové studie','七転び八起き Sedmkrát upadni, osmkrát vstaň.'],['結','musubi','spojit, uzel','Kontakt','Každá spolupráce začíná jedním uzlem.']];
+const el=document.getElementById('eggs');
+el.innerHTML=E.map(([k,r,m,pg,pr],i)=>`<div><span class="egg"><button type="button" aria-describedby="jt${i}" aria-label="Znak ${k}, ${m}"><svg viewBox="0 0 200 200" aria-hidden="true">${sym(k)}</svg></button><span class="tip" role="tooltip" id="jt${i}"><b lang="ja">${k}</b>${r}: ${m}<i>${pr}</i></span></span><div class="pg">${pg}<span>${k} ${r}</span></div></div>`).join('');
+el.querySelectorAll('.egg button').forEach(b=>b.addEventListener('click',()=>{const e=b.parentElement;el.querySelectorAll('.egg.open').forEach(x=>x!==e&&x.classList.remove('open'));e.classList.toggle('open');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')el.querySelectorAll('.egg.open').forEach(x=>x.classList.remove('open'));});
 })();
 </script>
 </body>

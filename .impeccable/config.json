@@ -1,0 +1,386 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "prototypy/co-na-web.html"
+        ],
+        "createdAt": "2026-11-30T19:07:12.684Z",
+        "reason": "contrast 6.8:1 and 16:1 — both pass WCAG AA 4.5:1; tool false positive"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/co-na-web.html"
+        ],
+        "createdAt": "2026-11-30T19:07:17.913Z",
+        "reason": "bar has no h-padding by design — parent .w wrapper provides max(16px,safe-area-inset) padding; intentional"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/workshop-claude-code.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.658Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/web-neprodava.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.682Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/vyplati-se-marketing.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.704Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/ux-vyzkum.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.725Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/ux-audit.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.752Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/uvodni-hovor.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.772Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/tozame.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.794Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/sluzby-a-z.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.816Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/skinners.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.839Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/s-cim-pomuzu.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.862Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/publikacni-plan.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.879Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/projektove-rizeni.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.901Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/pripadovky.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.921Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/ppc-ai.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.941Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/poznamky.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.962Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/podminky-predplatneho.html"
+        ],
+        "createdAt": "2026-11-30T19:30:00.981Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; outer container gets no direct padding by design"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "webinar-kruh-eshoparu/index.html"
+        ],
+        "createdAt": "2026-11-30T21:53:32.717Z",
+        "reason": "Brand: fialová je předepsaná primární barva v CLAUDE.md (--primary #6A4C93) a brand-context.md"
+      },
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "webinar/slidy/index.html"
+        ],
+        "createdAt": "2026-11-30T21:55:02.493Z",
+        "reason": "Claude: .help/.counter text #8a8196 sits on #120E18 page background (~5.3:1); checker assumes light background"
+      },
+      {
+        "rule": "overused-font",
+        "value": "inter",
+        "createdAt": "2026-11-30T21:56:26.370Z",
+        "reason": "Project CLAUDE.md mandates Inter Tight as brand UI font"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "webinar"
+        ],
+        "createdAt": "2026-11-30T21:56:39.826Z",
+        "reason": "Project CLAUDE.md brand: purple #6A4C93 palette is the owner's identity"
+      },
+      {
+        "rule": "italic-serif-display",
+        "value": "*",
+        "files": [
+          "webinar"
+        ],
+        "createdAt": "2026-11-30T21:56:39.856Z",
+        "reason": "Matches existing brand pattern on dev/ site (h1 em, .tz-label)"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          "webinar"
+        ],
+        "createdAt": "2026-11-30T21:56:39.881Z",
+        "reason": "Matches existing brand pattern on dev/ site (h1 em, .tz-label)"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          "webinar"
+        ],
+        "createdAt": "2026-11-30T21:56:39.901Z",
+        "reason": "Matches existing brand pattern on dev/ site (h1 em, .tz-label)"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          "webinar/slidy/index.html"
+        ],
+        "createdAt": "2026-11-30T21:56:39.921Z",
+        "reason": "Slide deck: each slide is independent, card titles not a document outline"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "dev/audit/_sablona/index.html"
+        ],
+        "createdAt": "2026-12-01T16:10:26.065Z",
+        "reason": "CLAUDE.md prescribes brand palette #6A4C93 for all projects; same purple as rest of dev/ site"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "dev/audit/bazaroveregaly-9f83/index.html"
+        ],
+        "createdAt": "2026-12-01T16:14:59.684Z",
+        "reason": "CLAUDE.md prescribes brand palette #6A4C93; copy of audit template already exempted"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/pl-plan.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.300Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/ochrana-udaju.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.323Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/obsah-fb-ig.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.343Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/o-mne.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.362Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/newsletter.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.381Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/movle.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.401Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/mene-rutiny.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.420Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/marketing-bez-vedeni.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.440Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/lyopotraviny.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.460Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          "prototypy/d/lifechi.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.480Z",
+        "reason": "full-width colored bar + padded .in inner wrapper — intentional pattern from proto.css; same as other prototypy/d/ files already suppressed"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "webinar/slidy/index.html"
+        ],
+        "createdAt": "2026-12-01T19:27:42.499Z",
+        "reason": "brand primary color #6A4C93 defined in CLAUDE.md CSS conventions — established brand palette, not AI-generated; 53 false positives all same rule"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "dev/audit/tibira-445f/index.html"
+        ],
+        "createdAt": "2026-12-01T19:44:14.817Z",
+        "reason": "CLAUDE.md prescribes brand palette #6A4C93; copy of exempted audit template"
+      },
+      {
+        "rule": "ai-color-palette",
+        "value": "*",
+        "files": [
+          "rebranding/typo-smery.html"
+        ],
+        "createdAt": "2026-12-01T20:54:16.050Z",
+        "reason": "user confirmed: fialová #6A4C93 je jeho brandová barva, chce ji zachovat"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist",
+        "createdAt": "2026-12-02T12:55:48.753Z",
+        "reason": "user confirmed: Tomáš schválil Geist jako vedlejší písmo 2026-12-02"
+      },
+      {
+        "rule": "overused-font",
+        "value": "geist mono",
+        "createdAt": "2026-12-02T15:43:34.186Z",
+        "reason": "user confirmed: Geist schválen 2026-12-02, Geist Mono je jeho součást pro kód"
+      }
+    ]
+  }
+}

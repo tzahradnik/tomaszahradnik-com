@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Japonské prvky – návrhy</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Shippori+Mincho:wght@500;700&family=Yuji+Syuku&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Restart Ginger"; src: url("fonts/RestartGinger-SuperVariable_Trial.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --tz-bg:#FAFAF8; --tz-surface:#FFFFFF; --tz-surface-alt:#F7F5F9; --tz-line:#E6E0EC; --tz-line-strong:#D8CFE2;
+  --tz-text:#1A1520; --tz-text-2:#4A4152; --tz-text-3:#6E6478; --tz-brand:#745399; --tz-marker:#D8CFE2;
+  --ease:cubic-bezier(.23,1,.32,1);
+  --ginger:"Restart Ginger", Georgia, serif; --geist:"Geist", system-ui, sans-serif;
+  --mincho:"Shippori Mincho", serif; --brush:"Yuji Syuku", serif;
+}
+* { box-sizing:border-box; margin:0; }
+body { background:var(--tz-bg); color:var(--tz-text); font:17px/1.6 var(--geist); text-wrap:pretty; }
+h1,h2,h3 { font-family:var(--ginger); font-weight:500; letter-spacing:-.02em; line-height:1.1; font-feature-settings:"ss02","ss03","ss04","ss05","ss06","ss07","ss08"; text-wrap:balance; }
+h1 { font-size:clamp(40px,6vw,64px); }
+h2 { font-size:clamp(30px,4vw,44px); margin-bottom:12px; }
+h3 { font-size:24px; margin-bottom:6px; }
+.wrap { max-width:1120px; margin:0 auto; padding:0 24px; }
+header { padding:72px 0 48px; }
+.lead { font-size:19px; color:var(--tz-text-2); max-width:62ch; margin-top:16px; }
+section { padding:56px 0; border-top:1px solid var(--tz-line); }
+.grid { display:grid; gap:24px; grid-template-columns:repeat(auto-fill,minmax(240px,1fr)); margin-top:32px; }
+.opt { border-top:2px solid var(--tz-text); padding-top:16px; }
+.opt p { color:var(--tz-text-2); font-size:15px; }
+.opt .tag { font-weight:600; font-size:15px; color:var(--tz-brand); }
+.stage { aspect-ratio:1; display:grid; place-items:center; background:var(--tz-surface); border:1px solid var(--tz-line); border-radius:16px; margin-bottom:14px; position:relative; overflow:hidden; }
+.stage.dark { background:linear-gradient(150deg,#3B2851,#745399 60%,#9D86B7); border:0; }
+.stage svg { width:72%; height:auto; }
+.note { font-size:15px; color:var(--tz-text-3); margin-top:24px; max-width:70ch; }
+/* přísloví */
+.prov { display:grid; grid-template-columns:auto 1fr; gap:4px 24px; align-items:center; padding:28px 0; border-bottom:1px solid var(--tz-line); }
+.prov .jp { grid-row:span 3; font-family:var(--mincho); font-weight:700; font-size:clamp(26px,3.2vw,38px); color:var(--tz-brand); writing-mode:vertical-rl; line-height:1.1; min-height:5.5em; }
+.prov .ro { font-size:14px; color:var(--tz-text-3); }
+.prov .cz { font-family:var(--ginger); font-size:24px; line-height:1.25; font-feature-settings:"ss02","ss03","ss04","ss05","ss06","ss07","ss08"; }
+.prov .ctx { font-size:15px; color:var(--tz-text-2); }
+.prov .ctx b { font-weight:600; color:var(--tz-text); }
+/* umístění */
+.place { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); margin-top:32px; }
+.foot-demo { background:#1A1520; color:#F3F0F6; border-radius:16px; padding:32px; position:relative; overflow:hidden; min-height:260px; }
+.foot-demo .jp { font-family:var(--brush); font-size:44px; line-height:1; color:#BCACCD; }
+.foot-demo .cz { font-family:var(--ginger); font-size:22px; margin-top:14px; }
+.foot-demo .ro { font-size:13px; color:#A79CB3; margin-top:6px; }
+.foot-demo .bg { position:absolute; right:-40px; bottom:-40px; width:200px; opacity:.5; }
+.side-demo { background:var(--tz-surface); border:1px solid var(--tz-line); border-radius:16px; padding:32px; display:grid; grid-template-columns:1fr auto; gap:24px; min-height:260px; }
+.side-demo .vert { writing-mode:vertical-rl; font-family:var(--mincho); font-size:22px; color:var(--tz-brand); letter-spacing:.2em; border-left:1px solid var(--tz-line); padding-left:16px; }
+.side-demo h3 { font-size:28px; }
+.side-demo p { color:var(--tz-text-2); font-size:15px; margin-top:8px; }
+.seal-demo { background:var(--tz-surface-alt); border-radius:16px; padding:32px; display:flex; flex-direction:column; justify-content:space-between; min-height:260px; }
+.seal-demo blockquote { font-family:var(--ginger); font-size:24px; line-height:1.25; }
+.seal-demo .row { display:flex; align-items:center; gap:14px; font-size:14px; color:var(--tz-text-3); }
+.hanko { width:52px; height:52px; border:2px solid var(--tz-brand); border-radius:6px; display:grid; place-items:center; font-family:var(--mincho); font-weight:700; font-size:30px; color:var(--tz-brand); transform:rotate(-3deg); flex:none; }
+.filters { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(200px,1fr)); margin-top:32px; }
+.fx { position:relative; aspect-ratio:4/5; border-radius:16px; overflow:hidden; background:#F3EFE6; }
+.fx img { width:100%; height:100%; object-fit:cover; display:block; }
+.fx.soft img { filter:url(#f-soft); }
+.fx.riso img { filter:url(#f-riso); }
+.fx.sumi img { filter:url(#f-sumi); mix-blend-mode:multiply; }
+.fx.night img { filter:url(#f-night); }
+.fx.tint img { filter:brightness(1.35) saturate(.5) contrast(.95); }
+.fx.tint::after { content:""; position:absolute; inset:0; background:#745399; mix-blend-mode:color; opacity:.35; }
+.fx.paper::after { content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:multiply; opacity:.9; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='p'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.035' numOctaves='4' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 .93 0 0 0 0 .9 0 0 0 0 .86 0 0 0 -1.2 1.25'/%3E%3C/filter%3E%3Crect width='240' height='240' filter='url(%23p)'/%3E%3C/svg%3E"); }
+.fx.grain::before { content:""; position:absolute; inset:0; z-index:1; pointer-events:none; mix-blend-mode:overlay; opacity:.6; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='2' seed='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
+/* podpisy */
+.sigs { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(320px,1fr)); margin-top:32px; }
+.mail { background:#fff; border:1px solid var(--tz-line); border-radius:12px; padding:24px 24px 28px; font-family:Helvetica, Arial, sans-serif; font-size:14px; line-height:1.5; color:#1A1520; }
+.mail .hi { color:#4A4152; margin-bottom:18px; }
+.mail a { color:#745399; }
+.sig-name { font-weight:700; font-size:16px; }
+.sig-role { color:#6E6478; }
+.sig-a { border-top:2px solid #745399; padding-top:12px; width:fit-content; }
+.sig-b { display:flex; gap:14px; align-items:center; }
+.sig-b img { width:64px; height:64px; border-radius:50%; object-fit:cover; }
+.sig-b .sym { width:22px; vertical-align:-5px; }
+.sig-c { border-left:3px solid #D8CFE2; padding-left:14px; }
+.sig-c .jp { font-family:"Shippori Mincho", serif; color:#745399; font-size:15px; margin-top:10px; }
+.sig-c .jp span { font-family:Helvetica, Arial, sans-serif; color:#6E6478; font-size:13px; }
+.sig-logo { font-family:var(--ginger); font-weight:500; letter-spacing:-.03em; font-size:20px; font-feature-settings:"ss02","ss03","ss04","ss05","ss06","ss07","ss08"; }
+/* easter egg znak */
+.egg { position:relative; display:inline-grid; }
+.egg button { all:unset; cursor:pointer; width:72px; height:72px; display:grid; place-items:center; border-radius:50%; }
+.egg button:focus-visible { outline:2px solid var(--tz-brand); outline-offset:4px; }
+.egg svg { width:72px; height:72px; transition:transform .2s var(--ease); }
+@media (hover:hover){ .egg button:hover svg { transform:rotate(-8deg) scale(1.06); } }
+.egg button:active svg { transform:scale(.97); }
+.egg .tip { position:absolute; left:50%; bottom:calc(100% + 12px); width:260px; transform:translate(-50%,4px); opacity:0; pointer-events:none; background:#1A1520; color:#F3F0F6; border-radius:12px; padding:14px 16px; font-size:14px; line-height:1.5; transition:opacity .18s var(--ease), transform .18s var(--ease); z-index:5; }
+.egg .tip b { font-family:var(--brush); font-weight:400; font-size:28px; color:#BCACCD; display:block; line-height:1; margin-bottom:6px; }
+.egg .tip i { font-style:normal; color:#A79CB3; display:block; margin-top:6px; }
+@media (hover:hover){ .egg:hover .tip { opacity:1; transform:translate(-50%,0); } }
+.egg.open .tip, .egg:focus-within .tip { opacity:1; transform:translate(-50%,0); }
+.eggs { display:grid; gap:32px 24px; grid-template-columns:repeat(auto-fill,minmax(170px,1fr)); margin-top:120px; }
+.eggs .pg { font-weight:600; font-size:15px; margin-top:8px; }
+.eggs .pg span { display:block; font-weight:400; color:var(--tz-text-3); }
+/* fotky */
+.photos { display:grid; gap:24px; grid-template-columns:repeat(auto-fit,minmax(240px,1fr)); margin-top:32px; }
+.ph { position:relative; aspect-ratio:4/5; border-radius:16px; overflow:hidden; background:#1A1520; }
+.ph img { width:100%; height:100%; object-fit:cover; display:block; }
+.ph.tone img { filter:grayscale(1) brightness(1.25) contrast(1.05); }
+.ph.tone::after { content:""; position:absolute; inset:0; background:#745399; mix-blend-mode:color; opacity:.55; }
+.ph.duo img { filter:grayscale(1) brightness(1.6) contrast(1.1); }
+.ph.duo::before { content:""; position:absolute; inset:0; background:#3B2851; mix-blend-mode:lighten; z-index:1; }
+.ph.duo::after { content:""; position:absolute; inset:0; background:#D8CFE2; mix-blend-mode:multiply; }
+.ph.washi img { filter:url(#f-washi); }
+.ph.washi::before { content:""; position:absolute; inset:0; z-index:1; mix-blend-mode:multiply; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='260' height='260'%3E%3Cfilter id='w'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.02 .06' numOctaves='5' seed='11'/%3E%3CfeColorMatrix values='0 0 0 0 .78 0 0 0 0 .72 0 0 0 0 .66 0 0 0 -2 1.3'/%3E%3C/filter%3E%3Crect width='260' height='260' filter='url(%23w)'/%3E%3C/svg%3E"); }
+.ph.washi::after { content:""; position:absolute; inset:0; z-index:2; mix-blend-mode:multiply; opacity:.4; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='turbulence' baseFrequency='.05 .09' numOctaves='3' seed='5'/%3E%3CfeColorMatrix values='0 0 0 0 .7 0 0 0 0 .64 0 0 0 0 .6 0 0 0 -3 1.2'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23f)'/%3E%3C/svg%3E"); }
+.thumbs { display:flex; gap:12px; flex-wrap:wrap; margin-top:24px; }
+.thumbs .ph { width:120px; border-radius:10px; }
+@media (prefers-reduced-motion:no-preference){ .stage svg text { transition:opacity .2s var(--ease); } }
+</style>
+</head>
+<body>
+<header class="wrap">
+  <h1>Japonské prvky.<br>Návrhy před finalizací.</h1>
+  <p class="lead">Znaky v Průnicích, přísloví, fotky a e-mailový podpis. Rozhodnuté: štětec, znak podle stránky, přísloví kombinovat podle formátu, podpis s fotkou.</p>
+</header>
+
+<section>
+  <div class="wrap">
+    <h2>Znak v Průnicích</h2>
+    <p class="lead">Znak sedí v místě, kde se překrývá všech pět kruhů. Symbol tak dostane význam, který jde vyslovit.</p>
+    <div class="grid" id="kanji"></div>
+    <h3 style="margin-top:56px">Jak znak vykreslit</h3>
+    <div class="grid" id="styles"></div>
+    <p class="note">Znaky ověř s rodilým mluvčím nebo kaligrafem, než půjdou do loga. Písmo Shippori Mincho a Yuji Syuku jsou z Google Fonts (OFL), dají se použít komerčně. Doporučuji 間: je krátký, čitelný i v malé velikosti a jeho význam (prostor mezi) přesně popisuje Průniky.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Přísloví na každé stránce</h2>
+    <p class="lead">Každá stránka a každý podklad má jedno přísloví, které sedí k obsahu. Vždy japonsky, výslovnost a český překlad, nikdy bez překladu.</p>
+    <div id="provs" style="margin-top:16px"></div>
+    <h3 style="margin-top:56px">Kde přísloví stojí</h3>
+    <div class="place">
+      <div><div class="foot-demo"><div class="jp">急がば回れ</div><div class="cz">Když spěcháš, jdi oklikou.</div><div class="ro">Isogaba maware</div><svg class="bg" viewBox="0 0 200 200" aria-hidden="true" id="footsym"></svg></div>
+        <div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">A Patička</span><p>Na webu nad patičkou, v PDF na poslední straně. Štětcové písmo, klidné a velké.</p></div></div>
+      <div><div class="side-demo"><div><h3>Marketingová strategie</h3><p>Nejdřív si ujasníme, kam jdete. Pak teprve kanály a rozpočet.</p></div><div class="vert">急がば回れ</div></div>
+        <div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">B Svislý okraj</span><p>Svisle u nadpisu stránky, překlad v popisku po najetí a v patičce. Nejvíc japonské, ale méně čitelné.</p></div></div>
+      <div><div class="seal-demo"><blockquote>Když spěcháš, jdi oklikou.</blockquote><div class="row"><span class="hanko">間</span><span>急がば回れ, Isogaba maware<br>Japonské přísloví</span></div></div>
+        <div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">C Pečeť</span><p>Překlad jako hlavní text, japonsky drobně vedle pečeti se znakem. Nejčitelnější, hodí se do karuselu a newsletteru.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Znak podle stránky</h2>
+    <p class="lead">Každá stránka má vlastní znak v Průnicích. Po najetí nebo kliknutí se ukáže vysvětlivka a přísloví. Malé překvapení pro ty, kdo si hrají.</p>
+    <div class="eggs" id="eggs"></div>
+    <p class="note">Symbol se znakem stojí jako podpis stránky: na webu nad patičkou vedle přísloví, v PDF na poslední straně. Ovládá se klávesnicí (Tab, Enter) a vysvětlivka je čitelná i čtečkou obrazovky.</p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Fotky v barvě značky</h2>
+    <p class="lead">Čtyři nové fotky (<code>foto/2026/</code>) ve třech úpravách. Úprava je jen CSS, originál zůstává.</p>
+    <div class="photos">
+      <div><div class="ph tone"><img src="../foto/2026/tz-4.jpg" alt="" width="1066" height="1600"></div><div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">A Fialový tón (vybráno)</span><p>Černobílá fotka zabarvená edo murasaki. Nejjednodušší, drží se i na tmavém pozadí.</p></div></div>
+      <div><div class="ph duo"><img src="../foto/2026/tz-4.jpg" alt="" width="1066" height="1600"></div><div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">B Duotón</span><p>Stíny tmavě fialové, světla levandulová. Plakátovější, hodí se do karuselu.</p></div></div>
+      <div><div class="ph washi"><img src="../foto/2026/tz-4.jpg" alt="" width="1066" height="1600"></div><div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">C Japonský papír</span><p>Fotka vytištěná fialovou na krémový papír washi se skvrnami a vlákny. Nejvíc ladí se štětcovými znaky.</p></div></div>
+    </div>
+    <div class="thumbs" id="thumbs" data-fx="tone"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>Další filtry</h2>
+    <p class="lead">Mapování tónů místo prostého obarvení: tmavé fotky nejdřív zesvětlím, pak stíny, středy a světla dostanou barvy značky. Textura papíru je teď vláknitá skvrna, ne pruhy.</p>
+    <div class="filters" id="filters"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <h2>E-mailový podpis</h2>
+    <p class="lead">Vybraná varianta s fotkou. Tabulky, systémové písmo, fotka 96 × 96 px (soubor 192 px pro ostré displeje).</p>
+    <div class="sigs">
+      <div><div class="mail"><p class="hi">Díky, ozvu se do čtvrtka.</p>
+        <div class="sig-b"><img src="../foto/2026/tz-podpis.jpg" alt="Tomáš Zahradník" width="64" height="64"><div><div class="sig-name">Tomáš Zahradník</div><div class="sig-role">Externí marketingový ředitel pro e-shopy</div><div><a href="tel:+420774587771">+420 774 587 771</a> · <a href="#">tomaszahradnik.com</a></div><div style="margin-top:4px"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true" data-sym="縁"></svg> <a href="#">Rezervovat konzultaci</a></div></div></div></div>
+        <div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">Světlý</span><p>Fotka bez filtru, v podpisu má být vidět obličej.</p></div></div>
+      <div><div class="mail" style="background:#1E1726;border-color:#2E2538;color:#F3F0F6"><p class="hi" style="color:#C9C0D3">Díky, ozvu se do čtvrtka.</p>
+        <div class="sig-b"><img src="../foto/2026/tz-podpis.jpg" alt="Tomáš Zahradník" width="64" height="64"><div><div class="sig-name">Tomáš Zahradník</div><div class="sig-role" style="color:#A79CB3">Externí marketingový ředitel pro e-shopy</div><div><a style="color:#BCACCD" href="tel:+420774587771">+420 774 587 771</a> · <a style="color:#BCACCD" href="#">tomaszahradnik.com</a></div><div style="margin-top:4px"><svg class="sym" viewBox="0 0 200 200" aria-hidden="true" data-sym="縁"></svg> <a style="color:#BCACCD" href="#">Rezervovat konzultaci</a></div></div></div></div>
+        <div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">Tmavý režim klienta</span><p>Kontrola, jak podpis vypadá v tmavém Gmailu a Apple Mailu.</p></div></div>
+    </div>
+  </div>
+</section>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+ <filter id="f-washi" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".5"/><feFuncG type="gamma" exponent=".5"/><feFuncB type="gamma" exponent=".5"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".2 .48 .95"/><feFuncG type="table" tableValues=".13 .36 .92"/><feFuncB type="table" tableValues=".28 .6 .87"/></feComponentTransfer></filter>
+ <filter id="f-soft" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".6"/><feFuncG type="gamma" exponent=".6"/><feFuncB type="gamma" exponent=".6"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".23 .46 .85 .98"/><feFuncG type="table" tableValues=".16 .33 .81 .98"/><feFuncB type="table" tableValues=".32 .6 .89 .97"/></feComponentTransfer></filter>
+ <filter id="f-riso" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".55"/><feFuncG type="gamma" exponent=".55"/><feFuncB type="gamma" exponent=".55"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".45 .98"/><feFuncG type="table" tableValues=".33 .98"/><feFuncB type="table" tableValues=".6 .97"/></feComponentTransfer></filter>
+ <filter id="f-sumi" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".5"/><feFuncG type="gamma" exponent=".5"/><feFuncB type="gamma" exponent=".5"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".1 .1 .45 .95 .95"/><feFuncG type="table" tableValues=".08 .08 .33 .94 .94"/><feFuncB type="table" tableValues=".13 .13 .6 .9 .9"/></feComponentTransfer></filter>
+ <filter id="f-night" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"/><feComponentTransfer><feFuncR type="gamma" exponent=".65"/><feFuncG type="gamma" exponent=".65"/><feFuncB type="gamma" exponent=".65"/></feComponentTransfer><feComponentTransfer><feFuncR type="table" tableValues=".1 .45 .96 .97"/><feFuncG type="table" tableValues=".08 .33 .88 .95"/><feFuncB type="table" tableValues=".13 .6 .74 .9"/></feComponentTransfer></filter>
+</svg>
+<script>
+const C=[[100,66],[132.3,89.5],[120,127.5],[80,127.5],[67.7,89.5]];
+function sym(k,o={}){
+  const fill=o.fill||'#745399', op=o.op||.28, ink=o.ink||'#fff', font=o.font||'Yuji Syuku', w=o.w||400, size=o.size||46;
+  let s=C.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="46" fill="${fill}" fill-opacity="${op}"/>`).join('');
+  if(k&&!o.noText) s+=`<text x="100" y="${101+size*.35}" text-anchor="middle" font-family="${font}" font-weight="${w}" font-size="${size}" fill="${ink}">${k}</text>`;
+  return s;
+}
+document.querySelectorAll('[data-sym]').forEach(e=>e.innerHTML=sym(e.dataset.sym,{size:44}));
+document.getElementById('footsym').innerHTML=sym('',{fill:'#fff',op:.12});
+const K=[
+ ['間','ma','Prostor mezi. Pauza, která dává věcem smysl. Přesně to, co Průniky kreslí.'],
+ ['縁','en','Vazba mezi lidmi, šťastné setkání. Sedí k „s lidmi, ne jen s čísly“.'],
+ ['和','wa','Harmonie, souhra týmu. Klidný, ale obecnější.'],
+ ['道','dō','Cesta. Strategie jako cesta, ne jednorázová kampaň. Častý, méně osobitý.'],
+];
+document.getElementById('kanji').innerHTML=K.map(([k,r,t])=>`<div><div class="stage"><svg viewBox="0 0 200 200" role="img" aria-label="Průniky se znakem ${k}">${sym(k)}</svg></div><div class="opt"><span class="tag">${k} ${r}</span><p>${t}</p></div></div>`).join('');
+const S=[
+ ['Mincho',sym('間',{font:'Shippori Mincho',w:700,size:40}),'','Tenké patkové písmo, zamítnuto ve prospěch štětce.'],
+ ['Štětec (vybráno)',sym('間'),'','Kaligrafický tah, ladí se zvýrazňovačem. Pod 32 px použij verzi bez znaku.'],
+ ['Na gradientu',sym('間',{fill:'#fff',op:.22,ink:'#fff'}),'dark','Inverzní verze pro edo gradient a tmavé plochy.'],
+ ['Pečeť vedle',sym(''),'','Symbol beze změny, znak samostatně jako pečeť (hanko). Logo zůstane čisté, znak se používá jen jako podpis podkladu.'],
+];
+document.getElementById('styles').innerHTML=S.map(([n,s,c,t],i)=>`<div><div class="stage ${c}"><svg viewBox="0 0 200 200" aria-hidden="true">${s}</svg>${i===3?'<span class="hanko" style="position:absolute;right:20px;bottom:20px">間</span>':''}</div><div class="opt"><span class="tag">${n}</span><p>${t}</p></div></div>`).join('');
+const P=[
+ ['一期一会','Ichi-go ichi-e','Každé setkání je jedinečné.','<b>Úvod a O mně.</b> Každá spolupráce je jiná, nejedu podle šablony.'],
+ ['百聞は一見に如かず','Hyakubun wa ikken ni shikazu','Lepší jednou vidět než stokrát slyšet.','<b>UX audit.</b> Díváme se, co zákazníci na webu skutečně dělají.'],
+ ['急がば回れ','Isogaba maware','Když spěcháš, jdi oklikou.','<b>Strategie.</b> Nejdřív směr, potom kampaně.'],
+ ['塵も積もれば山となる','Chiri mo tsumoreba yama to naru','I z prachu se nakonec stane hora.','<b>Výkonnostní marketing, newsletter.</b> Malá zlepšení se sčítají.'],
+ ['三人寄れば文殊の知恵','Sannin yoreba Monju no chie','Tři hlavy dohromady mají moudrost bódhisattvy.','<b>Vedení týmu, workshopy.</b> Řešení vzniká s lidmi.'],
+ ['七転び八起き','Nana korobi ya oki','Sedmkrát upadni, osmkrát vstaň.','<b>Případové studie, karusel „Nepříjemné pravdy“.</b> Chyby patří k růstu.'],
+];
+document.getElementById('provs').innerHTML=P.map(([j,r,c,x])=>`<div class="prov"><div class="jp" lang="ja">${j}</div><div class="cz">${c}</div><div class="ro">${r}</div><div class="ctx">${x}</div></div>`).join('');
+const E=[
+ ['縁','en','vazba, šťastné setkání','Úvod','一期一会 Každé setkání je jedinečné.'],
+ ['間','ma','prostor mezi','O mně','Mezi lidmi a čísly je místo, kde vzniká strategie.'],
+ ['見','mi','vidět','UX audit','百聞は一見に如かず Lepší jednou vidět než stokrát slyšet.'],
+ ['道','michi','cesta','Strategie','急がば回れ Když spěcháš, jdi oklikou.'],
+ ['積','tsumu','vršit, střádat','Výkonnostní marketing','塵も積もれば山となる I z prachu se stane hora.'],
+ ['和','wa','souhra, harmonie','Vedení týmu','三人寄れば文殊の知恵 Tři hlavy mají moudrost bódhisattvy.'],
+ ['起','oki','vstát','Případové studie','七転び八起き Sedmkrát upadni, osmkrát vstaň.'],
+ ['結','musubi','spojit, uzel','Kontakt','Každá spolupráce začíná jedním uzlem.'],
+];
+document.getElementById('eggs').innerHTML=E.map(([k,r,m,pg,pr],i)=>`<div><span class="egg"><button type="button" aria-describedby="t${i}" aria-label="Znak ${k}, ${m}"><svg viewBox="0 0 200 200" aria-hidden="true">${sym(k)}</svg></button><span class="tip" role="tooltip" id="t${i}"><b>${k}</b>${r}: ${m}<i>${pr}</i></span></span><div class="pg">${pg}<span>${k} ${r}</span></div></div>`).join('');
+document.querySelectorAll('.egg button').forEach(b=>b.addEventListener('click',()=>{const e=b.parentElement;document.querySelectorAll('.egg.open').forEach(x=>x!==e&&x.classList.remove('open'));e.classList.toggle('open');}));
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.querySelectorAll('.egg.open').forEach(x=>x.classList.remove('open'));});
+document.getElementById('thumbs').innerHTML=[1,3,6].map(n=>`<div class="ph tone"><img src="../foto/2026/tz-${n}.jpg" alt="" loading="lazy" width="1066" height="1600"></div>`).join('');
+const F=[
+ ['soft paper','D Levandulový papír','Stíny edo murasaki, světla levandulová, vlákna papíru. Měkké, světlé, hodí se na web.'],
+ ['riso grain','E Risograf','Jedna fialová barva na papíře se zrnem tisku. Plakátové, do karuselu a PDF.'],
+ ['sumi paper','F Sumi-e','Tvrdý kontrast jako tuš na papíře, fialová jen ve středních tónech. Nejvíc ladí se štětcem.'],
+ ['night grain','G Edo noc','Tmavé stíny, fialové středy a teplá smetanová světla. Výrazné, jen na tmavé plochy.'],
+ ['tint grain','H Jemný nádech','Přirozená fotka, jen lehce stažené barvy a fialový nádech se zrnem. Nejbezpečnější, pro O mně a podpis.'],
+];
+document.getElementById('filters').innerHTML=F.map(([c,n,t])=>`<div><div class="fx ${c}"><img src="../foto/2026/tz-3.jpg" alt="" width="1600" height="1066" style="object-position:55% 30%"></div><div class="opt" style="margin-top:14px;border:0;padding:0"><span class="tag">${n}</span><p>${t}</p></div></div>`).join('');
+</script>
+</body>
+</html>

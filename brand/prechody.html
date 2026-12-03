@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Přechody sekcí TZ</title>
+<meta name="description" content="Návrhy přechodů mezi sekcemi stránek pro vizuální identitu Tomáše Zahradníka.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&display=swap" rel="stylesheet">
+<style>
+@font-face { font-family: "Restart Ginger"; src: url("fonts/RestartGinger-SuperVariable_Trial.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p100:#EDE9F2; --p200:#D8CFE2; --p300:#BCACCD; --p500:#745399; --p700:#493460; --p950:#140E1A;
+  --bg:#FAFAF8; --alt:#F3F0F6; --surface:#FFFFFF; --line:#E4DEEA; --line-2:#CFC6DA; --text:#1A1520; --text-2:#554D61; --marker:#D8CFE2; --cta:#F8B500;
+  --ff:"ss02" 1,"ss03" 1,"ss04" 1,"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;
+  --paint:cubic-bezier(.55,.1,.3,1); --ease:cubic-bezier(.23,1,.32,1);
+  --grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  --stroke:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 240 24' preserveAspectRatio='none'%3E%3Cfilter id='f' x='-4%25' y='-30%25' width='108%25' height='160%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.03 .25' numOctaves='2' seed='52' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='2.9' xChannelSelector='R' yChannelSelector='G' result='d'/%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.008 0.99' numOctaves='3' seed='64' result='s'/%3E%3CfeColorMatrix in='s' values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 -.8 1.4' result='a'/%3E%3CfeComposite in='d' in2='a' operator='in'/%3E%3C/filter%3E%3Cpath filter='url(%23f)' fill='white' d='M4.6 4.9C4.0 8.6 1.4 12.7 6.0 16.6C6.0 18.0 10.0 19.5 14.3 17.3C44.5 19.2 89.4 18.3 135.6 20.7S199.9 19.3 225.7 17.0L237.8 15.4L224.8 14.7L237.1 14.4L222.5 14.1L234.3 13.5L222.5 5.2C190.9 3.9 150.9 6.5 110.6 3.9S38.6 3.6 4.6 4.9Z'/%3E%3C/svg%3E");
+  --edge:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 48' preserveAspectRatio='none'%3E%3Cfilter id='e' x='0' y='-50%25' width='100%25' height='200%25'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.018 .9' numOctaves='3' seed='7' result='n'/%3E%3CfeDisplacementMap in='SourceGraphic' in2='n' scale='26' xChannelSelector='R' yChannelSelector='G'/%3E%3C/filter%3E%3Crect x='-20' y='22' width='1240' height='60' fill='black' filter='url(%23e)'/%3E%3C/svg%3E");
+  color-scheme: light;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li { text-wrap: pretty; }
+h1, h2, h3, .g { font-family: "Restart Ginger", "Geist", sans-serif; font-feature-settings: var(--ff); letter-spacing: -0.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-weight: 500; font-size: clamp(44px, 7vw, 88px); }
+h2 { font-weight: 500; font-size: clamp(30px, 4vw, 44px); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+.lead { font-size: 20px; line-height: 1.5; color: var(--text-2); max-width: 680px; }
+header { padding: 64px 0 40px; }
+.opt { padding: 64px 0 24px; border-top: 1px solid var(--line); }
+.opt > .wrap > h2 { margin-bottom: 10px; }
+.badge { font: 500 14px "Geist"; color: var(--p500); margin-left: 8px; letter-spacing: 0; }
+.why { max-width: 72ch; color: var(--text-2); margin: 20px 0 0; }
+.why b { color: var(--text); }
+
+/* Rámeček ukázky: dvě sekce pod sebou */
+.demo { margin-top: 28px; border-radius: 20px; overflow: hidden; box-shadow: inset 0 0 0 1px var(--line); isolation: isolate; }
+.demo .s { position: relative; padding: clamp(36px, 6vw, 72px) clamp(20px, 5vw, 56px); }
+.demo .s h3 { font-size: clamp(26px, 3vw, 36px); font-weight: 500; margin-bottom: 10px; }
+.demo .s p { margin: 0; color: var(--text-2); max-width: 52ch; }
+.s-bg { background: var(--bg); }
+.s-alt { background: var(--alt); }
+.s-edo { background: var(--grain), radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, var(--p500) 40%, var(--p700) 100%); background-blend-mode: soft-light, normal; color: #fff; }
+.s-edo p { color: rgba(255,255,255,.85) !important; }
+
+/* B Tah štětce přes hranu */
+.brush-edge { position: relative; height: 0; z-index: 2; }
+.brush-edge::before { content: ""; position: absolute; left: 4%; right: 10%; top: -26px; height: 52px; background: var(--marker);
+  -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat; transform: rotate(-1.2deg);
+  clip-path: inset(-20% 100% -20% 0); }
+.brush-edge.play::before { animation: paint 1100ms var(--paint) forwards; }
+@keyframes paint { to { clip-path: inset(-20% 0 -20% 0); } }
+
+/* C Průnik na hraně */
+.rose-edge { position: relative; height: 0; z-index: 2; }
+.rose-edge svg { position: absolute; right: 6%; top: -130px; width: 260px; height: 260px; }
+.rose-edge circle { fill: var(--p500); fill-opacity: .14; }
+
+/* D Okraj papíru */
+.s-edo.paper { margin-top: -22px; padding-top: calc(clamp(36px, 6vw, 72px) + 22px);
+  -webkit-mask: var(--edge) top / 100% 48px no-repeat, linear-gradient(#000, #000) 0 46px / 100% calc(100% - 46px) no-repeat;
+  mask: var(--edge) top / 100% 48px no-repeat, linear-gradient(#000, #000) 0 46px / 100% calc(100% - 46px) no-repeat; }
+
+/* E Věta jako most */
+.bridge { display: flex; align-items: center; gap: 14px; margin-top: 36px; font: 500 clamp(20px, 2vw, 26px)/1.15 "Restart Ginger"; font-feature-settings: var(--ff); letter-spacing: -0.02em; color: var(--text); }
+.bridge .dual { position: relative; width: 26px; height: 18px; flex: none; }
+.bridge .dual i { position: absolute; top: 0; width: 18px; height: 18px; border-radius: 50%; background: var(--p500); opacity: .38; transition: transform 600ms var(--ease); }
+.bridge .dual i:first-child { left: 0; transform: translateX(-5px); } .bridge .dual i:last-child { right: 0; transform: translateX(5px); }
+.bridge.play .dual i { transform: none; }
+.q { font: 500 14px "Geist"; color: var(--p500); margin-bottom: 8px; }
+
+/* Souhrn */
+.combo { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px 28px; margin-top: 24px; }
+.combo div { border-top: 2px solid var(--text); padding-top: 16px; }
+.combo b { display: block; font-weight: 600; margin-bottom: 4px; }
+.combo p { margin: 0; color: var(--text-2); font-size: 16px; }
+.replay { font: 500 14px "Geist"; border: 0; background: none; color: var(--text); cursor: pointer; padding: 6px 0; margin-top: 10px; text-decoration: underline; text-underline-offset: .2em; }
+@media (prefers-reduced-motion: reduce) { .brush-edge::before { clip-path: none; animation: none !important; } .bridge .dual i { transition: none; } }
+
+/* F Štětcová hrana (tónovaná) */
+.s-alt.brushed { margin-top: -14px; padding-top: calc(clamp(36px, 6vw, 72px) + 14px);
+  -webkit-mask: var(--edge) top / 100% 30px no-repeat, linear-gradient(#000, #000) 0 28px / 100% calc(100% - 28px) no-repeat;
+  mask: var(--edge) top / 100% 30px no-repeat, linear-gradient(#000, #000) 0 28px / 100% calc(100% - 28px) no-repeat; }
+/* G Nit */
+.thread-wrap { position: relative; }
+.thread { position: absolute; left: calc(clamp(28px, 6vw, 64px) + 9px); top: 70px; width: 230px; height: 18px; transform-origin: 0 50%; transform: rotate(90deg); z-index: 2; pointer-events: none; }
+.thread::before { content: ""; position: absolute; inset: 0; background: var(--p300);
+  -webkit-mask: var(--stroke) center / 100% 100% no-repeat; mask: var(--stroke) center / 100% 100% no-repeat; clip-path: inset(-20% 100% -20% 0); }
+.thread.play::before { animation: paint 1300ms var(--paint) forwards; }
+.thread-wrap .s { padding-left: clamp(64px, 11vw, 120px); }
+/* H Šev z kruhů */
+.seam { position: relative; height: 0; z-index: 2; display: flex; justify-content: center; }
+.seam span { position: absolute; top: -12px; display: flex; gap: 0; }
+.seam i { width: 24px; height: 24px; border-radius: 50%; background: var(--p500); opacity: .4; transition: transform 700ms var(--ease); }
+.seam i:first-child { transform: translateX(-8px); } .seam i:last-child { transform: translateX(8px); margin-left: -8px; }
+.seam.play i { transform: none; }
+/* I Přetékající obsah */
+.overlap { position: relative; z-index: 2; margin: -64px clamp(20px, 5vw, 56px) -64px auto; width: min(360px, 70%); padding: 24px; background: var(--surface); border-radius: 16px; box-shadow: inset 0 0 0 1px var(--line); }
+.overlap b { display: block; font: 500 56px/1 "Restart Ginger"; font-feature-settings: var(--ff); letter-spacing: -0.04em; }
+.overlap span { color: var(--text-2); font-size: 15px; }
+/* J Vykukující nadpis */
+.peek { position: relative; overflow: hidden; }
+.peek .ghost { position: absolute; left: clamp(20px, 5vw, 56px); bottom: -0.32em; font: 600 clamp(64px, 12vw, 150px)/1 "Restart Ginger"; font-feature-settings: var(--ff); letter-spacing: -0.04em; color: var(--alt); white-space: nowrap; pointer-events: none; }
+.peek .s-inner { position: relative; }
+@media (prefers-reduced-motion: reduce) { .thread::before { clip-path: none; animation: none !important; } .seam i { transition: none; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Přechody.<br>Mezi sekcemi.</h1>
+  <p class="lead" style="margin-top:20px">Deset návrhů, jak na sebe sekce stránky navazují. Žádný z nich neanimuje celé sekce při scrollu, pohyb je nejvýš na jednom detailu a proběhne jen jednou. Na konci je doporučená kombinace.</p>
+</div></header>
+
+<main>
+<section class="opt"><div class="wrap">
+  <h2>A · Rytmus tónů<span class="badge">základ</span></h2>
+  <p class="lead">Sekce se střídají v pozadí papír a tónovaný papír. Rovná hrana, žádný efekt. Rytmus se čte sám a nic neruší.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Nejdřív zjistím, co vás bolí.</h3><p>Úvodní hovor 30 minut zdarma. Řeknete, co se děje, já se doptám.</p></div>
+    <div class="s s-alt"><h3>Pak to spolu seřadíme.</h3><p>Priority podle dopadu na tržby, ne podle toho, co je nejhlasitější.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> mezi všemi běžnými sekcemi. <b>Pravidlo:</b> nikdy dvě tónované sekce za sebou, sekce s rejstříkem nebo lístkem vždy na papíře.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>B · Tah štětce přes hranu</h2>
+  <p class="lead">Na hraně mezi sekcemi se jednou namaluje široký tah zvýrazňovače, napůl v každé sekci. Spojuje je jako podtržení.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Takhle pracuji.</h3><p>Strategie na datech, ale za každým číslem jsou lidi.</p></div>
+    <div class="brush-edge" data-anim></div>
+    <div class="s s-alt"><h3>A takhle to dopadlo.</h3><p>Reference a čísla od klientů, se kterými jsem pracoval.</p></div>
+  </div>
+  <button class="replay" type="button" data-replay="1">Přehrát znovu</button>
+  <p class="why"><b>Kdy:</b> nejvýš jednou na stránce, u důležitého přechodu (přístup → výsledky). Navazuje na zvýrazňovač, takže je hned poznat.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>C · Průnik na hraně</h2>
+  <p class="lead">Velký, velmi světlý symbol Průniky leží přes hranu dvou sekcí. Doslova průnik dvou částí stránky.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Řídím marketing.<br>S lidmi.</h3><p>Externí CMO, konzultant, stratég.</p></div>
+    <div class="rose-edge"><svg viewBox="0 0 200 200" aria-hidden="true" data-sym></svg></div>
+    <div class="s s-alt"><h3>Pro koho to je.</h3><p>Majitelé e-shopů a B2C firem, kteří chtějí jasno.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> jednou na stránce, typicky hero → první sekce. Statický, bez pohybu. Krytí 14 %, aby nekonkuroval textu.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>D · Okraj papíru<span class="badge">do fialové</span></h2>
+  <p class="lead">Fialová sekce s edo gradientem začíná nerovným, „natrženým“ okrajem jako ruční papír washi. Rovná hrana by u plochy se zrnem působila digitálně.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Chcete vědět víc?</h3><p>Napište mi, ozvu se do druhého pracovního dne.</p></div>
+    <div class="s s-edo paper"><h3 style="color:#fff">Za každým číslem<br>jsou lidi.</h3><p>Rodák z Rosic u Brna, osobně po domluvě.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> vždy při přechodu do edo gradientu (CTA blok, patička) a nikde jinde. Okraj je pokaždé stejný (jeden SVG tvar), nemění se.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>E · Věta jako most<span class="badge">princip textu</span></h2>
+  <p class="lead">Sekce končí větou v Ginger, která otevírá další. Dvojice kruhů se při zobrazení sejde, jako by se obě části potkaly. Další sekce začíná odpovědí.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Marketing je pomocník prodeje.</h3><p>Nikdo vám nezaručí tržby. Můžu ale zařídit, že budete vědět, kam jdou peníze.</p>
+      <div class="bridge" data-anim><span class="dual" aria-hidden="true"><i></i><i></i></span>Jak to vypadá v praxi?</div></div>
+    <div class="s s-alt"><p class="q">V praxi</p><h3>Jedna porada týdně.<br>Jasné priority.</h3></div>
+  </div>
+  <button class="replay" type="button" data-replay="4">Přehrát znovu</button>
+  <p class="why"><b>Kdy:</b> u sekcí, které tvoří příběh (problém → přístup → výsledek). Je to hlavně pravidlo pro text, efekt je drobný.</p>
+</div></section>
+
+
+<section class="opt"><div class="wrap">
+  <h2>F · Štětcová hrana</h2>
+  <p class="lead">Tónovaná sekce nezačíná rovnou čarou, ale jemně nerovnou hranou, jako by plochu natřel štětec. Tichší sestra okraje papíru (D).</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Co vás trápí.</h3><p>Rozpočty bez přehledu, tým bez priorit, agentura bez odpovědí.</p></div>
+    <div class="s s-alt brushed"><h3>Jak to řeším.</h3><p>Nejdřív zmapuji, kam jdou peníze. Pak stanovíme, co dělat a co nechat.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> místo rovné hrany v rytmu tónů (A), pokud chceš víc ruční charakter. Hrana je všude stejná, výška 14 px, nic se nehýbe.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>G · Nit</h2>
+  <p class="lead">Svislý tah štětce vede z jedné sekce do druhé, jako nit nebo cesta. Při zobrazení se jednou namaluje shora dolů. Čte se jako „pokračuje to tady“.</p>
+  <div class="demo thread-wrap">
+    <div class="thread" data-anim></div>
+    <div class="s s-bg"><h3>1. Úvodní hovor.</h3><p>30 minut zdarma. Řeknete, co se děje.</p></div>
+    <div class="s s-alt"><h3>2. Mapa a priority.</h3><p>Do dvou týdnů víte, co dělat jako první.</p></div>
+  </div>
+  <button class="replay" type="button" data-replay="1">Přehrát znovu</button>
+  <p class="why"><b>Kdy:</b> jen u sekcí, které jsou skutečná posloupnost (proces spolupráce, kroky auditu). Tam dává smysl i číslování.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>H · Šev z kruhů</h2>
+  <p class="lead">Na hraně uprostřed sedí dvojice kruhů z Průniků, jako steh, který obě sekce sešívá. Při zobrazení se kruhy sejdou.</p>
+  <div class="demo">
+    <div class="s s-bg"><h3>Strategie.</h3><p>Čísla, priority, rozpočty.</p></div>
+    <div class="seam" data-anim><span aria-hidden="true"><i></i><i></i></span></div>
+    <div class="s s-alt"><h3>Lidé.</h3><p>Tým, komunikace, jasné dohody.</p></div>
+  </div>
+  <button class="replay" type="button" data-replay="1">Přehrát znovu</button>
+  <p class="why"><b>Kdy:</b> mezi dvěma sekcemi, které tvoří pár (problém a řešení, strategie a lidé). Drobné, dá se použít víckrát, ale ne na každé hraně.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>I · Přetékající obsah</h2>
+  <p class="lead">Jeden prvek (číslo, citace, fotka) přesahuje přes hranu do další sekce. Hrana tak není konec, ale místo, kde se sekce překrývají. Čistě layout, bez pohybu.</p>
+  <div class="demo">
+    <div class="s s-bg" style="padding-bottom:96px"><h3>Labona.cz, 4 roky.</h3><p>Konverzní redesign e-shopu a řízení marketingu na pěti trzích EU.</p></div>
+    <div class="overlap"><b>5</b><span>trhů EU, které jsme řídili z jednoho týmu</span></div>
+    <div class="s s-alt" style="padding-top:96px"><h3>Co z toho plyne pro vás.</h3><p>Stejný přístup funguje i u menšího e-shopu.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> u referencí a výsledků. Přesahující prvek je vždy plocha (blok typu 2) a jen jeden na přechod.</p>
+</div></section>
+
+<section class="opt"><div class="wrap">
+  <h2>J · Vykukující nadpis<span class="badge" style="color:#B7282E">nepoužívat</span></h2>
+  <p class="lead">Spodní okraj sekce ořízne obří slovo v Ginger v tónu další sekce. Je to předzvěst toho, co přijde, a další sekce na něj navazuje.</p>
+  <div class="demo">
+    <div class="s s-bg peek"><div class="s-inner"><h3>Řídím marketing.</h3><p>Externí CMO, konzultant, stratég.</p></div><span class="ghost" aria-hidden="true">Reference</span><div style="height:70px"></div></div>
+    <div class="s s-alt"><h3>Reference.</h3><p>Skinners, Czech Virus, Labona, Lyopotraviny.</p></div>
+  </div>
+  <p class="why"><b>Kdy:</b> jednou na stránce, před sekcí s výrazným jedním slovem (Reference, Služby). Slovo je dekorace, pro čtečky skryté.</p>
+</div></section>
+
+<section class="opt" style="padding-bottom:96px"><div class="wrap">
+  <h2>Schválená kombinace</h2>
+  <div class="combo">
+    <div><b>A nebo F · tóny</b><p>Základ mezi sekcemi: střídání papíru a tónovaného papíru. F, pokud chceš hranu natřenou štětcem.</p></div>
+    <div><b>D · Okraj papíru</b><p>Vždy při vstupu do fialové (CTA, patička).</p></div>
+    <div><b>G · Nit</b><p>Jen u skutečných posloupností (proces spolupráce, kroky).</p></div>
+    <div><b>I · Přetékající obsah</b><p>U referencí a výsledků.</p></div>
+    <div><b>Jeden výrazný moment</b><p>Na stránku nejvýš jeden z B, C. J se nepoužívá.</p></div>
+    <div><b>E · Věta jako most</b><p>Princip pro texty, H jako drobný doplněk u párových sekcí.</p></div>
+  </div>
+</div></section>
+</main>
+
+<script>
+(function () {
+  document.querySelectorAll('[data-sym]').forEach(function (s) { var o = ''; for (var i = 0; i < 5; i++) { var a = -Math.PI / 2 + i * 2 * Math.PI / 5; o += '<circle cx="' + (100 + 34 * Math.cos(a)).toFixed(1) + '" cy="' + (100 + 34 * Math.sin(a)).toFixed(1) + '" r="46"/>'; } s.innerHTML = o; });
+  var els = document.querySelectorAll('[data-anim]');
+  function play(el) { el.classList.remove('play'); void el.offsetWidth; el.classList.add('play'); }
+  if ('IntersectionObserver' in window) { var io = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { play(e.target); io.unobserve(e.target); } }); }, { threshold: .9, rootMargin: '0px 0px -20% 0px' }); els.forEach(function (el) { io.observe(el); }); } else { els.forEach(play); }
+  document.querySelectorAll('[data-replay]').forEach(function (b) { b.addEventListener('click', function () { var el = b.previousElementSibling.querySelector('[data-anim]'); play(el); }); });
+  var re1 = /(^|[\s („])([AaIiKkOoSsUuVvZz])\s+/g;
+  var w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, { acceptNode: function (n) { return /^(SCRIPT|STYLE)$/.test(n.parentNode.nodeName) ? 2 : 1; } });
+  var n; while ((n = w.nextNode())) { var t = n.nodeValue.replace(re1, '$1$2 ').replace(re1, '$1$2 '); if (t !== n.nodeValue) n.nodeValue = t; }
+})();
+</script>
+</body>
+</html>

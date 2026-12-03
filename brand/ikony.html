@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="cs">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ikony TZ</title>
+<meta name="description" content="Tři návrhy sad ikon pro vizuální identitu Tomáše Zahradníka: Phosphor Duotone, Inkoust a Průnik za ikonou.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geist:wght@100..900&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/duotone/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/light/style.css">
+<link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
+<style>
+@font-face { font-family: "Restart Ginger"; src: url("fonts/RestartGinger-SuperVariable_Trial.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+:root {
+  --p200:#D8CFE2; --p300:#BCACCD; --p500:#745399; --p700:#493460; --p950:#140E1A;
+  --bg:#FAFAF8; --surface:#FFFFFF; --line:#E4DEEA; --line-2:#CFC6DA; --text:#1A1520; --text-2:#554D61;
+  --cta:#F8B500; --brand:#745399; --ff:"ss02" 1,"ss03" 1,"ss04" 1,"ss05" 1,"ss06" 1,"ss07" 1,"ss08" 1;
+  color-scheme: light;
+}
+:root[data-theme="dark"] { --bg:#140E1A; --surface:#1E1626; --line:#33283F; --line-2:#4A3C58; --text:#F3F0F6; --text-2:#C9C0D4; --brand:#BCACCD; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--text); font: 400 17px/1.6 "Geist", system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+p, li { text-wrap: pretty; }
+h1, h2, h3 { font-family: "Restart Ginger", "Geist", sans-serif; font-feature-settings: var(--ff); letter-spacing: -0.03em; line-height: 1.05; margin: 0; text-wrap: balance; }
+h1 { font-weight: 500; font-size: clamp(44px, 7vw, 88px); }
+h2 { font-weight: 500; font-size: clamp(30px, 4vw, 44px); }
+h3 { font-weight: 600; font-size: 20px; letter-spacing: -0.02em; }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 clamp(16px, 4vw, 32px); }
+.lead { font-size: 20px; line-height: 1.5; color: var(--text-2); max-width: 680px; }
+header { padding: 64px 0 40px; }
+section { padding: 72px 0; border-top: 1px solid var(--line); }
+.badge { display: inline-block; font: 500 14px "Geist"; color: var(--p500); margin-left: 8px; letter-spacing: 0; }
+:root[data-theme="dark"] .badge { color: var(--p300); }
+
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px 4px; margin-top: 28px; }
+.grid div { display: grid; justify-items: center; gap: 10px; padding: 16px 4px 8px; font: 11px "Geist Mono", monospace; color: var(--text-2); text-align: center; }
+.ic { font-size: 32px; line-height: 1; color: var(--text); }
+
+/* A · Duotone: druhá vrstva v barvě značky, průsvitná */
+.setA .ph-duotone::before { color: var(--brand); opacity: .32; }
+
+/* B · Inkoust: lehká linka rozpitá jako tuš */
+.setB .ic { filter: url(#ink); }
+
+/* C · Průnik za ikonou */
+.setC .ic { position: relative; display: inline-grid; place-items: center; width: 44px; height: 44px; }
+.setC .ic::after { content: ""; position: absolute; width: 26px; height: 26px; border-radius: 50%; background: var(--brand); opacity: .22; right: 2px; bottom: 2px; z-index: -1; }
+.setC .ic i { position: relative; }
+
+.ctx { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 32px; margin-top: 36px; padding-top: 28px; border-top: 1px dashed var(--line-2); }
+.ctx h3 { font-size: 16px; font-family: "Geist"; font-weight: 600; letter-spacing: 0; margin-bottom: 12px; color: var(--text-2); }
+.row { display: flex; align-items: center; gap: 12px; padding: 8px 0; font-size: 16px; }
+.row .ic { font-size: 24px; }
+.setC .row .ic { width: 34px; height: 34px; } .setC .row .ic::after { width: 20px; height: 20px; }
+.cta { display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 24px 0 18px; border-radius: 999px; background: var(--cta); color: #1A1520; font: 600 16px "Geist"; border: 0; }
+.cta .ic { color: #1A1520; font-size: 22px; }
+.setA .cta .ph-duotone::before { color: #1A1520; opacity: .22; }
+.setC .cta .ic { width: 28px; height: 28px; } .setC .cta .ic::after { background: #1A1520; opacity: .15; width: 18px; height: 18px; }
+.why { margin-top: 24px; max-width: 72ch; color: var(--text-2); }
+.why b { color: var(--text); }
+.pros { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 12px; font-size: 15px; color: var(--text-2); }
+@media (max-width: 700px) { .pros { grid-template-columns: 1fr; } }
+.pros ul { margin: 6px 0 0; padding-left: 18px; }
+.pros b { color: var(--text); }
+.theme { position: fixed; right: 16px; bottom: 16px; z-index: 40; display: flex; gap: 4px; padding: 4px; border-radius: 999px; background: var(--surface); box-shadow: 0 0 0 1px var(--line), 0 12px 32px -12px rgba(0,0,0,.3); }
+.theme button { border: 0; background: none; color: var(--text-2); border-radius: 999px; padding: 8px 14px; font: 500 13px "Geist"; cursor: pointer; }
+.theme button[aria-pressed=true] { background: #745399; color: #fff; }
+.note { font-size: 14px; color: var(--text-2); margin-top: 12px; }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <filter id="ink" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence type="fractalNoise" baseFrequency=".55" numOctaves="2" seed="4" result="n"/>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" xChannelSelector="R" yChannelSelector="G" result="d"/>
+    <feGaussianBlur in="d" stdDeviation=".45" result="b"/>
+    <feComponentTransfer in="b"><feFuncA type="linear" slope="2.2" intercept="-.25"/></feComponentTransfer>
+  </filter>
+</svg>
+
+<div class="theme" role="group" aria-label="Režim"><button type="button" data-t="light" aria-pressed="true">Světlý</button><button type="button" data-t="dark" aria-pressed="false">Tmavý</button></div>
+
+<header><div class="wrap">
+  <h1>Ikony.<br>Tři možnosti.</h1>
+  <p class="lead" style="margin-top:20px">Lucide je technická a studená, k Ginger a tahu štětce se nehodí. Všechny tři návrhy stojí na sadě Phosphor (licence MIT, přes 1 200 ikon, 6 řezů). Liší se tím, co z identity do ikon přinášejí.</p>
+</div></header>
+
+<main>
+<section class="setA"><div class="wrap">
+  <h2>A · Duotone<span class="badge">vybráno</span></h2>
+  <p class="lead" style="margin-top:12px">Linka v barvě textu, pod ní průsvitná plocha v barvě značky. Dvě vrstvy, které se překrývají, jsou přesně princip Průniků.</p>
+  <div class="grid" data-set="ph-duotone"></div>
+  <div class="ctx" data-ctx="ph-duotone"></div>
+  <div class="pros"><div><b>Pro</b><ul><li>Nejsilnější vazba na symbol Průniky a průhlednost.</li><li>Hotová sada, žádná práce navíc, funguje v tmavém režimu.</li><li>Měkké, zaoblené tvary sedí ke Ginger.</li></ul></div><div><b>Proti</b><ul><li>Fialová plocha v ikoně se počítá do pravidla „jedna fialová věc“. V seznamech s ikonami ji ztlumit na 20 %.</li></ul></div></div>
+</div></section>
+
+<section class="setB"><div class="wrap">
+  <h2>B · Inkoust</h2>
+  <p class="lead" style="margin-top:12px">Tenký řez (Light) s jemně rozpitými okraji, jako kreslené tuší na papír. Navazuje na tah štětce, zrno washi a kurzor Kapka inkoustu.</p>
+  <div class="grid" data-set="ph-light"></div>
+  <div class="ctx" data-ctx="ph-light"></div>
+  <div class="pros"><div><b>Pro</b><ul><li>Nejvíc „ruční“, ladí se zvýrazňovačem.</li><li>Jednobarevné, nebere fialovou.</li></ul></div><div><b>Proti</b><ul><li>Efekt dělá SVG filtr, v 16 px se ztrácí a v e-mailech nefunguje.</li><li>Pro ostrost na sítích a v PDF by bylo lepší ikony jednou vyexportovat jako SVG s filtrem.</li></ul></div></div>
+</div></section>
+
+<section class="setC"><div class="wrap">
+  <h2>C · Průnik za ikonou</h2>
+  <p class="lead" style="margin-top:12px">Běžný řez (Regular) a za ním průsvitný kruh posunutý doprava dolů. Ikona a kruh se překrývají, jako dva lidé v Průnicích.</p>
+  <div class="grid" data-set="ph"></div>
+  <div class="ctx" data-ctx="ph"></div>
+  <div class="pros"><div><b>Pro</b><ul><li>Velmi rozpoznatelné, i jednoduché ikony vypadají „naše“.</li><li>Funguje s jakoukoli ikonou ze sady.</li></ul></div><div><b>Proti</b><ul><li>Víc vizuálního šumu v hustých seznamech.</li><li>Kruh musí mít všude stejnou velikost a posun, jinak to působí nahodile.</li></ul></div></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Pravidla pro všechny</h2>
+  <ul class="why" style="padding-left:20px;display:grid;gap:6px">
+    <li>Ikona doprovází text, samostatně jen u známých akcí (menu, hledat, zavřít) a vždy s <code>aria-label</code>.</li>
+    <li>Velikosti 16 / 20 / 24 / 32 px, barva vždy <code>currentColor</code> (plocha u A a kruh u C v barvě značky).</li>
+    <li>Jedna sada a jeden řez v celém webu. Žádné emoji v UI, žádné „AI jiskřičky“.</li>
+    <li>CTA Rozeta ikonu nemá, symbol Průniky stačí.</li>
+  </ul>
+  <p class="note">Ikony se načítají z CDN unpkg (Phosphor 2.1.1). Pro web je lepší stáhnout jen použité ikony jako SVG.</p>
+</div></section>
+</main>
+
+<script>
+(function () {
+  var N = ['envelope-simple','phone','calendar-blank','map-pin','clock','download-simple','magnifying-glass','list','x','file-text','chart-line-up','users-three','shopping-cart-simple','chat-circle','check-circle','warning','info','arrow-up-right','linkedin-logo','instagram-logo'];
+  document.querySelectorAll('[data-set]').forEach(function (g) {
+    var c = g.dataset.set;
+    g.innerHTML = N.map(function (n) { return '<div><span class="ic"><i class="' + c + ' ph-' + n + '" aria-hidden="true"></i></span>' + n + '</div>'; }).join('');
+  });
+  document.querySelectorAll('[data-ctx]').forEach(function (g) {
+    var c = g.dataset.ctx;
+    function ic(n) { return '<span class="ic"><i class="' + c + ' ph-' + n + '" aria-hidden="true"></i></span>'; }
+    g.innerHTML =
+      '<div><h3>Kontakt</h3><div class="row">' + ic('envelope-simple') + 'tomas@…</div><div class="row">' + ic('phone') + '+420 …</div><div class="row">' + ic('map-pin') + 'Rosice u Brna, osobně po domluvě</div></div>' +
+      '<div><h3>Co dostanete</h3><div class="row">' + ic('file-text') + 'Audit jako PDF</div><div class="row">' + ic('chart-line-up') + 'Přehled čísel a priorit</div><div class="row">' + ic('users-three') + 'Workshop s týmem</div></div>' +
+      '<div><h3>Akce</h3><div class="row">' + ic('download-simple') + 'Stáhnout ukázku auditu</div><div class="row">' + ic('calendar-blank') + 'Úvodní hovor 30 min zdarma</div><div class="row">' + ic('linkedin-logo') + ic('instagram-logo') + '</div></div>';
+  });
+  document.querySelectorAll('.theme button').forEach(function (b) { b.addEventListener('click', function () { document.documentElement.setAttribute('data-theme', b.dataset.t); document.querySelectorAll('.theme button').forEach(function (x) { x.setAttribute('aria-pressed', x === b); }); }); });
+})();
+</script>
+</body>
+</html>

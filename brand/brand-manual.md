@@ -1,6 +1,6 @@
 # Brand manuál – Tomáš Zahradník (pro LLM)
 
-Verze 1.1 · 2026-12-02 · Stav: **schváleno 2026-12-02** (logo Medium 500, vedlejší písmo Geist). Zbývající otevřené body viz kap. 11.
+Verze 1.0 finální · 2026-12-03 · Stav: **finální, schváleno 2026-12-03**. Při rozporu platí tento soubor a `ui-kit.html`. Zbývající otevřené body viz kap. 11.
 Lidská verze: `brand/brand-manual.html`. Živá reference komponent: `brand/ui-kit.html` (zdroj pravdy pro CSS). Kontext značky: `brand-context.md`.
 
 Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezentace, sociální sítě, e-maily). Když je něco v rozporu se starším kódem (`--primary: #6A4C93`, Playfair Display, Inter Tight), platí tento soubor.
@@ -18,10 +18,10 @@ Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezen
 ## 2. Logotyp
 
 - Logo = jméno **„Tomáš Zahradník“** vysázené v **Restart Ginger**. Samostatně vedle něj existuje symbol **Průniky** (kap. 5).
-- Váha: **Medium (500)**, schváleno. Záloha: SemiBold (600) pro velmi malé velikosti a tmavé plochy.
-- Vždy se zapnutými alternativními znaky ss01–ss08 (i v logu). ss09 nikdy.
+- Váha: **Medium (500)**, schváleno. Jiné váhy se nepoužívají (licence jen na Medium).
+- Vždy se zapnutými alternativními znaky ss02–ss08 (i v logu). ss01 (jednopatrové „ɑ“) a ss09 nikdy, „a“ je vždy klasické dvoupatrové.
 - Prostrkání (letter-spacing): `-0.03em`. Vždy jako „Tomáš Zahradník“ (velké první písmeno, zbytek malými), nikdy verzálkami ani kurzívou.
-- Monogram pro avatar a favicon: **„tz“** malými, Restart Ginger SemiBold, letter-spacing `-0.06em`.
+- Monogram pro avatar a favicon: **„tz“** malými, Restart Ginger Medium, letter-spacing `-0.06em`.
 - Barvy loga: inkoust `#1A1520`, edo murasaki `#745399`, bílá `#FFFFFF`. Nic jiného.
 - Ochranná zóna: výška písmene „T“ ze všech stran. Minimální velikost: 16 px výšky písma (obrazovka), 6 mm (tisk). Menší → monogram.
 - Zakázáno: deformace, umělé naklonění, stín, přechod, obrys, fialové logo na fialovém pozadí 300–700.
@@ -49,12 +49,12 @@ Neutrální tóny (teplé, s nádechem fialové):
 
 | Token | HEX | Použití |
 |---|---|---|
-| tz-paper | #FAFAF8 | pozadí stránek a dokumentů |
-| tz-paper-alt | #F3F0F6 | karty, sekce |
+| tz-bg | #FAFAF8 | pozadí stránek a dokumentů |
+| tz-surface-alt | #F3F0F6 | jemné plochy, kód |
 | tz-line | #E4DEEA | linky, rámečky |
-| tz-muted | #857D90 | popisky ≥ 13 px (3,9 : 1, ne pro běžný text) |
+| tz-text-3 | #857D90 | placeholder, neaktivní (3,9 : 1, ne pro text) |
 | tz-text-2 | #554D61 | běžný text, perex |
-| tz-ink | #1A1520 | nadpisy, logo |
+| tz-text | #1A1520 | nadpisy, text, logo |
 
 Pravidla:
 - Poměr ploch: papír ~70 %, inkoust ~18 %, fialová ~10 %, světlé fialové tóny ~2 %.
@@ -68,17 +68,17 @@ Pravidla:
 ### Hlavní písmo: Restart Ginger (Superior Type, Vojtěch Říha)
 - Použití: logo, nadpisy H1–H3, velké citáty, titulky na sítích a v PDF.
 - Plná česká diakritika. Variabilní osy: `wght` 100–900, `ital` 0–10. 9 stylistických sad (ss01–ss09).
-- Výchozí nastavení: weight 500 (H1, H2), 600 (H3), letter-spacing `-0.03em` (display až `-0.04em`), line-height 0,95–1,1.
-- Zvýraznění slova v nadpisu: barva `#745399`, případně `font-style: oblique 10deg`. Nepodtrhávat, nepoužívat tučnější váhu.
-- **Všude, kde je Restart Ginger, zapni stylistické sady ss01–ss08** (ss01 a, ss02 f, ss03 g, ss04 l, ss05 t, ss06 u, ss07 číslice 4, ss08 &). **ss09 (ozdobné tečky) nikdy nezapínej.** CSS: `font-feature-settings: var(--tz-ginger-ff)`. Figma/Keynote: OpenType → Stylistic sets 1–8.
+- **Jeden řez: Restart Ginger Medium 500** (úspora licence). Všechny nadpisy, logo, monogram i titulky jen v Medium; hierarchii dělá velikost, ne váha. Žádná kurzíva ani jiné váhy.
+- Výchozí nastavení: weight 500 všude, letter-spacing `-0.03em` (display až `-0.04em`), line-height 0,95–1,1.
+- Zvýraznění slova v nadpisu: jen zvýrazňovač (tah štětce). Nikdy barvou, kurzívou ani tučnější váhou.
+- **Všude, kde je Restart Ginger, zapni stylistické sady ss02–ss08** (ss02 f, ss03 g, ss04 l, ss05 t, ss06 u, ss07 číslice 4, ss08 &). **ss01 (jednopatrové „ɑ“) nikdy:** plete se s „o“ a „d“, nevyvážená čárka v „á“, ve jméně jsou tři „a“. Ginger se používá jen od cca 22 px (display), proto alternativní tvary nevadí čitelnosti. **ss09 (ozdobné tečky) nikdy nezapínej.** CSS: `font-feature-settings: var(--tz-ginger-ff)`. Figma/Keynote: OpenType → Stylistic sets 2–8.
 - **Každá věta na nový řádek.** V nadpisech, titulcích a citátech v Ginger začíná každá nová věta na novém řádku (`<br>` nebo blokový `<span>`). Nikdy nenech začátek věty viset na konci řádku za tečkou předchozí věty. Ano: „Řídím marketing.⏎S lidmi, ne jen s čísly.“
-- Nákup: doporučen variabilní font (Roman + Italic). Minimum: Regular, Medium, SemiBold, Bold. Licence: Web + Desktop + App/ePub (e-booky a produkty na prodej). Ceny nejsou ověřené.
+- Nákup: jeden styl **Medium** (Individual styles, cca 75 EUR za styl bez DPH) s licencí Desktop 1 uživatel + Logo (+10 %) + Webfont. App/ePub dokoupit, až bude placený e-book. Ověř, že statický řez obsahuje stylistické sady ss02–ss08.
 
 ### Vedlejší písmo: Geist (schváleno)
 - Použití: běžný text, UI, tlačítka, tabulky, popisky.
 - Google Fonts, licence OFL (zdarma všude, včetně e-booků a aplikací).
 - Text 17 px / 1,6, perex 21 px / 1,5, popisky 13 px. Maximálně ~65 znaků na řádek. Tabulková čísla `font-variant-numeric: tabular-nums`.
-- Alternativa, pokud bude potřeba víc tepla: Hanken Grotesk. Další zvažované: General Sans, Satoshi, Switzer, Instrument Sans.
 
 ### Žádné nedopalky (platí pro všechny texty)
 - Jednopísmenná slova **a, i, k, o, s, u, v, z** (i velká) nesmí stát na konci řádku. Za ně vždy pevná mezera (`&nbsp;`, U+00A0).
@@ -92,7 +92,7 @@ Pravidla:
 | Display | Restart Ginger | 112 / 0,95 | 500 |
 | H1 | Restart Ginger | 64 / 1,05 | 500 |
 | H2 | Restart Ginger | 44 / 1,1 | 500 |
-| H3 | Restart Ginger | 28 / 1,2 | 600 |
+| H3 | Restart Ginger | 28 / 1,2 | 500 |
 | Perex | Geist | 21 / 1,5 | 400 |
 | Text | Geist | 17 / 1,6 | 400 |
 | Popisek (verzálky, +0,08em) | Geist | 13 / 1,4 | 500 |
@@ -109,26 +109,36 @@ Fallback: `"Restart Ginger", "Geist", system-ui, sans-serif`. Nepoužívej Playf
   - **Stisk:** `#C99200`, kruhy se posunou o 15 px (téměř splynou), tlačítko `scale(.97)`, 120 ms.
   - Načítání: kruhy pomalu „dýchají“ k sobě a od sebe (nikdy nerotují). Neaktivní: šedá plocha, kruhy 15 %.
   - Velikosti: sm 42 px (symbol 24), výchozí 52 px (28), lg 60 px (32). Na světlém, tmavém i fialovém podkladu stejné barvy.
-  - Kód: `.tz-btn.tz-btn--cta` + symbol `.tz-rose` v `brand/ui-kit.html`. Sekundární: průhledné, rámeček `#E4DEEA`, text inkoust.
+  - Kód: `.tz-cta` (+ `--sm`, `--lg`) a symbol `.tz-rose` v `brand/ui-kit.html`.
+- **Sekundární akce nejsou tlačítka**, ale text se zvýrazňovačem (`.tz-action > span`): Geist 500 16 px, min. výška 44 px. **Výchozí:** tenký tah štětce pod slovem (0,28 em, `--tz-marker`). **Najetí a fokus:** tah zesílí na 1 em přes spodní půlku slova (180 ms). **Stisk:** tah ztmavne na `--tz-marker-3` (#BCACCD / tmavý #735E92) + `scale(.97)`. **Neaktivní:** žádný tah, text `--tz-text-3` s krytím 60 %, kurzor not-allowed. Nikdy obdélník s rámečkem, nikdy šipka.
 - Jamabuki nepoužívej jako barvu textu, ikon ani ploch. Na fialové ploše vynikne nejvíc; na papíru #FAFAF8 má plocha jen 1,7 : 1, proto nikdy na čistě bílé bez dalšího odlišení.
 
 ### Prvky identity
-- **Symbol Průniky (rozlišovací prvek):** pět průhledných kruhů uspořádaných do kruhu, které se překrývají; v průnicích barva zesílí. Význam: lidé v kruhu, transparentní komunikace (průhlednost), spolupráce (průnik). Geometrie ve viewBox 200×200: 5 kruhů r=46, středy na kružnici r=34 kolem (100,100), první nahoře, krok 72°. Výplň `#745399` s `fill-opacity: .28`; na tmavé nebo fialové ploše `#FFFFFF` s `.22`. Soubory `brand/symbol-pruniky.svg` a `brand/symbol-pruniky-inverzni.svg`. Použití: avatar, favicon, razítko PDF, velký ořezaný motiv přes okraj. Nikdy neotáčet ani neanimovat dokola, neměnit barvu, nevkládat text. Počítá se jako „jedna fialová věc“ na ploše.
+- **Symbol Průniky (rozlišovací prvek):** pět průhledných kruhů uspořádaných do kruhu, které se překrývají; v průnicích barva zesílí. Význam: lidé v kruhu, transparentní komunikace (průhlednost), spolupráce (průnik). Geometrie ve viewBox 200×200: 5 kruhů r=46, středy na kružnici r=34 kolem (100,100), první nahoře, krok 72°. Výplň `#745399` s `fill-opacity: .28`; na tmavé nebo fialové ploše `#FFFFFF` s `.22`. Soubory `brand/symbol-pruniky.svg` a `brand/symbol-pruniky-inverzni.svg`. Použití: avatar, favicon, razítko PDF, velký ořezaný motiv přes okraj. Nikdy neotáčet ani neanimovat dokola, neměnit barvu. Jediný povolený obsah je japonský znak (viz Japonské prvky). Počítá se jako „jedna fialová věc“ na ploše.
 - **Edo gradient se zrnem:** radiální přechod jen v tónech edo murasaki (`radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, #745399 40%, #493460 100%)`) + šum (SVG feTurbulence, baseFrequency .85, krytí ~55 %, blend soft-light) jako papír washi. Světlá varianta: `radial-gradient(100% 80% at 85% 0%, #EDE9F2 0%, #FAFAF8 60%)` + stejné zrno. Pro celoplošné slidy, karusely, hero, obálky. Nikdy jiné barvy ani duhový přechod.
 - **Zvýrazňovač:** jedno klíčové slovo v nadpisu podtržené **tahem štětce** `#D8CFE2` (SVG maska: plný začátek, konec rozpadlý do suchých štětin, podélné stopy uvnitř), výška ~0,7 em, přesah 0,16 em do stran, naklonění −1,6° až +0,9°, každý výskyt jiná varianta tahu (8 variant v `brand/ui-unikatni.html`, `--tz-stroke-1…8`). Odkrývá se zleva doprava přes `clip-path`, neroztahuje se. Max. jedno slovo na nadpis. Na fialové ploše místo pruhu bílé slovo. Animace: odkrytí zleva (clip-path) 0,42–0,7 s.
 - **Věta po větě (animace):** nadpis se objevuje po větách (každá věta na vlastním řádku): translateY 14 px → 0 + opacity, 0,6 s, cubic-bezier(.2,.8,.2,1), rozestup 140 ms. Bez poskakování a rotací. Respektuj `prefers-reduced-motion`.
 - **Jedna fialová věc:** na každé ploše je fialově jen jedna věc (slovo, symbol, odkaz). CTA Jamabuki se nepočítá. Výjimka: plně fialové plochy.
 - **Nepoužívat:** fialovou tečku na konci nadpisů, seříznuté rohy („zlom“), vzor rostoucích teček („záhon“), cokoli připomínající načítací kolečko, rovné zaoblené linky a tyčky jako dekorace (místo nich krátký tah štětce).
+- **Japonské prvky (návrhy a kód: `brand/navrhy-japonsko.html`):**
+  - *Znak v Průnicích:* uprostřed symbolu bílý znak štětcovým písmem Yuji Syuku (Google Fonts, OFL), velikost 46 ve viewBox 200, `fill #FFFFFF`. Pod 32 px symbol bez znaku. Výchozí znak značky 縁 (en).
+  - *Znak podle stránky (easter egg):* každá stránka má vlastní znak; po najetí nebo kliknutí vysvětlivka (znak, čtení, význam, přísloví). `<button>` s `aria-describedby`, tooltip `role="tooltip"`, Esc zavře. Mapa: Úvod 縁 en · O mně 間 ma · UX audit 見 mi · Strategie 道 michi · Výkonnostní marketing 積 tsumu · Vedení týmu 和 wa · Případové studie 起 oki · Kontakt 結 musubi. Nová stránka = nový znak, který k obsahu sedí.
+  - *Přísloví na každé stránce a v každém podkladu:* vždy japonsky + výslovnost + český překlad. Umístění podle formátu: web a PDF nad patičkou / na poslední straně (štětcové japonské, Ginger překlad); karusel, newsletter a podpis jako pečeť (překlad hlavní, japonsky drobně se znakem); svisle u nadpisu jen výjimečně na předělech. Seznam: 一期一会 Ichi-go ichi-e (úvod), 百聞は一見に如かず Hyakubun wa ikken ni shikazu (audit), 急がば回れ Isogaba maware (strategie), 塵も積もれば山となる Chiri mo tsumoreba yama to naru (výkon, newsletter), 三人寄れば文殊の知恵 Sannin yoreba Monju no chie (tým), 七転び八起き Nana korobi ya oki (případovky).
+  - *Fotky:* `foto/2026/tz-1, 3, 4, 6.jpg` (tz-2 a tz-5 nepoužívat). Úprava **Fialový tón** (jediná schválená): `img { filter: grayscale(1) brightness(1.25) contrast(1.05) }` + vrstva `#745399`, `mix-blend-mode: color`, krytí .55. Bez textury papíru. V e-mailovém podpisu fotka bez filtru (`tz-podpis.jpg`).
 - Linky 1 px `#E4DEEA`. Žádné stíny kromě jemného zvýraznění při hoveru.
 - Bez dekorativních přechodů, bez skleněných efektů, bez stockových ilustrací a ikonových „AI“ motivů.
 - Třídy u bloků vkládaných do jiných stránek prefixuj `tz-`.
 
 ## 6. Formáty
 
-- **Web:** světlé pozadí `#FAFAF8`, nadpis Ginger 500, jedno slovo fialově nebo se zvýrazňovačem, CTA Jamabuki. Tmavý režim: pozadí `#140E1A`, text `#F3F0F6`, fialová `#BCACCD`.
-- **Instagram/LinkedIn karusel (4 : 5):** plná plocha `#745399` nebo `#FAFAF8`, titulek Ginger 600, nahoře štítek série („Nepříjemné pravdy · 1/6“), dole logotyp a šipka.
-- **PDF (audity, nabídky):** titulka na `#FAFAF8`, štítek typu dokumentu fialovými verzálkami, titulek Ginger 500, krátký fialový tah štětce (cca 112 × 16 px, stejná maska jako zvýrazňovač, natočení −1,5°), nikdy rovná zaoblená linka, dole logotyp + měsíc a rok.
+- **Web (úvod stránky):** dvousloupcově: vlevo nadpis v Ginger (každá věta na řádek, jedno slovo se zvýrazňovačem, nikdy obarvené slovo), perex, CTA Rozeta + sekundární akce; vpravo skutečná fotka (plocha, zaoblení 16 px, ořez 4 : 5) s popiskem a světlým symbolem Průniky přes okraj. Hlavička: logo + navigace se zvýrazňovačem u aktivní položky. Bez štítku nad nadpisem. Tmavý režim: pozadí `#140E1A`, text `#F3F0F6`, fialová `#BCACCD`.
+- **Instagram/LinkedIn karusel (4 : 5):** edo gradient se zrnem (nebo `#FAFAF8`), nahoře vlevo název série Geist 600 (bez verzálek, bez „·“), vpravo pořadí `1/6` tabulkovými číslicemi, titulek Ginger 500 (věta na řádek), dole logotyp a malý symbol Průniky (bílá 22 %). Žádné šipky.
+- **PDF (audity, nabídky):** titulka na `#FAFAF8`, typ dokumentu Geist 600 15 px fialově (bez verzálek), titulek Ginger 500, krátký fialový tah štětce (cca 112 × 16 px, stejná maska jako zvýrazňovač, natočení −1,5°), nikdy rovná zaoblená linka; v rohu velký ořezaný symbol Průniky s krytím 10 %, dole logotyp a měsíc a rok, dole logotyp + měsíc a rok.
 - **Prezentace:** titulní a předělové slidy fialové, obsahové světlé.
+- **Newsletter (písmo):** webová písma umí jen Apple Mail/iOS, Gmail a Outlook Windows ne, vždy počítej se záložním písmem.
+  - Nadpisy: Geist 700, 26–30 px / 1,2, stack `Geist, Helvetica, Arial, sans-serif`. Restart Ginger jen v logotypu v hlavičce jako PNG (2×, alt), až z licence. Nadpis jako obrázek nikdy.
+  - Text: Geist 400 (Google Fonts `<link>`), stack `Geist, -apple-system, "Segoe UI", Helvetica, Arial, sans-serif`, 16–17 px / 1,55, šířka max. 600 px, vlevo, odkazy podtržené.
+  - CTA: tabulkové HTML tlačítko, `#F8B500`, text `#1A1520`, Geist 600 16 px, výška 48 px. Rozeta jen PNG (SVG Gmail neumí). Logo PNG ve světlé i tmavé verzi.
 
 ## 7. Fotky
 
@@ -181,7 +191,7 @@ Komponenty používají **jen sémantické tokeny**, nikdy HEX. Tmavý režim: `
 Všechny páry text/pozadí splňují WCAG AA v obou režimech.
 
 ### Typografie (plynulá, clamp)
-display `clamp(48px, 8vw + 8px, 112px)`/0,95 · h1 `clamp(40px, 5vw + 12px, 64px)`/1,05 · h2 `clamp(30px, 3vw + 14px, 44px)`/1,1 · h3 `clamp(22px, 1vw + 16px, 28px)`/1,2 (600) · h4 20/1,25 (600) · lead `clamp(18px, .5vw + 16px, 21px)`/1,5 · body 17/1,6 · small 15 · caption 13. Nadpisy Ginger, ostatní Geist. Kód Geist Mono. Čísla v cenách a tabulkách `tabular-nums`. Odkazy: podtržení 1 px, offset 0,2 em, 40 % krytí, při hoveru plné.
+display `clamp(48px, 8vw + 8px, 112px)`/0,95 · h1 `clamp(40px, 5vw + 12px, 64px)`/1,05 · h2 `clamp(30px, 3vw + 14px, 44px)`/1,1 · h3 `clamp(22px, 1vw + 16px, 28px)`/1,2 (500) · h4 20/1,25 (Geist 600) · lead `clamp(18px, .5vw + 16px, 21px)`/1,5 · body 17/1,6 · small 15 · caption 13. Nadpisy Ginger, ostatní Geist. Kód Geist Mono. Čísla v cenách a tabulkách `tabular-nums`. Odkazy: podtržení 1 px, offset 0,2 em, 40 % krytí, při hoveru plné.
 
 ### Layout
 - Kontejner max. 1120 px, text max. 680 px. Okraj `clamp(16px, 4vw, 32px)`. Sekce `clamp(64px, 8vw, 128px)`.
@@ -190,24 +200,62 @@ display `clamp(48px, 8vw + 8px, 112px)`/0,95 · h1 `clamp(40px, 5vw + 12px, 64px
 - Zaoblení: 4 / 8 / 10 (tlačítka, pole) / 16 (karty) / 20 (velké plochy) / full (štítky, avatary).
 - Stíny skoro nepoužívat: hranice dělá linka. shadow-2 jen hover karty a menu, shadow-3 jen modální okno a toast.
 
-### Komponenty (třídy `tz-`)
-- **Tlačítka** `.tz-btn` + `--cta` (Rozeta: Jamabuki pilulka se symbolem Průniky, jedno na obrazovku), `--secondary` (rámeček), `--brand`, `--ghost` (textové), `--icon`; velikosti `--sm` 40, výchozí 48, `--lg` 56 px. Stavy: hover (CTA ztmavne, šipka +3 px), stisk (posun 1 px), fokus (2px obrys, odsazení 3 px), neaktivní (sunken plocha, text-3), načítání (`aria-busy`, změna textu „Odesílám…“ + běžící proužek dole, **nikdy točící se kolečko**).
-- **Formuláře**: popisek vždy nad polem (`.tz-label`), nepovinné označit „(nepovinné)“, výška pole 48 px, fokus = brand rámeček + 3px prstenec 25 %, chyba = červený rámeček + text s ikonou pod polem propojený `aria-describedby`. Placeholder není popisek. Checkbox/radio 22 px s 44px klikací plochou, přepínač 44×26.
-- **Kontaktní formulář**: jméno, „e-mail nebo telefon“, „Co řešíte? (nepovinné)“, souhlas se zpracováním údajů, CTA „Odeslat“. Po odeslání zelené upozornění „Díky, ozvu se do druhého pracovního dne.“ Žádný kalendář na rezervaci.
-- **Karty**: linka, žádný stín; celá karta klikací, hover = zvednutí 2 px + shadow-2. Typy: služba, článek, reference, ceník (`--price`, zvýrazněná `--featured` s brand rámečkem).
-- **Reference**: velká citace v Ginger, pod ní avatar (iniciály nebo fotka), jméno, role a firma.
-- **Hlavička**: sticky, průhledná s rozmazáním, logo vlevo, navigace vpravo, CTA „Napsat mi“ (sm). Pod 860 px hamburger → menu přes celou šířku s položkami v Ginger 22 px a CTA dole.
-- **Patička**: surface-alt, 4 sloupce (značka, služby, obsah, kontakt), spodní lišta s IČO a ochranou údajů.
-- **Další**: štítky `.tz-tag` (soft / outline), upozornění `.tz-alert--info|success|warning|error` (barva + ikona + text), FAQ přes `<details>` s ikonou plus, která se otočí na křížek, záložky (`role=tablist`, šipky na klávesnici), modální okno přes `<dialog>`, toast dole uprostřed, drobečková navigace, prázdný stav (symbol Průniky + text + sekundární tlačítko), 404 („Tahle stránka neexistuje.⏎Nebo už ne.“).
+### Bloky (ohraničení obsahu)
+Jen tři typy. Nevnořovat plochu do plochy, nekombinovat rámeček s tónovaným pozadím, žádné stíny ani boční proužky (`border-left`).
+1. **Linkový blok `.tz-block`** (nejčastější): bez pozadí a rámečku, nahoře linka 2 px `--tz-text`, `padding-top: 16px`, nadpis Geist 600 17 px, text `--tz-text-2` 16 px. Pro skupiny 2–4 krátkých informací (pro koho, výhody, hodnoty, pravidla, pro/proti). Varianty: `--ok` (linka `--tz-success`, příklad „ano“), `--no` (linka `--tz-error`, „ne“), `--soft` (linka 1 px `--tz-line-strong`, doplňky). Mřížka bloků: mezera 32 × 28 px.
+2. **Plocha `.tz-panel`**: pozadí `--tz-surface`, linka 1 px `--tz-line` (inset), zaoblení 16 px (velká `--lg` 20 px), odsazení 20–32 px. Jen pro samostatný objekt: formulář, modální okno, lístek, náhled komponenty, ukázka, dlaždice loga.
+3. **Poznámka `.tz-callout`**: pozadí `--tz-surface-alt`, bez rámečku, zaoblení 10 px, odsazení 14 × 18 px, text 15 px, vlevo dvojice kruhů v `--tz-brand`. Pro upozornění nebo tip uprostřed textu („Věděli jste?“), nejvýš jedna na sekci.
+Výpisy (služby, články, reference) nejsou bloky, ale rejstřík.
+
+### Přechody mezi sekcemi (ukázky `brand/prechody.html`)
+Sekce se nikdy neanimují celé. Pohyb je nejvýš na jednom detailu přechodu a proběhne jen jednou (při ~90 % viditelnosti), `prefers-reduced-motion` ho vypne.
+- **Základ (A nebo F):** sekce se střídají v pozadí `--tz-bg` a `--tz-surface-alt`. A = rovná hrana. F = jemně nerovná „natřená“ hrana (SVG maska, výška 14 px, všude stejný tvar). Nikdy dvě tónované sekce za sebou; sekce s rejstříkem nebo lístkem vždy na `--tz-bg`.
+- **D · Okraj papíru:** vždy při přechodu do edo gradientu (CTA blok, patička) a nikde jinde. Fialová plocha začíná nerovným okrajem jako papír washi (SVG maska, výška ~48 px, přesah 22 px do předchozí sekce).
+- **G · Nit:** jen u skutečných posloupností (proces spolupráce, kroky auditu). Svislý tah štětce `--tz-purple-300` vede z jedné sekce do druhé, jednou se namaluje shora dolů (1,3 s). Tam je dovolené i číslování kroků.
+- **I · Přetékající obsah:** u referencí a výsledků. Jeden prvek (číslo, citace, fotka) jako plocha (`.tz-panel`) přesahuje 64 px přes hranu do další sekce. Jen jeden na přechod, bez pohybu.
+- **Jeden výrazný moment na stránku, nejvýš jeden z:** **B · Tah štětce přes hranu** (široký tah zvýrazňovače napůl v každé sekci, jednou se namaluje, např. přístup → výsledky), nebo **C · Průnik na hraně** (velký symbol Průniky s krytím 14 % přes hranu, statický, typicky hero → první sekce).
+- **H · Šev z kruhů:** drobný doplněk mezi párovými sekcemi (problém a řešení): dvojice kruhů uprostřed hrany, při zobrazení se sejdou. Ne na každé hraně.
+- **E · Věta jako most:** pravidlo pro texty v příběhových sekcích. Sekce končí větou v Ginger (s dvojicí kruhů, která se sejde), další sekce začíná odpovědí.
+- **Nepoužívat:** J · vykukující obří nadpis, celoplošné animace sekcí, parallax, opony, morfující vlny.
+
+### Komponenty (třídy `tz-`, kód v `brand/ui-kit.html`)
+Pravidlo: jediný prvek s plochou je CTA Rozeta. Všechno ostatní stojí na typografii, linkách, zvýrazňovači a dvojici kruhů z Průniků. Karty s rámečkem jen pro formulář a modální okno.
+- **Zvýrazňovač `.tz-mk`** je jediný jazyk interakce: hover, aktivní položka menu (`aria-current`), aktivní záložka (`aria-selected`), fokus. Tah se maluje zleva přes `clip-path` (420 ms, `cubic-bezier(.55,.1,.3,1)`), každý výskyt jiná z 8 variant (`--tz-stroke-1…8`, výběr podle hash textu) a jiné natočení.
+- **Odkazy v textu** (`.tz-prose a`, `a.tz-link`): bez podtržení, tenký tah 0,28 em pod slovem, při najetí zesílí na 0,72 em.
+- **Formuláře** (podle NN/g a Baymard Institute):
+  - Co nejméně polí, jeden sloupec. Kontaktní formulář: jméno, volba „Jak se vám mám ozvat? E-mailem / Telefonem“ (zobrazí jen příslušné pole), „Co řešíte? (nepovinné)“, „Roční obrat e-shopu (nepovinné)“ jako přepínače.
+  - Pole s viditelnou hranicí ze všech stran: rámeček 1,5 px `--tz-line-strong`, zaoblení 10 px, výška 52 px, pozadí `--tz-surface`. Fokus: rámeček `--tz-brand` + prstenec 3 px (22 %). Chyba: rámeček 2 px `--tz-error`. Neaktivní: přerušovaný rámeček, sunken pozadí.
+  - Popisek (Geist 600 16 px) vždy nad polem. **Žádný placeholder** místo popisku ani jako vzor. Nápověda (15 px) mezi popiskem a polem, je vidět pořád.
+  - Nepovinná pole „(nepovinné)“, v úvodu formuláře věta, že ostatní jsou povinná. Šířka pole podle očekávané odpovědi.
+  - Do 5 možností přepínače (radio) pod sebou, celý řádek klikací (44 px). Rozbalovací seznam až od cca 7 možností.
+  - Správný `type`, `inputmode`, `autocomplete`; e-mail `spellcheck="false"`.
+  - Kontrola po opuštění pole nebo po odeslání, ne během psaní; po opravě se chyba hned schová. Chybová hláška pod polem říká, co je špatně a jak to opravit („E-mail má tvar jmeno@firma.cz.“), propojená `aria-describedby`.
+  - Po odeslání s chybami **souhrn chyb** nahoře formuláře (rámeček 2 px `--tz-error`, počet polí, odkazy na pole), dostane fokus. Vyplněné údaje se nikdy nemažou.
+  - Tlačítko říká, co se stane: „Odeslat zprávu“. Pod ním co bude dál a jak naložím s údaji: „Ozvu se do druhého pracovního dne. Údaje použiju jen k odpovědi…“. Žádný souhlasový checkbox (právní základ si ověř).
+  - Po odeslání potvrzení s tím, kam se ozvu („Zpráva odešla. Ozvu se do druhého pracovního dne na jan@firma.cz.“).
+- **Volby** (checkbox, radio): standardní tvary, které uživatel zná (radio kruh s tečkou, checkbox čtverec 6 px se zaškrtnutím) v barvě `--tz-brand`. Rozpoznatelnost má přednost před originalitou.
+- **Stavové hlášky `.tz-status`** (úspěch, info, varování, chyba, načítání): dvojice průsvitných kruhů v barvě stavu + text, bez barevné dlaždice. Načítání = kruhy se pomalu přibližují a vzdalují, nikdy nerotují.
+- **Rejstřík `.tz-index`** místo karet pro služby, články, reference: název v Ginger (26–40 px), popis, vpravo údaj (cena, datum, počet). Linky mezi položkami. Najetí = zvýrazňovač pod názvem, nic se nezvedá.
+- **Lístek `.tz-listek`** místo ceníku v dlaždicích: plocha (zaoblení 16 px, linka 1 px) se zrnem papíru, „položka · tečky · cena“ (tabulkové číslice), pod položkou jedna věta, dole úvodní hovor zdarma + CTA. Nikdy „Nejčastější“, nikdy odškrtávací seznamy.
+- **Čísla `.tz-nums`**: velké číslice v Ginger nad linkou 2 px, popisek pod nimi. Jen ověřená čísla.
+- **Reference `.tz-quote`**: citace v Ginger 26–40 px nad linkou 2 px, pod ní jméno (600) a role/firma. Bez boxu.
+- **Štítky `.tz-tags`**: obyčejný text 14 px s malou fialovou tečkou, žádné pilulky.
+- **FAQ `.tz-faq`**: otázka v Ginger 21–28 px, vpravo dvojice kruhů, které se při otevření sejdou. Linky mezi otázkami.
+- **Záložky**: text, aktivní = zvýrazňovač (žádné podtržení, žádné dlaždice). Šipky na klávesnici.
+- **Hlavička**: plné pozadí `--tz-bg` (bez rozmazání), linka až po odscrollování, při scrollu dolů se schová, nahoru ukáže. Logo vlevo, navigace se zvýrazňovačem, CTA sm. Pod 860 px menu přes celou šířku s položkami v Ginger 30 px.
+- **Patička** = poslední věta: edo gradient se zrnem, „Za každým číslem jsou lidi.“ v Ginger 40–80 px, pod tím CTA a kontakty jako text, dole drobný řádek (Rosice, IČO, ochrana údajů). Žádné sloupce odkazů.
+- **Modální okno** `<dialog>`: zaoblení 20 px, akce = sekundární text + CTA. **Oznámení**: tmavá pilulka dole uprostřed s dvojicí kruhů v Jamabuki.
+- **Prázdný stav**: symbol Průniky 72 px, věta v Ginger, sekundární akce. **404**: „404“ v Ginger fialově, „Tahle stránka neexistuje.⏎Nebo už ne.“, CTA + sekundární akce.
+- **V UI nepoužívat**: tlačítka s rámečkem, karty se stínem pro výpisy, zvedání karet, ceník v dlaždicích, pilulkové štítky, barevné dlaždice upozornění, verzálkové štítky a čísla 01/02 nad nadpisy, řetězce „A · B · C“, šipky za tlačítky, točící kolečka, glass hlavičku, animaci každé sekce.
 
 ### Ikony
-**Lucide** (ISC licence), tah **1,5**, kulaté konce, 16 / 20 / 24 px, barva `currentColor`. Ikona doprovází text; samotná jen u známých akcí s `aria-label`. Nepoužívat vyplněné ikony, emoji v UI, „AI jiskřičky“.
+**Phosphor Duotone** (MIT, `@phosphor-icons/web`). Linka v `currentColor`, druhá průsvitná vrstva v `--tz-brand` s krytím 32 % (dvě překrývající se vrstvy = Průnik). V CTA a na edo gradientu je druhá vrstva v barvě textu s krytím 22 %. Velikosti 16 / 22 / 28 px. Ikona doprovází text, samostatně jen u známých akcí (menu, hledat, zavřít) s `aria-label`. CTA Rozeta ikonu nemá. Pro web stáhnout jen použité ikony jako SVG. Lucide, emoji v UI a „AI jiskřičky“ nepoužívat. Fialová plocha ikon se počítá do pravidla „jedna fialová věc“; v seznamech s mnoha ikonami ji ztlumit na 20 %.
 
 ### Favicon
-Bílé „tz“ v Restart Ginger SemiBold (16 px verze Bold) na `#745399`, zaoblení ~22 %. Sada: favicon.svg, 16, 32, apple-touch 180, PWA 192 a 512, OG obrázek 1200×630. Vyrobit až z licencovaného fontu.
+Bílé „tz“ v Restart Ginger Medium (16 px verze s mírným tahem obrysu v SVG) na `#745399`, zaoblení ~22 %. Sada: favicon.svg, 16, 32, apple-touch 180, PWA 192 a 512, OG obrázek 1200×630. Vyrobit až z licencovaného fontu.
 
 ### Pohyb
-Délky 150 ms (barvy, hover) / 250 ms (karty, okna, menu) / 600 ms (nadpisy, zvýrazňovač). Křivky `cubic-bezier(.2,.8,.2,1)` pro objevování, `cubic-bezier(.6,0,.2,1)` pro přesuny. Při scrollu: nadpisy sekcí věta po větě (jen jednou), karty a obrázky prolnutí + posun 8 px, text a formuláře bez animace. Žádný parallax, rotace ani poskakování. `prefers-reduced-motion` vše vypne.
+Tokeny: `--tz-dur-press` 120 ms (stisk), `--tz-dur-fast` 180 ms (barvy, odkazy), `--tz-dur-base` 380 ms (Rozeta, kruhy, okna), `--tz-dur-slow` 600 ms (nadpisy v hero). Křivky: `--tz-ease-out` `cubic-bezier(.23,1,.32,1)` pro vstupy a interakce, `--tz-ease-in-out` `cubic-bezier(.77,0,.175,1)` pro pohyb na obrazovce, `--tz-ease-paint` `cubic-bezier(.55,.1,.3,1)` pro tah štětce. Stisk vždy `scale(.97)`. Animace věta po větě jen v hero; sekce se při scrollu neanimují. Hover posuny jen pro `(hover: hover) and (pointer: fine)`. Žádný parallax, rotace ani poskakování. `prefers-reduced-motion` vše vypne.
 
 ### Kurzor: Kapka inkoustu
 - Jen pro myš (`@media (hover: hover) and (pointer: fine)`), na dotyku a peru systémový kurzor. Systémový kurzor se skryje (`cursor: none`), nad `input`, `textarea`, `select` a `[contenteditable]` se vrací.
@@ -234,13 +282,13 @@ Délky 150 ms (barvy, hover) / 250 ms (karty, okna, menu) / 600 ms (nadpisy, zv�
   --tz-purple-800: #352645;  --tz-purple-900: #21172B;
   --tz-purple-950: #140E1A;
 
-  --tz-paper: #FAFAF8;  --tz-paper-alt: #F3F0F6;  --tz-line: #E4DEEA;
-  --tz-muted: #857D90;  --tz-text-2: #554D61;     --tz-ink: #1A1520;
+  --tz-bg: #FAFAF8;     --tz-surface-alt: #F3F0F6; --tz-line: #E4DEEA;
+  --tz-text-3: #857D90; --tz-text-2: #554D61;      --tz-text: #1A1520;
   --tz-cta: #F8B500;    --tz-cta-hover: #E0A300;  /* jamabuki, text vždy ink */
 
   --tz-font-display: "Restart Ginger", "Geist", system-ui, sans-serif;
   --tz-font-text: "Geist", system-ui, sans-serif;
-  --tz-ginger-ff: "ss01" 1, "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
+  --tz-ginger-ff: "ss02" 1, "ss03" 1, "ss04" 1, "ss05" 1, "ss06" 1, "ss07" 1, "ss08" 1;
 }
 /* každý prvek v Restart Ginger */
 h1, h2, h3, .tz-logo { font-feature-settings: var(--tz-ginger-ff); }
@@ -250,16 +298,22 @@ h1, h2, h3, .tz-logo { font-feature-settings: var(--tz-ginger-ff); }
 
 - [x] Váha logotypu: Medium 500.
 - [x] Vedlejší písmo: Geist.
-- [x] Stylistické sady: ss01–ss08 zapnuté všude, ss09 vypnutá.
+- [x] Stylistické sady: ss02–ss08 zapnuté všude, ss01 a ss09 vypnuté.
 - [x] CTA barva: Jamabuki #F8B500.
 - [x] Prvky: edo gradient se zrnem, zvýrazňovač, animace věta po větě, princip jedna fialová věc.
 - [x] Tmavý režim: ano (systém + ruční přepínač).
 - [x] Favicon: „tz“ na fialové.
-- [x] Ikony: Lucide, tah 1,5.
+
 - [x] Kurzor: Kapka inkoustu.
 - [x] CTA tlačítko: Rozeta.
-- [ ] Přepis UI podle návrhů v `brand/ui-unikatni.html` (rejstřík, lístek, zvýrazňovač jako stav, sekce bez eyebrow…). Do schválení platí UI kit.
-- [ ] Výběr fotek pro web.
+- [x] UI: platí `brand/ui-kit.html` v1.0. Soubory `ui-unikatni.html`, `kurzory.html`, `ikony.html`, `prechody.html`, `navrhy-prvky.html` jsou archiv rozhodování, ne zdroj pravdy.
+- [x] Sada ikon: Phosphor Duotone.
+- [x] Znak v Průnicích: vykreslený štětcem (Yuji Syuku, OFL). Návrhy `brand/navrhy-japonsko.html`.
+- [x] Znaky: podle stránky jako easter egg, výchozí 縁. Ověření rodilým mluvčím není potřeba.
+- [x] Přísloví: kombinovat podle formátu, seznam schválen.
+- [x] E-mailový podpis: varianta B s fotkou `foto/2026/tz-podpis.jpg`, telefon +420 774 587 771.
+- [x] Fotky: `foto/2026/`, filtr Fialový tón.
+- [x] Písmo: jen Restart Ginger Medium (jeden řez).
 - [ ] Favicon a OG obrázek vyrobit po koupi licence.
 - [x] Rozlišovací symbol: Průniky. Fialová tečka, zlom, záhon a pravidelný kruh teček zamítnuty.
 - [ ] Nákup licence Restart Ginger (balíček a cena). Do té doby font jen jako trial pro interní náhledy, nic nepublikovat.
