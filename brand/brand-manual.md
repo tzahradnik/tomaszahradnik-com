@@ -1,9 +1,9 @@
 # Brand manuál – Tomáš Zahradník (pro LLM)
 
-Verze 1.0 finální · 2026-12-03 · Stav: **finální, schváleno 2026-12-03**. Při rozporu platí tento soubor a `ui-kit.html`. Zbývající otevřené body viz kap. 11.
+Verze 1.0 · 2026-12-03 · finální. Při rozporu platí tento soubor a `ui-kit.html`. Co zbývá udělat: kap. 11.
 Lidská verze: `brand/brand-manual.html`. Živá reference komponent: `brand/ui-kit.html` (zdroj pravdy pro CSS). Kontext značky: `brand-context.md`.
 
-Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezentace, sociální sítě, e-maily). Když je něco v rozporu se starším kódem (`--primary: #6A4C93`, Playfair Display, Inter Tight), platí tento soubor.
+Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezentace, sociální sítě, e-maily). Starý kód s `--primary: #6A4C93`, Playfair Display nebo Inter Tight je neplatný, přepiš ho podle tohoto souboru.
 
 ---
 
@@ -18,7 +18,7 @@ Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezen
 ## 2. Logotyp
 
 - Logo = jméno **„Tomáš Zahradník“** vysázené v **Restart Ginger**. Samostatně vedle něj existuje symbol **Průniky** (kap. 5).
-- Váha: **Medium (500)**, schváleno. Jiné váhy se nepoužívají (licence jen na Medium).
+- Váha: **Medium (500)**. Jiné váhy neexistují (licence jen na Medium).
 - Vždy se zapnutými alternativními znaky ss02–ss08 (i v logu). ss01 (jednopatrové „ɑ“) a ss09 nikdy, „a“ je vždy klasické dvoupatrové.
 - Prostrkání (letter-spacing): `-0.03em`. Vždy jako „Tomáš Zahradník“ (velké první písmeno, zbytek malými), nikdy verzálkami ani kurzívou.
 - Monogram pro avatar a favicon: **„tz“** malými, Restart Ginger Medium, letter-spacing `-0.06em`.
@@ -29,7 +29,7 @@ Tento soubor je závazný zdroj pro každý vizuální výstup (web, PDF, prezen
 
 ## 3. Barvy
 
-Jediná barva značky je **edo murasaki (江戸紫)** `#745399`: tradiční japonská modravá fialová. Nahrazuje původní `#6A4C93`.
+Jediná barva značky je **edo murasaki (江戸紫)** `#745399`: tradiční japonská modravá fialová.
 
 | Token | HEX | Kontrast na #FAFAF8 | Použití |
 |---|---|---|---|
@@ -67,7 +67,7 @@ Pravidla:
 
 ### Hlavní písmo: Restart Ginger (Superior Type, Vojtěch Říha)
 - Použití: logo, nadpisy H1–H3, velké citáty, titulky na sítích a v PDF.
-- Plná česká diakritika. Variabilní osy: `wght` 100–900, `ital` 0–10. 9 stylistických sad (ss01–ss09).
+- Plná česká diakritika. 9 stylistických sad (ss01–ss09).
 - **Jeden řez: Restart Ginger Medium 500** (úspora licence). Všechny nadpisy, logo, monogram i titulky jen v Medium; hierarchii dělá velikost, ne váha. Žádná kurzíva ani jiné váhy.
 - Výchozí nastavení: weight 500 všude, letter-spacing `-0.03em` (display až `-0.04em`), line-height 0,95–1,1.
 - Zvýraznění slova v nadpisu: jen zvýrazňovač (tah štětce). Nikdy barvou, kurzívou ani tučnější váhou.
@@ -116,11 +116,11 @@ Fallback: `"Restart Ginger", "Geist", system-ui, sans-serif`. Nepoužívej Playf
 ### Prvky identity
 - **Symbol Průniky (rozlišovací prvek):** pět průhledných kruhů uspořádaných do kruhu, které se překrývají; v průnicích barva zesílí. Význam: lidé v kruhu, transparentní komunikace (průhlednost), spolupráce (průnik). Geometrie ve viewBox 200×200: 5 kruhů r=46, středy na kružnici r=34 kolem (100,100), první nahoře, krok 72°. Výplň `#745399` s `fill-opacity: .28`; na tmavé nebo fialové ploše `#FFFFFF` s `.22`. Soubory `brand/symbol-pruniky.svg` a `brand/symbol-pruniky-inverzni.svg`. Použití: avatar, favicon, razítko PDF, velký ořezaný motiv přes okraj. Nikdy neotáčet ani neanimovat dokola, neměnit barvu. Jediný povolený obsah je japonský znak (viz Japonské prvky). Počítá se jako „jedna fialová věc“ na ploše.
 - **Edo gradient se zrnem:** radiální přechod jen v tónech edo murasaki (`radial-gradient(120% 90% at 15% 10%, #8A6AAE 0%, #745399 40%, #493460 100%)`) + šum (SVG feTurbulence, baseFrequency .85, krytí ~55 %, blend soft-light) jako papír washi. Světlá varianta: `radial-gradient(100% 80% at 85% 0%, #EDE9F2 0%, #FAFAF8 60%)` + stejné zrno. Pro celoplošné slidy, karusely, hero, obálky. Nikdy jiné barvy ani duhový přechod.
-- **Zvýrazňovač:** jedno klíčové slovo v nadpisu podtržené **tahem štětce** `#D8CFE2` (SVG maska: plný začátek, konec rozpadlý do suchých štětin, podélné stopy uvnitř), výška ~0,7 em, přesah 0,16 em do stran, naklonění −1,6° až +0,9°, každý výskyt jiná varianta tahu (8 variant v `brand/ui-unikatni.html`, `--tz-stroke-1…8`). Odkrývá se zleva doprava přes `clip-path`, neroztahuje se. Max. jedno slovo na nadpis. Na fialové ploše místo pruhu bílé slovo. Animace: odkrytí zleva (clip-path) 0,42–0,7 s.
+- **Zvýrazňovač:** jedno klíčové slovo v nadpisu podtržené **tahem štětce** `#D8CFE2` (SVG maska: plný začátek, konec rozpadlý do suchých štětin, podélné stopy uvnitř), výška ~0,7 em, přesah 0,16 em do stran, naklonění −1,6° až +0,9°, každý výskyt jiná varianta tahu (8 variant `--tz-stroke-1…8` v `brand/ui-kit.html`). Odkrývá se zleva doprava přes `clip-path`, neroztahuje se. Max. jedno slovo na nadpis. Na fialové ploše místo pruhu bílé slovo. Animace: odkrytí zleva (clip-path) 0,42–0,7 s.
 - **Věta po větě (animace):** nadpis se objevuje po větách (každá věta na vlastním řádku): translateY 14 px → 0 + opacity, 0,6 s, cubic-bezier(.2,.8,.2,1), rozestup 140 ms. Bez poskakování a rotací. Respektuj `prefers-reduced-motion`.
 - **Jedna fialová věc:** na každé ploše je fialově jen jedna věc (slovo, symbol, odkaz). CTA Jamabuki se nepočítá. Výjimka: plně fialové plochy.
 - **Nepoužívat:** fialovou tečku na konci nadpisů, seříznuté rohy („zlom“), vzor rostoucích teček („záhon“), cokoli připomínající načítací kolečko, rovné zaoblené linky a tyčky jako dekorace (místo nich krátký tah štětce).
-- **Japonské prvky (návrhy a kód: `brand/navrhy-japonsko.html`):**
+- **Japonské prvky (kód: `brand/ui-kit.html`, třídy `.tz-egg`, `.tz-proverb`, `.tz-seal`, `.tz-tone`):**
   - *Znak v Průnicích:* uprostřed symbolu bílý znak štětcovým písmem Yuji Syuku (Google Fonts, OFL), velikost 46 ve viewBox 200, `fill #FFFFFF`. Pod 32 px symbol bez znaku. Výchozí znak značky 縁 (en).
   - *Znak podle stránky (easter egg):* každá stránka má vlastní znak; po najetí nebo kliknutí vysvětlivka (znak, čtení, význam, přísloví). `<button>` s `aria-describedby`, tooltip `role="tooltip"`, Esc zavře. Mapa: Úvod 縁 en · O mně 間 ma · UX audit 見 mi · Strategie 道 michi · Výkonnostní marketing 積 tsumu · Vedení týmu 和 wa · Případové studie 起 oki · Kontakt 結 musubi. Nová stránka = nový znak, který k obsahu sedí.
   - *Přísloví na každé stránce a v každém podkladu:* vždy japonsky + výslovnost + český překlad. Umístění podle formátu: web a PDF nad patičkou / na poslední straně (štětcové japonské, Ginger překlad); karusel, newsletter a podpis jako pečeť (překlad hlavní, japonsky drobně se znakem); svisle u nadpisu jen výjimečně na předělech. Seznam: 一期一会 Ichi-go ichi-e (úvod), 百聞は一見に如かず Hyakubun wa ikken ni shikazu (audit), 急がば回れ Isogaba maware (strategie), 塵も積もれば山となる Chiri mo tsumoreba yama to naru (výkon, newsletter), 三人寄れば文殊の知恵 Sannin yoreba Monju no chie (tým), 七転び八起き Nana korobi ya oki (případovky).
@@ -207,7 +207,7 @@ Jen tři typy. Nevnořovat plochu do plochy, nekombinovat rámeček s tónovaný
 3. **Poznámka `.tz-callout`**: pozadí `--tz-surface-alt`, bez rámečku, zaoblení 10 px, odsazení 14 × 18 px, text 15 px, vlevo dvojice kruhů v `--tz-brand`. Pro upozornění nebo tip uprostřed textu („Věděli jste?“), nejvýš jedna na sekci.
 Výpisy (služby, články, reference) nejsou bloky, ale rejstřík.
 
-### Přechody mezi sekcemi (ukázky `brand/prechody.html`)
+### Přechody mezi sekcemi (třídy a ukázky v `brand/ui-kit.html`)
 Sekce se nikdy neanimují celé. Pohyb je nejvýš na jednom detailu přechodu a proběhne jen jednou (při ~90 % viditelnosti), `prefers-reduced-motion` ho vypne.
 - **Základ (A nebo F):** sekce se střídají v pozadí `--tz-bg` a `--tz-surface-alt`. A = rovná hrana. F = jemně nerovná „natřená“ hrana (SVG maska, výška 14 px, všude stejný tvar). Nikdy dvě tónované sekce za sebou; sekce s rejstříkem nebo lístkem vždy na `--tz-bg`.
 - **D · Okraj papíru:** vždy při přechodu do edo gradientu (CTA blok, patička) a nikde jinde. Fialová plocha začíná nerovným okrajem jako papír washi (SVG maska, výška ~48 px, přesah 22 px do předchozí sekce).
@@ -216,7 +216,7 @@ Sekce se nikdy neanimují celé. Pohyb je nejvýš na jednom detailu přechodu a
 - **Jeden výrazný moment na stránku, nejvýš jeden z:** **B · Tah štětce přes hranu** (široký tah zvýrazňovače napůl v každé sekci, jednou se namaluje, např. přístup → výsledky), nebo **C · Průnik na hraně** (velký symbol Průniky s krytím 14 % přes hranu, statický, typicky hero → první sekce).
 - **H · Šev z kruhů:** drobný doplněk mezi párovými sekcemi (problém a řešení): dvojice kruhů uprostřed hrany, při zobrazení se sejdou. Ne na každé hraně.
 - **E · Věta jako most:** pravidlo pro texty v příběhových sekcích. Sekce končí větou v Ginger (s dvojicí kruhů, která se sejde), další sekce začíná odpovědí.
-- **Nepoužívat:** J · vykukující obří nadpis, celoplošné animace sekcí, parallax, opony, morfující vlny.
+- **Nepoužívat:** vykukující obří nadpis, celoplošné animace sekcí, parallax, opony, morfující vlny.
 
 ### Komponenty (třídy `tz-`, kód v `brand/ui-kit.html`)
 Pravidlo: jediný prvek s plochou je CTA Rozeta. Všechno ostatní stojí na typografii, linkách, zvýrazňovači a dvojici kruhů z Průniků. Karty s rámečkem jen pro formulář a modální okno.
@@ -268,7 +268,7 @@ Tokeny: `--tz-dur-press` 120 ms (stisk), `--tz-dur-fast` 180 ms (barvy, odkazy),
 
 ### Přístupnost a výkon
 - WCAG 2.2 AA, dotykové plochy ≥ 44 px, viditelný fokus, odkaz „Přeskočit na obsah“, `lang="cs"`, alt texty, barva nikdy jediný nositel informace.
-- Restart Ginger jako jeden variabilní woff2 (podmnožina latinka + čeština), `preload`, `font-display: swap`. Geist ideálně hostovaný lokálně.
+- Restart Ginger Medium jako jeden woff2 (podmnožina latinka + čeština), `preload`, `font-display: swap`. Geist ideálně hostovaný lokálně.
 - Obrázky AVIF/WebP, lazy-load mimo první obrazovku, pevné rozměry. Cíl: LCP < 2,5 s, CLS < 0,1, INP < 200 ms.
 
 ## 10. CSS tokeny (primitiva)
@@ -294,28 +294,7 @@ Tokeny: `--tz-dur-press` 120 ms (stisk), `--tz-dur-fast` 180 ms (barvy, odkazy),
 h1, h2, h3, .tz-logo { font-feature-settings: var(--tz-ginger-ff); }
 ```
 
-## 11. Otevřená rozhodnutí
+## 11. Co zbývá udělat
 
-- [x] Váha logotypu: Medium 500.
-- [x] Vedlejší písmo: Geist.
-- [x] Stylistické sady: ss02–ss08 zapnuté všude, ss01 a ss09 vypnuté.
-- [x] CTA barva: Jamabuki #F8B500.
-- [x] Prvky: edo gradient se zrnem, zvýrazňovač, animace věta po větě, princip jedna fialová věc.
-- [x] Tmavý režim: ano (systém + ruční přepínač).
-- [x] Favicon: „tz“ na fialové.
-
-- [x] Kurzor: Kapka inkoustu.
-- [x] CTA tlačítko: Rozeta.
-- [x] UI: platí `brand/ui-kit.html` v1.0. Soubory `ui-unikatni.html`, `kurzory.html`, `ikony.html`, `prechody.html`, `navrhy-prvky.html` jsou archiv rozhodování, ne zdroj pravdy.
-- [x] Sada ikon: Phosphor Duotone.
-- [x] Znak v Průnicích: vykreslený štětcem (Yuji Syuku, OFL). Návrhy `brand/navrhy-japonsko.html`.
-- [x] Znaky: podle stránky jako easter egg, výchozí 縁. Ověření rodilým mluvčím není potřeba.
-- [x] Přísloví: kombinovat podle formátu, seznam schválen.
-- [x] E-mailový podpis: varianta B s fotkou `foto/2026/tz-podpis.jpg`, telefon +420 774 587 771.
-- [x] Fotky: `foto/2026/`, filtr Fialový tón.
-- [x] Písmo: jen Restart Ginger Medium (jeden řez).
-- [ ] Favicon a OG obrázek vyrobit po koupi licence.
-- [x] Rozlišovací symbol: Průniky. Fialová tečka, zlom, záhon a pravidelný kruh teček zamítnuty.
-- [ ] Nákup licence Restart Ginger (balíček a cena). Do té doby font jen jako trial pro interní náhledy, nic nepublikovat.
-- [ ] Logotyp v křivkách (SVG/PNG) po koupi licence.
-
+- [ ] Koupit Restart Ginger Medium (Desktop + Logo + Webfont). Do té doby font jen jako trial pro interní náhledy, nic nepublikovat.
+- [ ] Po koupi: logotyp v křivkách (SVG/PNG), favicon „tz“, OG obrázek 1200×630, logo PNG pro e-mail (světlé a tmavé), symbol 縁 jako PNG do podpisu.

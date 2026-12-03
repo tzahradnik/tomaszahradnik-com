@@ -81,7 +81,7 @@ a { color: var(--accent); }
 @media (max-width: 600px) { .wrap { padding: 0 16px; } }
 
 header.hero { padding: 72px 0 56px; border-bottom: 1px solid var(--line); }
-.eyebrow { font: 500 13px/1 var(--font-text); letter-spacing: .08em; text-transform: uppercase; color: var(--fg-2); }
+.eyebrow { font: 500 15px/1.3 var(--font-text); color: var(--fg-2); }
 h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.025em; line-height: 1.05; margin: 0; }
 h1 { font-weight: 500; font-size: clamp(48px, 9vw, 112px); margin: 16px 0 24px; }
 h2 { font-weight: 500; font-size: clamp(34px, 5vw, 56px); margin-bottom: 16px; }
@@ -289,6 +289,19 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 .doc-switch a:hover { color: #FFFFFF; }
 .doc-switch a[aria-current="page"] { background: #F3F0F6; color: #1A1520; }
 .doc-switch a:focus-visible { outline: 2px solid #BCACCD; outline-offset: 2px; }
+.tz-cursor { position: fixed; left: 0; top: 0; z-index: 1000; pointer-events: none; opacity: 0; transition: opacity 150ms; }
+.tz-cursor.on { opacity: 1; }
+.tz-cursor > span { position: absolute; left: -6px; top: -6px; width: 12px; height: 12px; border-radius: 50%; }
+.tz-cursor .ink { background: #745399; mix-blend-mode: multiply; transition: transform 380ms cubic-bezier(.23,1,.32,1), border-radius 380ms, opacity 200ms; }
+.tz-cursor.hover .ink { transform: scale(2.2); border-radius: 46% 54% 52% 48% / 55% 45% 55% 45%; opacity: .35; }
+.tz-cursor .ripple { border: 1.5px solid #745399; opacity: 0; }
+.tz-cursor.down .ripple { animation: tz-ripple 520ms cubic-bezier(.23,1,.32,1); }
+@keyframes tz-ripple { from { opacity: .7; transform: scale(1); } to { opacity: 0; transform: scale(4); } }
+.tz-cursor.ondark .ink { background: #fff; mix-blend-mode: normal; } .tz-cursor.ondark .ripple { border-color: #fff; }
+:root[data-theme="dark"] .tz-cursor .ink { background: #BCACCD; mix-blend-mode: normal; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .tz-cursor .ink { background: #BCACCD; mix-blend-mode: normal; } }
+@media (prefers-reduced-motion: reduce) { .tz-cursor .ink { transition: opacity 200ms; } .tz-cursor.hover .ink { transform: none; } .tz-cursor.down .ripple { animation: none; } }
+@media (hover: hover) and (pointer: fine) { html.tz-has-cursor, html.tz-has-cursor * { cursor: none; } html.tz-has-cursor input, html.tz-has-cursor textarea, html.tz-has-cursor select { cursor: auto; } }
 </style>
 </head>
 <body>
@@ -298,10 +311,10 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 
 <header class="hero">
   <div class="wrap">
-    <span class="eyebrow">Vizuální identita · verze 1.0 finální · prosinec 2026</span>
+    <span class="eyebrow">Verze 1.0, prosinec 2026</span>
     <h1>Tomáš Zahradník</h1>
     <p class="lead">Brand manuál pro lidi i pro nástroje. Řídím marketing pro firmy i jednotlivce: externí CMO, konzultant, stratég. Za každým číslem jsou lidi, a tak má působit i vizuální styl: jasně, lidsky, s chutí experimentovat.</p>
-    <p class="note">Komponenty, stavy, tmavý režim, ikony (Phosphor Duotone) a pohyb pro web jsou v <a href="ui-kit.html">UI kitu</a>. Restart Ginger je zatím ve zkušební (trial) verzi a slouží jen k internímu rozhodnutí. Stránku nepublikovat, dokud nebude koupená licence. Verze pro LLM je v souboru <code>brand-manual.md</code>.</p>
+    <p class="note">Komponenty, stavy, tmavý režim, ikony (Phosphor Duotone) a pohyb pro web jsou v <a href="ui-kit.html">UI kitu</a>. Restart Ginger je do koupě licence jen ve zkušební (trial) verzi. Stránku nepublikovat, dokud nebude koupená licence. Verze pro LLM je v souboru <code>brand-manual.md</code>.</p>
   </div>
 </header>
 
@@ -318,7 +331,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <a href="#prvky">09 Prvky</a>
     <a href="#japonsko">10 Japonsko</a>
     <a href="#tokeny">11 Tokeny</a>
-    <a href="ui-kit.html">UI kit →</a>
+    <a href="ui-kit.html">UI kit</a>
   </div>
 </nav>
 
@@ -351,12 +364,12 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 
     <div style="margin-top:32px" id="wm-list"></div>
 
-    <h3>Schváleno: Medium (500)</h3>
-    <p>Medium drží charakter Gingeru a zároveň čte i v malé velikosti (avatar, favicon, patička e-mailu). Light a lehčí váhy se v malém ztrácejí, Bold a těžší slévají „š“ a „ík“ a působí hlučně, což neodpovídá tónu „klidně, napřímo“. Záložní volba je SemiBold (600) pro velmi malé a tmavé plochy.</p>
+    <h3>Medium (500)</h3>
+    <p>Logo, nadpisy i monogram jsou v jediném řezu Medium. Drží charakter Gingeru a čte i v malé velikosti (avatar, favicon, patička e-mailu). Hierarchii dělá velikost, ne váha.</p>
 
     <h3>Vyzkoušej si sám</h3>
     <div class="ctrl">
-      <label for="wm-w">Váha</label><input id="wm-w" type="range" min="100" max="900" step="10" value="500"><output id="wm-wo">500</output>
+      <input id="wm-w" type="hidden" value="500"><output id="wm-wo" hidden>500</output>
       <label for="wm-t">Prostrkání</label><input id="wm-t" type="range" min="-60" max="20" step="1" value="-30"><output id="wm-to">-30</output>
       <label><input id="wm-ss" type="checkbox" checked> Alternativní znaky ss02–ss08</label>
     </div>
@@ -385,7 +398,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
         <li>Nedávat fialové logo na fialové pozadí ze škály 300–700.</li>
       </ul></div>
     </div>
-    <p class="note">Po výběru váhy převedu logotyp do křivek (SVG + PNG) z plné licence. Křivky se nesmí vyrábět z trial verze.</p>
+    <p class="note">Po koupi licence převedu logotyp do křivek (SVG + PNG). Křivky se nesmí vyrábět z trial verze.</p>
   </div>
 </section>
 
@@ -393,7 +406,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
   <div class="wrap">
     <span class="num">03</span>
     <h2>Barvy</h2>
-    <p class="lead">Jedna barva značky: edo murasaki. Tradiční japonská fialová z období Edo, modravější a tlumenější než předchozí #6A4C93. Zbytek palety jsou teplé neutrální tóny s nádechem fialové.</p>
+    <p class="lead">Jedna barva značky: edo murasaki. Tradiční japonská fialová z období Edo. Zbytek palety jsou teplé neutrální tóny s nádechem fialové.</p>
 
     <div class="hero-color" style="margin-top:32px">
       <div class="big-sw">
@@ -469,28 +482,18 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
   <div class="wrap">
     <span class="num">04</span>
     <h2>Hlavní písmo: Restart Ginger</h2>
-    <p class="lead">Neo-grotesk od Vojtěcha Říhy (Superior Type), který vybrané znaky záměrně „rozbíjí“. Klidná kostra, napětí v detailech. Plná česká diakritika, 18 řezů + variabilní font (osy váha a kurzíva).</p>
+    <p class="lead">Neo-grotesk od Vojtěcha Říhy (Superior Type), který vybrané znaky záměrně „rozbíjí“. Klidná kostra, napětí v detailech. Plná česká diakritika. Používáme jen řez Medium.</p>
     <div class="specimen">Ag Řž 26</div>
 
     <h3>Stylistické sady</h3>
     <p>Ginger má 9 stylistických sad. Černě výchozí tvar, fialově alternativa. <strong>Pravidlo: všude, kde je Restart Ginger (včetně loga), jsou zapnuté sady ss02–ss08. Sady ss01 (jednopatrové „ɑ“) a ss09 (ozdobné tečky) se nepoužívají nikde.</strong> V CSS proměnná <code>--tz-ginger-ff</code>, ve Figmě a Keynote zapnout v OpenType vlastnostech.</p>
     <div class="ss-grid" id="ss-grid"></div>
 
-    <h3>Které řezy koupit</h3>
+    <h3>Řez a licence</h3>
     <div class="grid2">
-      <div class="card"><span class="tag rec">Doporučeno</span><h4 style="margin-top:10px">Variabilní font (Roman + Italic)</h4><p>Jeden soubor pokryje všech 9 vah i kurzívu. Na webu jeden požadavek místo čtyř, v Figmě a Keynote plynulá váha. Logo může mít přesnou váhu (např. 520).</p></div>
-      <div class="card"><span class="tag">Minimum</span><h4 style="margin-top:10px">4 statické řezy</h4><p>Regular (text v nadpisech menší velikosti), Medium (logo, H1), SemiBold (H2–H3, malé logo), Bold (zvýraznění, sociální sítě). Kurzívu jen pokud chceš oblique zvýraznění slov.</p></div>
+      <div class="card"><h4>Jeden řez: Medium</h4><p>Všechno v Restart Ginger je v Medium 500: logo, nadpisy, monogram, titulky na sítích a v PDF. Žádné jiné váhy ani kurzíva.</p></div>
+      <div class="card"><h4>Licence</h4><p>Individual style Medium, Desktop 1 uživatel + Logo + Webfont. App/ePub dokoupit až s placeným e-bookem. Do koupě jen trial pro interní náhledy, nic nepublikovat.</p></div>
     </div>
-    <h3>Licence (podle tvého použití)</h3>
-    <div class="table-scroll"><table>
-      <tr><th>Použití</th><th>Typ licence</th><th>Poznámka</th></tr>
-      <tr><td>tomaszahradnik.com + subdomény</td><td>Web</td><td>Podle počtu zobrazení stránek za měsíc</td></tr>
-      <tr><td>Prezentace, PDF audity, Figma, Canva</td><td>Desktop</td><td>Podle počtu počítačů/uživatelů</td></tr>
-      <tr><td>IG karusely, reklamní kreativa</td><td>Desktop (obrázky), u placené reklamy ověřit</td><td>Rastrové výstupy většinou spadají pod desktop</td></tr>
-      <tr><td>E-booky, aplikace, PDF na prodej</td><td>App / ePub / embedding</td><td>Samostatná licence, často dražší. Ověřit přímo u Superior Type</td></tr>
-      <tr><td>Logo v křivkách</td><td>Logotyp</td><td>Některé foundry vyžadují logo licenci, ověřit v EULA</td></tr>
-    </table></div>
-    <p class="note">Ceny a přesné podmínky jsem neověřoval, liší se podle balíčku. Před nákupem doporučuji napsat Superior Type s výčtem použití výše a nechat si nacenit balíček (Variable + Web + Desktop + ePub/App).</p>
 
     <h3>Pravidlo: každá věta na nový řádek</h3>
     <p>V nadpisech, titulcích a citátech v Restart Ginger začíná každá nová věta na novém řádku. Nikdy nenechat začátek věty viset na konci řádku za tečkou předchozí věty.</p>
@@ -628,7 +631,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
 
     <h3>Edo gradient se zrnem</h3>
     <div class="grid2">
-      <div class="demo edo"><div class="g" style="font-weight:600">Za každým číslem<br>jsou lidi.</div></div>
+      <div class="demo edo"><div class="g" style="font-weight:500">Za každým číslem<br>jsou lidi.</div></div>
       <div class="demo edo-light"><div class="g">Světlá varianta<br>pro web a dokumenty.</div></div>
     </div>
     <ul class="clean" style="margin-top:12px">
@@ -662,7 +665,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
     <ul class="clean" style="margin-top:12px">
       <li>Jen pro myš. Na mobilu a tabletu zůstává systémové chování, nad textovými poli běžný textový kurzor.</li>
       <li>Na fialové ploše bílý, v tmavém režimu světle fialový. Při „omezit pohyb“ beze změny tvaru v čase.</li>
-      <li>Navazuje na zrno papíru washi: inkoust na papíře. Vyzkoušej v <a href="ui-kit.html">UI kitu</a>, kde funguje na celé stránce.</li>
+      <li>Navazuje na zrno papíru washi: inkoust na papíře. Funguje na celé této stránce i v UI kitu.</li>
     </ul>
 
     <h3>Přechody mezi sekcemi</h3>
@@ -674,7 +677,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
       <div class="card"><h4>Jeden výrazný moment</h4><p>Na stránku nejvýš jeden: tah štětce přes hranu, nebo velký světlý Průnik přes hranu (hero).</p></div>
       <div class="card"><h4>Text jako most</h4><p>Sekce končí větou, která otevírá další. U párových sekcí drobný šev z dvojice kruhů.</p></div>
     </div>
-    <p class="note" style="margin-top:20px">Sekce se nikdy neanimují celé, pohyb je jen na detailu a jednou. Nepoužívat: vykukující obří nadpisy, parallax, opony. Živé ukázky jsou v <a href="prechody.html">prechody.html</a>.</p>
+    <p class="note" style="margin-top:20px">Sekce se nikdy neanimují celé, pohyb je jen na detailu a jednou. Nepoužívat: vykukující obří nadpisy, parallax, opony. Třídy a živé ukázky jsou v <a href="ui-kit.html">UI kitu</a>.</p>
 
     <h3>Bloky: tři typy ohraničení</h3>
     <div class="grid3">
@@ -724,8 +727,7 @@ footer { padding: 48px 0 80px; color: var(--fg-3); font-size: 14px; }
   <div class="wrap">
     <span class="num">11</span>
     <h2>Tokeny pro vývoj</h2>
-    <p>Nahrazují dosavadní proměnné <code>--primary: #6A4C93</code> a fonty Playfair Display + Inter Tight.</p>
-<pre><code>:root {
+    <pre><code>:root {
   --tz-purple-50:  #F7F5F9;  --tz-purple-100: #EDE9F2;
   --tz-purple-200: #D8CFE2;  --tz-purple-300: #BCACCD;
   --tz-purple-400: #9D86B7;  --tz-purple-500: #745399; /* edo murasaki */
@@ -748,15 +750,15 @@ h1, h2, h3, .tz-logo { font-family: var(--tz-font-display); letter-spacing: -0.0
 
 </main>
 
-<footer><div class="wrap">Brand manuál Tomáš Zahradník · v1.0 finální · prosinec 2026 · Restart Ginger © Superior Type (trial pro interní náhled)</div></footer>
+<footer><div class="wrap">Brand manuál Tomáš Zahradník · v1.0 finální · prosinec 2026 · Restart Ginger © Superior Type</div></footer>
 
 <script>
 (function () {
-  var weights = [[100,'Thin'],[200,'ExtraLight'],[300,'Light'],[400,'Regular'],[500,'Medium'],[600,'SemiBold'],[700,'Bold'],[800,'ExtraBold'],[900,'Black']];
+  var weights = [[500,'Medium']];
   var list = document.getElementById('wm-list');
   list.innerHTML = weights.map(function (w) {
     var rec = w[0] === 500 ? ' is-rec' : '';
-    var tag = w[0] === 500 ? '<span class="tag rec">Schváleno</span>' : (w[0] === 600 ? '<span class="tag">Záloha</span>' : '<span></span>');
+    var tag = w[0] === 500 ? '<span class="tag rec">Schváleno</span>' : '<span></span>';
     return '<div class="wm-row' + rec + '"><span class="lbl">' + w[1] + ' ' + w[0] + '</span><span class="wm" style="font-weight:' + w[0] + '">Tomáš Zahradník</span>' + tag + '</div>';
   }).join('');
 
@@ -822,6 +824,23 @@ const el=document.getElementById('eggs');
 el.innerHTML=E.map(([k,r,m,pg,pr],i)=>`<div><span class="egg"><button type="button" aria-describedby="jt${i}" aria-label="Znak ${k}, ${m}"><svg viewBox="0 0 200 200" aria-hidden="true">${sym(k)}</svg></button><span class="tip" role="tooltip" id="jt${i}"><b lang="ja">${k}</b>${r}: ${m}<i>${pr}</i></span></span><div class="pg">${pg}<span>${k} ${r}</span></div></div>`).join('');
 el.querySelectorAll('.egg button').forEach(b=>b.addEventListener('click',()=>{const e=b.parentElement;el.querySelectorAll('.egg.open').forEach(x=>x!==e&&x.classList.remove('open'));e.classList.toggle('open');}));
 document.addEventListener('keydown',e=>{if(e.key==='Escape')el.querySelectorAll('.egg.open').forEach(x=>x.classList.remove('open'));});
+})();
+</script>
+<script>
+(function(){
+  if (!matchMedia('(hover: hover) and (pointer: fine)').matches) return;
+  var cu = document.createElement('div'); cu.className = 'tz-cursor'; cu.setAttribute('aria-hidden', 'true'); cu.innerHTML = '<span class="ripple"></span><span class="ink"></span>';
+  document.body.appendChild(cu); document.documentElement.classList.add('tz-has-cursor');
+  document.addEventListener('pointermove', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    cu.style.transform = 'translate(' + e.clientX + 'px,' + e.clientY + 'px)';
+    var t = e.target; if (!t.closest) return;
+    cu.classList.toggle('on', !t.closest('input, textarea, select'));
+    cu.classList.toggle('hover', !!t.closest('a, button, summary, label, [role=tab]'));
+    cu.classList.toggle('ondark', !!t.closest('.edo, .ig, .prov-foot, .doc-switch, [data-cursor=light]'));
+  });
+  document.addEventListener('pointerleave', function () { cu.classList.remove('on'); });
+  document.addEventListener('pointerdown', function (e) { if (e.pointerType === 'mouse') { cu.classList.remove('down'); void cu.offsetWidth; cu.classList.add('down'); } });
 })();
 </script>
 </body>
